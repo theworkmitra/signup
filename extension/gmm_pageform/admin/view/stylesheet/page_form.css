@@ -1,0 +1,21 @@
+/* GMM Page Form: one screen, content on the left, settings card on the right. */
+body.gpf #content{background:#f6f8fb}
+body.gpf .page-header h1{font-weight:700}
+body.gpf form.gpf-form{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+body.gpf form.gpf-form>ul.nav-tabs{display:none}
+body.gpf form.gpf-form>.tab-content{grid-column:1;background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 1px 3px rgba(19,32,58,.06),0 10px 28px rgba(19,32,58,.05)}
+body.gpf form.gpf-form>.tab-content>.tab-pane{display:block!important;opacity:1!important}
+body.gpf form.gpf-form .gpf-hide{display:none!important}
+body.gpf form.gpf-form .nav-tabs:not(:first-child){display:none}
+body.gpf .gpf-side{grid-column:2;grid-row:1;background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 1px 3px rgba(19,32,58,.06),0 10px 28px rgba(19,32,58,.05);position:sticky;top:12px}
+body.gpf .gpf-side>.row,body.gpf .gpf-side>div{margin:0 0 18px!important;display:flex;align-items:center;justify-content:space-between;gap:12px}
+body.gpf .gpf-side label{margin:0;font-weight:500;color:#37445c;flex:0 0 auto}
+body.gpf .gpf-side>.row>[class*="col-"],body.gpf .gpf-side>div>[class*="col-"]{width:auto;flex:1 1 auto;max-width:none;padding:0}
+body.gpf .gpf-side input.form-control,body.gpf .gpf-side select.form-select{max-width:180px;margin-left:auto;border-radius:12px}
+body.gpf .gpf-side .form-text{display:block}
+body.gpf .gpf-side .gpf-slug{max-width:180px}
+body.gpf form.gpf-form .tab-pane .row{margin-bottom:6px}
+body.gpf form.gpf-form .col-form-label{font-weight:600}
+body.gpf .form-control,body.gpf .form-select{border-radius:12px}
+body.gpf .cke{border-radius:14px!important;overflow:hidden;border-color:#e3e9f1!important}
+@media(max-width:991px){body.gpf form.gpf-form{grid-template-columns:1fr}body.gpf .gpf-side{grid-column:1;grid-row:auto;position:static}}

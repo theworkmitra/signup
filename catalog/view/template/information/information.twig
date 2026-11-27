@@ -1,0 +1,79 @@
+
+{{ header }}
+
+<style>
+#information-information {
+    max-width: 1320px;
+    padding-top: 35px;
+    padding-bottom: 50px;
+}
+
+#information-information #content {
+    min-width: 0;
+}
+
+#information-information #content h1 {
+    color: #123d2b;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+#information-information #content .information-description {
+    background: #f4f9f1;
+    border-radius: 16px;
+    padding: 45px 35px;
+    color: #52645a;
+    line-height: 1.8;
+}
+
+#information-information #content .breadcrumb {
+    margin-bottom: 25px;
+}
+
+@media (max-width: 767px) {
+    #information-information {
+        padding-top: 20px;
+        padding-bottom: 25px;
+    }
+
+    #information-information #content h1 {
+        font-size: 28px;
+    }
+
+    #information-information #content .information-description {
+        padding: 25px 18px;
+    }
+}
+</style>
+
+<div id="information-information" class="container">
+
+    <ul class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+        <li class="breadcrumb-item">
+            <a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="row">
+        {{ column_left }}
+
+        <div id="content" class="col">
+            {{ content_top }}
+
+            <h1>{{ heading_title }}</h1>
+
+            <div class="information-description">
+                {{ description }}
+            </div>
+
+            {{ content_bottom }}
+        </div>
+
+        {{ column_right }}
+    </div>
+</div>
+
+{{ footer }}

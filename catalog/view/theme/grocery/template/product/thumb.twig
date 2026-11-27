@@ -1,0 +1,6 @@
+<div class="product-thumb cd cd-compact">
+  <div class="image"><a href="{{ href }}"><img src="{{ thumb }}" alt="{{ name }}" title="{{ name }}" class="img-fluid"/></a>{% if special %}<span class="cd-tag">OFFER</span>{% endif %}</div>
+  <div class="content"><h4><a href="{{ href }}">{{ name }}</a></h4><div class="cd-row">{% if price %}<div class="price">{% if not special %}<span class="price-new">{{ price }}</span>{% else %}<span class="price-new">{{ special }}</span> <span class="price-old">{{ price }}</span>{% endif %}</div>{% endif %}</div>
+    <form method="post" data-oc-toggle="ajax" data-oc-load="{{ cart }}" data-oc-target="#cart"><div class="cd-actions"><button type="submit" formaction="{{ cart_add }}" class="btn btn-primary cd-add"><i class="fa-solid fa-plus"></i> Add</button><button type="submit" formaction="{{ wishlist_add }}" class="btn cd-heart" title="{{ button_wishlist }}"><i class="fa-solid fa-heart"></i></button></div><input type="hidden" name="product_id" value="{{ product_id }}"/><input type="hidden" name="quantity" value="{{ minimum }}"/></form>
+  </div>
+</div>

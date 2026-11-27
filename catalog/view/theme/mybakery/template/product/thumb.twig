@@ -1,0 +1,6 @@
+<div class="product-thumb cd cd-badge">
+  <div class="image"><a href="{{ href }}"><img src="{{ thumb }}" alt="{{ name }}" title="{{ name }}" class="img-fluid"/></a><div class="cd-price">{% if special %}{{ special }}{% else %}{{ price }}{% endif %}</div></div>
+  <div class="content"><h4><a href="{{ href }}">{{ name }}</a></h4>
+    <form method="post" data-oc-toggle="ajax" data-oc-load="{{ cart }}" data-oc-target="#cart"><div class="cd-actions"><button type="submit" formaction="{{ cart_add }}" class="btn btn-primary cd-add">Order now</button></div><input type="hidden" name="product_id" value="{{ product_id }}"/><input type="hidden" name="quantity" value="{{ minimum }}"/></form>
+  </div>
+</div>

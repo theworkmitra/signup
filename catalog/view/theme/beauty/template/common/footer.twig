@@ -1,0 +1,18 @@
+</main>
+<footer class="ft ft-center"><div class="container text-center">
+  <div class="ft-brand">{{ name }}</div>
+  <ul class="list-inline ft-links">
+    <li class="list-inline-item"><a href="{{ contact }}">{{ text_contact }}</a></li><li class="list-inline-item"><a href="{{ return }}">{{ text_return }}</a></li>
+    <li class="list-inline-item"><a href="{{ sitemap }}">{{ text_sitemap }}</a></li><li class="list-inline-item"><a href="{{ special }}">{{ text_special }}</a></li>
+    <li class="list-inline-item"><a href="{{ account }}">{{ text_account }}</a></li>
+    {% for information in informations %}<li class="list-inline-item"><a href="{{ information.href }}">{{ information.title }}</a></li>{% endfor %}
+  </ul>
+  <p class="ft-copy">{{ powered }}</p>
+</div></footer>
+</div>
+{{ cookie }}
+<script src="{{ bootstrap }}" type="text/javascript"></script>
+{% for script in scripts %}
+  <script src="{{ script.href }}" type="text/javascript"></script>
+{% endfor %}
+</body></html>

@@ -1,0 +1,21 @@
+{{ header }}
+<div id="common-home" class="container">
+  <section class="hm hm-gold"><h1>Timeless Gold & Diamond Jewellery</h1><p>Certified purity · Transparent pricing · Easy exchange</p></section>
+  {% if gm_rates %}
+  <section class="hm-rates"><h2>Today's Rates</h2>
+    <div class="hm-rategrid">{% for r in gm_rates %}<div class="hm-rate"><span>{{ r.label }}</span><strong>{{ r.price }}<small>/g</small></strong><em class="gd-{{ r.dir }}">{% if r.dir == 'up' %}&#9650;{% elseif r.dir == 'down' %}&#9660;{% else %}&#8212;{% endif %} {{ r.diff }}</em></div>{% endfor %}</div>
+    {% if gm_updated %}<p class="hm-note">Last updated: {{ gm_updated }}</p>{% endif %}
+  </section>
+  {% endif %}
+  <div class="hm-strip"><span><i class="fa-solid fa-certificate"></i> BIS Hallmarked</span><span><i class="fa-solid fa-gem"></i> Certified Diamonds</span><span><i class="fa-solid fa-rotate"></i> Easy Exchange</span><span><i class="fa-solid fa-shield"></i> Insured Delivery</span></div>
+  {% if gm_categories %}
+  <section class="sec"><h2 class="sec-title">Shop by Collection</h2><div class="cat-grid">{% for c in gm_categories %}<a class="cat" href="{{ c.href }}">{% if c.thumb %}<img src="{{ c.thumb }}" alt="{{ c.name }}"/>{% else %}<span class="cat-ic"><i class="fa-solid fa-tag"></i></span>{% endif %}<span>{{ c.name }}</span></a>{% endfor %}</div></section>
+  {% endif %}
+  <section class="sec"><div class="offers-grid"><div class="offer"><h3>Gold Coins</h3><p>Pure 24K, BIS hallmarked</p></div><div class="offer"><h3>Diamond Edit</h3><p>Certified, conflict free</p></div><div class="offer"><h3>Silver Gifts</h3><p>Beautiful, affordable keepsakes</p></div></div></section>
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}{{ content_bottom }}</div>
+    {{ column_right }}</div>
+  <section class="sec"><h2 class="sec-title">What our customers say</h2><div class="review-grid"><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Loved the quality and the quick delivery. Will order again!&rdquo;</p><b>Priya S.</b></div><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Exactly as shown. Packaging was lovely and support was helpful.&rdquo;</p><b>Rahul M.</b></div><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Great prices and an easy checkout. Highly recommended.&rdquo;</p><b>Anita K.</b></div></div></section>
+  <section class="sec"><div class="news-strip"><h3>Be first to know about new collections and rate drops</h3><a href="index.php?route=account/newsletter&amp;language=en-gb" class="btn btn-light btn-lg">Subscribe</a></div></section>
+</div>
+{{ footer }}

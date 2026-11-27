@@ -1,0 +1,19 @@
+/* Ecommerce Store Theme - ecommerce: apna alag design. Default ka CSS pehle lagta hai, ye uske upar. */
+:root{--c1:#2563eb;--c2:#0f172a;--bg:#f1f5f9;--ink:#1f2937;--page:#ffffff;--rad:14px;--btn:999px;--font:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;--hfont:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+body{font-family:var(--font);color:var(--ink);background:var(--page)}
+h1,h2,h3,h4,h5{font-family:var(--hfont);color:var(--ink)}
+a{color:var(--c1)}
+.btn-primary{background:var(--c1);border-color:var(--c1);border-radius:var(--btn)}.btn-primary:hover{filter:brightness(.9);background:var(--c1);border-color:var(--c1)}
+.btn-light{border-radius:var(--btn)}
+.price-new,.price{color:var(--c1);font-weight:700}.price-old{color:#999}
+.product-thumb{border-radius:var(--rad)}
+.tb{background:var(--bg);font-size:.85rem;padding:.35rem 0}.tb a{color:var(--ink)}
+.hd-classic{padding:1rem 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.hd-classic #logo a{font-size:1.6rem;font-weight:800;text-decoration:none;color:var(--c1)}
+.hd-classic #search .form-control{border-radius:999px 0 0 999px}.hd-classic #search .btn{border-radius:0 999px 999px 0;background:var(--c1);border-color:var(--c1);color:#fff}
+.mn #menu{background:var(--c2);border-radius:0;margin-bottom:1.25rem}.mn #menu .nav-link,.mn #menu .navbar-brand{color:#fff}
+.ft-news{background:var(--c2);color:#cbd5e1;margin-top:3rem}.ft-news a{color:#e2e8f0}.ft-news h5{color:#fff}.ft-strip{background:var(--c1);color:#fff;padding:1rem 0}
+.cd-buttons{border:0;box-shadow:0 2px 14px rgba(0,0,0,.08);overflow:hidden;transition:transform .2s,box-shadow .2s}.cd-buttons:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.14)}.cd-buttons .image{position:relative;padding:.75rem;text-align:center}.cd-tag{position:absolute;top:10px;left:10px;background:#dc2626;color:#fff;font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:999px}.cd-buttons .content{padding:.5rem 1rem 1rem}.cd-buttons h4{font-size:1rem}.cd-buttons h4 a{color:var(--ink);text-decoration:none}.cd-actions{display:flex;gap:.4rem;margin-top:.6rem}.cd-actions .cd-add{flex:1}
+.hm-center{background:linear-gradient(135deg,var(--c1),color-mix(in srgb,var(--c1) 55%,#000));color:#fff;text-align:center;padding:3.5rem 1rem;margin:1rem 0 1.5rem;border-radius:var(--rad)}.hm-center h1{color:#fff;font-size:clamp(1.8rem,4.5vw,3rem);margin:0 0 .5rem}.hm-center p{font-size:1.1rem;opacity:.95;margin-bottom:1.2rem}.hm-center .btn-primary{background:#fff;color:var(--c1);border-color:#fff}
+.hm-strip{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;background:var(--bg);border-radius:var(--rad);padding:.9rem;margin-bottom:2rem}.hm-strip span{font-weight:700;padding:.3rem .9rem;background:#fff;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.08)}.hm-strip i{color:var(--c1)}
+.hm-art::after{content:'🛍️';}

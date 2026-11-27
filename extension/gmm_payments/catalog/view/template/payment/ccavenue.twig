@@ -1,0 +1,9 @@
+{% if error %}
+  <div class="text-danger" role="alert">{{ error }}</div>
+{% else %}
+  <form action="{{ action }}" method="post">
+    <input type="hidden" name="encRequest" value="{{ enc_request }}"/>
+    <input type="hidden" name="access_code" value="{{ access_code }}"/>
+    <div class="text-end"><button type="submit" id="button-confirm" class="btn btn-primary">{{ button_confirm }}</button></div>
+  </form>
+{% endif %}

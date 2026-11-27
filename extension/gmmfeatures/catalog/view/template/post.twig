@@ -1,0 +1,18 @@
+{{ header }}
+<div id="gmm-post" class="container">
+  <ol class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item">{% if breadcrumb.href %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% else %}{{ breadcrumb.text }}{% endif %}</li>
+    {% endfor %}
+  </ol>
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}
+      <h1>{{ title|e }}</h1>
+      <p class="text-muted">{{ date_added }}</p>
+      {% if thumb %}<img src="{{ thumb }}" alt="{{ title|e }}" class="img-fluid mb-3"/>{% endif %}
+      <div class="mb-4">{{ content }}</div>
+      <a href="{{ back }}" class="btn btn-light">&larr; Back to blog</a>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+{{ footer }}

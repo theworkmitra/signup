@@ -1,0 +1,45 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if success %}<div class="alert alert-success"><i class="fa-solid fa-circle-check"></i> {{ success }}</div>{% endif %}
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-envelope"></i> {{ heading_title }}</div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover">
+            <thead>
+              <tr><td>Date</td><td>Name</td><td>Contact</td><td>Subject / Message</td><td class="text-end">Action</td></tr>
+            </thead>
+            <tbody>
+              {% for item in items %}
+                <tr{% if item.is_new %} class="table-warning"{% endif %}>
+                  <td>{{ item.date_added }}{% if item.is_new %}<br/><span class="badge bg-danger">New</span>{% endif %}</td>
+                  <td>{{ item.name }}</td>
+                  <td>{{ item.email }}<br/>{{ item.phone }}</td>
+                  <td><strong>{{ item.subject }}</strong><br/>{{ item.message }}</td>
+                  <td class="text-end">
+                    {% if item.is_new %}<a href="{{ item.read }}" class="btn btn-success" title="Mark as read"><i class="fa-solid fa-check"></i></a>{% endif %}
+                    <a href="{{ item.delete }}" onclick="return confirm('Delete this enquiry?');" class="btn btn-danger"><i class="fa-regular fa-trash-can"></i></a>
+                  </td>
+                </tr>
+              {% else %}
+                <tr><td class="text-center" colspan="5">No enquiries yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

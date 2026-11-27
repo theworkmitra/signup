@@ -1,0 +1,15 @@
+{{ header }}
+<div id="common-home" class="container">
+  <section class="hm hm-rainbow"><h1>Life is better in colour</h1><p>Bright, fun and playful picks for every mood.</p><a href="index.php?route=product/search&amp;search=&amp;language=en-gb" class="btn btn-light btn-lg">Shop Colours</a></section>
+  <div class="hm-chips"><span class="hm-chip hm-chip0"><i class="fa-solid fa-heart"></i> Love it</span><span class="hm-chip hm-chip1"><i class="fa-solid fa-bolt"></i> Fresh drops</span><span class="hm-chip hm-chip2"><i class="fa-solid fa-fire"></i> Hot picks</span><span class="hm-chip hm-chip3"><i class="fa-solid fa-star"></i> Top rated</span></div>
+  {% if gm_categories %}
+  <section class="sec"><h2 class="sec-title">Pick Your Colour</h2><div class="cat-grid">{% for c in gm_categories %}<a class="cat" href="{{ c.href }}">{% if c.thumb %}<img src="{{ c.thumb }}" alt="{{ c.name }}"/>{% else %}<span class="cat-ic"><i class="fa-solid fa-tag"></i></span>{% endif %}<span>{{ c.name }}</span></a>{% endfor %}</div></section>
+  {% endif %}
+  <section class="sec"><div class="offers-grid"><div class="offer"><h3>Pop Picks</h3><p>Bold and bright finds</p></div><div class="offer"><h3>Fresh Drops</h3><p>New colours every week</p></div><div class="offer"><h3>Bundle Deals</h3><p>Mix, match, save</p></div></div></section>
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}{{ content_bottom }}</div>
+    {{ column_right }}</div>
+  <section class="sec"><h2 class="sec-title">What our customers say</h2><div class="review-grid"><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Loved the quality and the quick delivery. Will order again!&rdquo;</p><b>Priya S.</b></div><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Exactly as shown. Packaging was lovely and support was helpful.&rdquo;</p><b>Rahul M.</b></div><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Great prices and an easy checkout. Highly recommended.&rdquo;</p><b>Anita K.</b></div></div></section>
+  <section class="sec"><div class="news-strip"><h3>Get offers and new arrivals in your inbox</h3><a href="index.php?route=account/newsletter&amp;language=en-gb" class="btn btn-light btn-lg">Subscribe</a></div></section>
+</div>
+{{ footer }}

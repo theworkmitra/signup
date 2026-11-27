@@ -1,0 +1,7 @@
+{
+  "name": "GMM Payments",
+  "description": "Razorpay, Cashfree, Stripe, PayU, CCAvenue, Paytm, PhonePe and manual UPI for OpenCart 4. Each store enters its own keys, so money goes straight to that store.",
+  "version": "1.1",
+  "author": "TheWorkMitra",
+  "link": ""
+}

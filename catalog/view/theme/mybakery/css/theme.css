@@ -1,0 +1,23 @@
+/* Bakery Theme - bakery: apna alag design. Default ka CSS pehle lagta hai, ye uske upar. */
+:root{--c1:#ea580c;--c2:#7c2d12;--bg:#fff7ed;--ink:#4a2511;--page:#fffaf3;--rad:18px;--btn:999px;--font:'Trebuchet MS','Segoe UI',Verdana,sans-serif;--hfont:'Trebuchet MS',Georgia,serif}
+body{font-family:var(--font);color:var(--ink);background:var(--page)}
+h1,h2,h3,h4,h5{font-family:var(--hfont);color:var(--ink)}
+a{color:var(--c1)}
+.btn-primary{background:var(--c1);border-color:var(--c1);border-radius:var(--btn)}.btn-primary:hover{filter:brightness(.9);background:var(--c1);border-color:var(--c1)}
+.btn-light{border-radius:var(--btn)}
+.price-new,.price{color:var(--c1);font-weight:700}.price-old{color:#999}
+.product-thumb{border-radius:var(--rad)}
+.tb{background:var(--c2);color:#fff;font-size:.82rem;padding:.4rem 0}.tb a{color:#fff!important}
+.hd-search{background:var(--page);padding:.8rem 0;border-bottom:3px solid var(--c1);position:sticky;top:0;z-index:999}
+.hd-search #logo a{font-size:1.5rem;font-weight:800;color:var(--c1);text-decoration:none}
+.hd-search #search .form-control{border:2px solid var(--c1);border-radius:999px 0 0 999px;padding:.6rem 1rem}.hd-search #search .btn{border-radius:0 999px 999px 0;background:var(--c1);border-color:var(--c1);color:#fff}
+.mn #menu{background:var(--bg);border-radius:0;margin-bottom:1rem}.mn #menu .nav-link{color:var(--ink);font-weight:700}
+.ft-wave{background:var(--c1);color:#fff;margin-top:4rem;position:relative;padding-bottom:1.5rem}.ft-waveline{height:40px;background:radial-gradient(circle at 20px -5px,var(--page) 22px,transparent 23px) 0 0/40px 40px repeat-x;margin-top:-1px}.ft-wave a,.ft-wave h5{color:#fff}.ft-social{text-align:center;font-size:1.6rem;margin:1rem 0;display:flex;justify-content:center;gap:1.2rem}
+.cd-badge{border:0;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.1);text-align:center;overflow:visible;margin-top:14px}.cd-badge .image{position:relative}.cd-price{position:absolute;right:-6px;bottom:-14px;width:64px;height:64px;border-radius:50%;background:var(--c1);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25)}.cd-badge .content{padding:1.2rem .8rem .9rem}.cd-badge h4{font-size:1rem}.cd-badge h4 a{color:var(--ink);text-decoration:none}
+.hm-split{padding:2.5rem 0}.hm-split h1{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:1rem}.hm-split p{font-size:1.1rem;opacity:.8;margin-bottom:1.5rem}.hm-art{min-height:300px;border-radius:var(--rad);background:radial-gradient(circle at 25% 30%,var(--c1) 0,transparent 55%),radial-gradient(circle at 75% 70%,color-mix(in srgb,var(--c1) 35%,#fff) 0,transparent 50%),var(--bg);display:flex;align-items:center;justify-content:center;font-size:7rem}
+.hm-card{background:var(--bg);border-radius:var(--rad);padding:1.2rem;height:100%;text-align:center}.hm-card i{font-size:1.8rem;color:var(--c1);margin-bottom:.5rem}.hm-card h5{margin:.3rem 0}.hm-card p{margin:0;font-size:.88rem;opacity:.75}
+.hm-art::after{content:'🥐';}
+.ft-wave{background:#7c2d12}.hm-art{font-size:8rem}
+
+/* mybakery: naya rang (#e11d48) */
+:root{--c1:#e11d48;--ac:#e11d48;--g1:#e11d48;--th:#e11d48}

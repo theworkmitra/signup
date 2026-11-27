@@ -1,0 +1,48 @@
+{{ header }}
+<div id="gmm-content" class="container">
+  <ol class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item">{% if breadcrumb.href %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% else %}{{ breadcrumb.text }}{% endif %}</li>
+    {% endfor %}
+  </ol>
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      {% if not items %}<p>Nothing to show yet. Please check back soon.</p>{% endif %}
+      <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+        {% for item in items %}
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              {% if type == 'testimonial' %}
+                <div class="card-body text-center">
+                  {% if item.thumb %}<img src="{{ item.thumb }}" alt="{{ item.name|e }}" class="rounded-circle mb-3" style="width:90px;height:90px;object-fit:cover;"/>{% endif %}
+                  <p class="mb-2">&ldquo;{{ item.message|e }}&rdquo;</p>
+                  <div class="text-warning mb-1">{% for i in 1..5 %}{% if i <= item.rating %}&#9733;{% else %}&#9734;{% endif %}{% endfor %}</div>
+                  <strong>{{ item.name|e }}</strong>
+                  {% if item.designation %}<div class="text-muted small">{{ item.designation|e }}</div>{% endif %}
+                </div>
+              {% elseif type == 'blog' %}
+                {% if item.thumb %}<a href="{{ item.href }}"><img src="{{ item.thumb }}" alt="{{ item.title|e }}" class="card-img-top"/></a>{% endif %}
+                <div class="card-body">
+                  <div class="text-muted small mb-1">{{ item.date_added }}</div>
+                  <h5 class="card-title"><a href="{{ item.href }}">{{ item.title|e }}</a></h5>
+                  <p class="card-text">{{ item.short_description|e }}</p>
+                  <a href="{{ item.href }}" class="btn btn-primary btn-sm">Read more</a>
+                </div>
+              {% else %}
+                {% if item.thumb %}<img src="{{ item.thumb }}" alt="{{ item.title|e }}" class="card-img-top"/>{% endif %}
+                <div class="card-body">
+                  {% if item.category %}<span class="badge bg-secondary mb-2">{{ item.category|e }}</span>{% endif %}
+                  <h5 class="card-title">{{ item.title|e }}</h5>
+                  <p class="card-text">{{ item.description|e }}</p>
+                  {% if item.link %}<a href="{{ item.link|e }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View project</a>{% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+{{ footer }}

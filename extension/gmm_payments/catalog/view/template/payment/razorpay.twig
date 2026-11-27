@@ -1,0 +1,40 @@
+<div class="text-end"><button type="button" id="button-confirm" class="btn btn-primary">{{ button_confirm }}</button></div>
+<div id="gmm-pay-message" class="text-danger mt-2" role="alert"></div>
+<script>
+(function () {
+  var btn = document.getElementById('button-confirm'), box = document.getElementById('gmm-pay-message');
+  function say(t) { box.textContent = t || ''; }
+  function sdk(done) {
+    if (window.Razorpay) { done(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    s.onload = done;
+    s.onerror = function () { say('{{ error_gateway }}'); btn.disabled = false; };
+    document.head.appendChild(s);
+  }
+  btn.onclick = function () {
+    btn.disabled = true; say('{{ text_loading }}');
+    fetch('{{ order_url }}', { method: 'POST' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.error) { say(j.error); btn.disabled = false; return; }
+      say('');
+      sdk(function () {
+        var rz = new Razorpay({
+          key: j.key, amount: j.amount, currency: j.currency, name: j.name, order_id: j.order_id, prefill: j.prefill,
+          handler: function (res) {
+            var fd = new FormData();
+            fd.append('razorpay_payment_id', res.razorpay_payment_id);
+            fd.append('razorpay_order_id', res.razorpay_order_id);
+            fd.append('razorpay_signature', res.razorpay_signature);
+            fetch('{{ callback_url }}', { method: 'POST', body: fd }).then(function (r) { return r.json(); }).then(function (k) {
+              if (k.redirect) { location.href = k.redirect; } else { say(k.error || '{{ error_verify }}'); btn.disabled = false; }
+            }).catch(function () { say('{{ error_verify }}'); btn.disabled = false; });
+          },
+          modal: { ondismiss: function () { btn.disabled = false; } }
+        });
+        rz.on('payment.failed', function (e) { say(e.error && e.error.description ? e.error.description : '{{ error_gateway }}'); btn.disabled = false; });
+        rz.open();
+      });
+    }).catch(function () { say('{{ error_gateway }}'); btn.disabled = false; });
+  };
+})();
+</script>

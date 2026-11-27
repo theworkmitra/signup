@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html dir="{{ direction }}" lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>{{ title }}</title>
+  <base href="{{ base }}"/>
+  {% if description %}
+    <meta name="description" content="{{ description }}"/>
+  {% endif %}
+  {% if keywords %}
+    <meta name="keywords" content="{{ keywords }}"/>
+  {% endif %}
+  <script src="{{ jquery }}" type="text/javascript"></script>
+  <link href="{{ bootstrap }}" type="text/css" rel="stylesheet" media="screen"/>
+  <link href="{{ icons }}" rel="stylesheet" type="text/css"/>
+  <link href="{{ stylesheet }}" type="text/css" rel="stylesheet"/>
+  <script src="catalog/view/javascript/common.js" type="text/javascript"></script>
+  {% if icon %}
+    <link rel="icon" href="{{ icon }}" type="image/png">
+  {% endif %}
+  {% for style in styles %}
+    <link href="{{ style.href }}" type="text/css" rel="{{ style.rel }}" media="{{ style.media }}"/>
+  {% endfor %}
+  {% for script in scripts %}
+    <script src="{{ script.href }}" type="text/javascript"></script>
+  {% endfor %}
+  {% for link in links %}
+    <link href="{{ link.href }}" rel="{{ link.rel }}"/>
+  {% endfor %}
+  {% for analytic in analytics %}
+    {{ analytic }}
+  {% endfor %}
+</head>
+
+<body>
+<div id="container">
+  <div id="alert"></div>
+
+  <header class="jap-header">
+    <div class="jap-header-inner">
+
+      <!-- Logo -->
+      <div class="jap-logo">
+        {% if logo %}
+          <a href="{{ home }}">
+            <img src="{{ logo }}" title="{{ name }}" alt="{{ name }}" />
+          </a>
+        {% else %}
+          <h1><a href="{{ home }}">{{ name }}</a></h1>
+        {% endif %}
+      </div>
+
+      <!-- Navigation -->
+      <div class="jap-navigation">
+        {{ menu }}
+      </div>
+
+      <!-- Right Icons -->
+      <div class="jap-header-actions">
+
+        <!-- Account -->
+        <div class="jap-account dropdown">
+          <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+            <i class="fa-regular fa-user"></i>
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            {% if not logged %}
+              <li><a href="{{ register }}" class="dropdown-item">{{ text_register }}</a></li>
+              <li><a href="{{ login }}" class="dropdown-item">{{ text_login }}</a></li>
+            {% else %}
+              <li><a href="{{ account }}" class="dropdown-item">{{ text_account }}</a></li>
+              <li><a href="{{ order }}" class="dropdown-item">{{ text_order }}</a></li>
+              <li><a href="{{ logout }}" class="dropdown-item">{{ text_logout }}</a></li>
+            {% endif %}
+          </ul>
+        </div>
+
+        <!-- Cart -->
+        <div class="jap-cart" id="cart">
+          {{ cart }}
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    {{ menu }}
+<style>
+
+/* JAP Creations Header */
+
+.jap-header {
+    width: 100%;
+    background: #fbf9f5;
+    border-bottom: 1px solid #c6a45b;
+    position: relative;
+    z-index: 999;
+}
+
+.jap-header-inner {
+    width: 100%;
+    min-height: 110px;
+    padding: 10px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* Logo */
+
+.jap-logo {
+    flex: 0 0 250px;
+}
+
+.jap-logo img {
+    max-width: 240px;
+    max-height: 75px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Navigation */
+
+.jap-navigation {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+.jap-navigation #menu {
+    width: 100%;
+    background: transparent;
+    border: 0;
+}
+
+.jap-navigation #menu .navbar-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.jap-navigation #menu .nav-link,
+.jap-navigation #menu .navbar-nav > li > a {
+    color: #111 !important;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 12px 8px;
+    white-space: nowrap;
+}
+
+/* Right Icons */
+
+.jap-header-actions {
+    flex: 0 0 110px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 25px;
+}
+
+.jap-account > a {
+    color: #111;
+    font-size: 29px;
+    text-decoration: none;
+}
+
+.jap-account .dropdown-toggle::after {
+    display: none;
+}
+
+.jap-account .dropdown-menu {
+    min-width: 160px;
+    z-index: 1001;
+}
+
+/* Cart */
+
+.jap-cart {
+    display: flex;
+    align-items: center;
+}
+
+.jap-cart button,
+.jap-cart .btn {
+    background: transparent !important;
+    border: 0 !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    font-size: 25px;
+    padding: 0 !important;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+    .jap-header-inner {
+        min-height: 85px;
+        padding: 10px 20px;
+        gap: 15px;
+    }
+
+    .jap-logo {
+        flex: 0 0 180px;
+    }
+
+    .jap-logo img {
+        max-width: 175px;
+        max-height: 60px;
+    }
+
+    .jap-navigation {
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+
+    .jap-navigation #menu .navbar-nav {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+    }
+
+    .jap-navigation #menu .nav-link,
+    .jap-navigation #menu .navbar-nav > li > a {
+        font-size: 14px;
+    }
+
+    .jap-header-actions {
+        flex: 0 0 85px;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 575px) {
+    .jap-header-inner {
+        min-height: 75px;
+        padding: 8px 12px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .jap-logo {
+        flex: 1;
+    }
+
+    .jap-logo img {
+        max-width: 145px;
+        max-height: 48px;
+    }
+
+    .jap-header-actions {
+        flex: 0 0 auto;
+        gap: 18px;
+    }
+
+    .jap-account > a {
+        font-size: 24px;
+    }
+
+    .jap-cart button,
+    .jap-cart .btn {
+        font-size: 22px;
+    }
+
+    .jap-navigation {
+        flex: 0 0 100%;
+        order: 3;
+        overflow-x: auto;
+    }
+}
+
+
+</style>

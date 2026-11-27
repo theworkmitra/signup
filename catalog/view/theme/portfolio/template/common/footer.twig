@@ -1,0 +1,12 @@
+</main>
+<footer class="ft ft-single"><div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <span>{{ powered }}</span>
+  <ul class="list-inline mb-0"><li class="list-inline-item"><a href="{{ contact }}">{{ text_contact }}</a></li><li class="list-inline-item"><a href="{{ sitemap }}">{{ text_sitemap }}</a></li></ul>
+</div></footer>
+</div>
+{{ cookie }}
+<script src="{{ bootstrap }}" type="text/javascript"></script>
+{% for script in scripts %}
+  <script src="{{ script.href }}" type="text/javascript"></script>
+{% endfor %}
+</body></html>

@@ -1,0 +1,15 @@
+{{ header }}
+<div id="common-home" class="container">
+  <section class="hm hm-gallery"><span class="hm-eyebrow">Contemporary art & craft</span><h1>Where every piece tells a story</h1><p>Original artworks, prints and handmade pieces from independent creators.</p><a href="index.php?route=product/search&amp;search=&amp;language=en-gb" class="hm-underline">Explore the gallery &rarr;</a></section>
+  <div class="hm-strip"><span><i class="fa-solid fa-palette"></i> Original works</span><span><i class="fa-solid fa-frame"></i> Framed prints</span><span><i class="fa-solid fa-hand"></i> Handmade</span><span><i class="fa-solid fa-box-open"></i> Safe packing</span></div>
+  {% if gm_categories %}
+  <section class="sec"><h2 class="sec-title">Browse the Gallery</h2><div class="cat-grid">{% for c in gm_categories %}<a class="cat" href="{{ c.href }}">{% if c.thumb %}<img src="{{ c.thumb }}" alt="{{ c.name }}"/>{% else %}<span class="cat-ic"><i class="fa-solid fa-tag"></i></span>{% endif %}<span>{{ c.name }}</span></a>{% endfor %}</div></section>
+  {% endif %}
+  <section class="sec"><div class="offers-grid"><div class="offer"><h3>Originals</h3><p>One of a kind works</p></div><div class="offer"><h3>Limited Prints</h3><p>Signed and numbered</p></div><div class="offer"><h3>Commissions</h3><p>Made just for you</p></div></div></section>
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}{{ content_bottom }}</div>
+    {{ column_right }}</div>
+  <section class="sec"><h2 class="sec-title">Collectors say</h2><div class="review-grid"><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Loved the quality and the quick delivery. Will order again!&rdquo;</p><b>Priya S.</b></div><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Exactly as shown. Packaging was lovely and support was helpful.&rdquo;</p><b>Rahul M.</b></div><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Great prices and an easy checkout. Highly recommended.&rdquo;</p><b>Anita K.</b></div></div></section>
+  <section class="sec"><div class="news-strip"><h3>Get offers and new arrivals in your inbox</h3><a href="index.php?route=account/newsletter&amp;language=en-gb" class="btn btn-light btn-lg">Subscribe</a></div></section>
+</div>
+{{ footer }}

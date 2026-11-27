@@ -1,0 +1,15 @@
+<div class="text-end"><button type="button" id="button-confirm" class="btn btn-primary">{{ button_confirm }}</button></div>
+<div id="gmm-pay-message" class="text-danger mt-2" role="alert"></div>
+<script>
+(function () {
+  var btn = document.getElementById('button-confirm'), box = document.getElementById('gmm-pay-message');
+  function say(t) { box.textContent = t || ''; }
+  btn.onclick = function () {
+    btn.disabled = true; say('{{ text_loading }}');
+    fetch('{{ order_url }}', { method: 'POST' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.url) { location.href = j.url; return; }
+      say(j.error || '{{ error_gateway }}'); btn.disabled = false;
+    }).catch(function () { say('{{ error_gateway }}'); btn.disabled = false; });
+  };
+})();
+</script>

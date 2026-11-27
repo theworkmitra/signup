@@ -1,0 +1,46 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end"><a href="{{ add }}" data-bs-toggle="tooltip" title="Add New" class="btn btn-primary"><i class="fa-solid fa-plus"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if success %}<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> {{ success }}</div>{% endif %}
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-list"></i> {{ heading_title }}</div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover">
+            <thead>
+              <tr><td>Title</td><td class="text-center">Status</td><td class="text-end">Sort</td><td>Added</td><td class="text-end">Action</td></tr>
+            </thead>
+            <tbody>
+              {% for item in items %}
+                <tr>
+                  <td>{{ item.title|e }}</td>
+                  <td class="text-center">{{ item.status }}</td>
+                  <td class="text-end">{{ item.sort_order }}</td>
+                  <td>{{ item.date_added }}</td>
+                  <td class="text-end">
+                    <a href="{{ item.edit }}" class="btn btn-primary"><i class="fa-solid fa-pencil"></i></a>
+                    <a href="{{ item.delete }}" onclick="return confirm('Delete this item?');" class="btn btn-danger"><i class="fa-regular fa-trash-can"></i></a>
+                  </td>
+                </tr>
+              {% else %}
+                <tr><td class="text-center" colspan="5">Nothing added yet. Click + to add.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

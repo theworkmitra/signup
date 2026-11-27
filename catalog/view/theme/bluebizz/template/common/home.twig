@@ -1,0 +1,15 @@
+{{ header }}
+<div id="common-home" class="container">
+  <section class="hs"><div class="hs-slide"><div class="hs-emoji">📈</div><h2>Grow with confidence</h2><p>Reliable products and services for ambitious teams</p><a href="index.php?route=product/search&amp;search=&amp;language=en-gb" class="btn btn-primary btn-lg">Explore Solutions</a></div><div class="hs-slide"><div class="hs-emoji">🤝</div><h2>Partners you can trust</h2><p>Dedicated support from people who know your business</p><a href="index.php?route=product/search&amp;search=&amp;language=en-gb" class="btn btn-primary btn-lg">Meet Our Team</a></div><div class="hs-slide"><div class="hs-emoji">⚙️</div><h2>Built for scale</h2><p>Solutions that grow as your business does</p><a href="index.php?route=product/search&amp;search=&amp;language=en-gb" class="btn btn-primary btn-lg">Get a Quote</a></div></section>
+  <div class="hm-stats"><div><b>10K+</b><span>Happy clients</span></div><div><b>500+</b><span>Products</span></div><div><b>24/7</b><span>Support</span></div><div><b>99%</b><span>On-time delivery</span></div></div>
+  {% if gm_categories %}
+  <section class="sec"><h2 class="sec-title">Our Solutions</h2><div class="cat-grid">{% for c in gm_categories %}<a class="cat" href="{{ c.href }}">{% if c.thumb %}<img src="{{ c.thumb }}" alt="{{ c.name }}"/>{% else %}<span class="cat-ic"><i class="fa-solid fa-tag"></i></span>{% endif %}<span>{{ c.name }}</span></a>{% endfor %}</div></section>
+  {% endif %}
+  <section class="sec"><div class="offers-grid"><div class="offer"><h3>Bulk Orders</h3><p>Special pricing for teams</p></div><div class="offer"><h3>Priority Support</h3><p>Fast response, always</p></div><div class="offer"><h3>Custom Quotes</h3><p>Tailored to your needs</p></div></div></section>
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}{{ content_bottom }}</div>
+    {{ column_right }}</div>
+  <section class="sec"><h2 class="sec-title">Trusted by growing businesses</h2><div class="review-grid"><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Loved the quality and the quick delivery. Will order again!&rdquo;</p><b>Priya S.</b></div><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Exactly as shown. Packaging was lovely and support was helpful.&rdquo;</p><b>Rahul M.</b></div><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Great prices and an easy checkout. Highly recommended.&rdquo;</p><b>Anita K.</b></div></div></section>
+  <section class="sec"><div class="news-strip"><h3>Get offers and new arrivals in your inbox</h3><a href="index.php?route=account/newsletter&amp;language=en-gb" class="btn btn-light btn-lg">Subscribe</a></div></section>
+</div>
+{{ footer }}

@@ -1,0 +1,19 @@
+/* Grocery Store Theme - grocery: apna alag design. Default ka CSS pehle lagta hai, ye uske upar. */
+:root{--c1:#16a34a;--c2:#14532d;--bg:#f0fdf4;--ink:#14532d;--page:#ffffff;--rad:14px;--btn:999px;--font:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;--hfont:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+body{font-family:var(--font);color:var(--ink);background:var(--page)}
+h1,h2,h3,h4,h5{font-family:var(--hfont);color:var(--ink)}
+a{color:var(--c1)}
+.btn-primary{background:var(--c1);border-color:var(--c1);border-radius:var(--btn)}.btn-primary:hover{filter:brightness(.9);background:var(--c1);border-color:var(--c1)}
+.btn-light{border-radius:var(--btn)}
+.price-new,.price{color:var(--c1);font-weight:700}.price-old{color:#999}
+.product-thumb{border-radius:var(--rad)}
+.tb{background:var(--c2);color:#fff;font-size:.82rem;padding:.4rem 0}.tb a{color:#fff!important}
+.hd-search{background:var(--page);padding:.8rem 0;border-bottom:3px solid var(--c1);position:sticky;top:0;z-index:999}
+.hd-search #logo a{font-size:1.5rem;font-weight:800;color:var(--c1);text-decoration:none}
+.hd-search #search .form-control{border:2px solid var(--c1);border-radius:999px 0 0 999px;padding:.6rem 1rem}.hd-search #search .btn{border-radius:0 999px 999px 0;background:var(--c1);border-color:var(--c1);color:#fff}
+.mn #menu{background:var(--bg);border-radius:0;margin-bottom:1rem}.mn #menu .nav-link{color:var(--ink);font-weight:700}
+.ft-wave{background:var(--c1);color:#fff;margin-top:4rem;position:relative;padding-bottom:1.5rem}.ft-waveline{height:40px;background:radial-gradient(circle at 20px -5px,var(--page) 22px,transparent 23px) 0 0/40px 40px repeat-x;margin-top:-1px}.ft-wave a,.ft-wave h5{color:#fff}.ft-social{text-align:center;font-size:1.6rem;margin:1rem 0;display:flex;justify-content:center;gap:1.2rem}
+.cd-compact{border:1px solid rgba(0,0,0,.08);background:var(--bg);padding:.6rem;transition:box-shadow .2s}.cd-compact:hover{box-shadow:0 6px 18px rgba(0,0,0,.15)}.cd-compact .image{position:relative;text-align:center}.cd-compact .cd-tag{position:absolute;top:6px;left:6px;background:#facc15;color:#422006;font-weight:800;font-size:.7rem;padding:.15rem .5rem;border-radius:999px}.cd-compact h4{font-size:.95rem;font-weight:700;margin:.5rem 0 .2rem}.cd-compact h4 a{color:var(--ink);text-decoration:none}.cd-row .price-new{font-size:1.2rem}.cd-compact .cd-actions{display:flex;gap:.35rem;margin-top:.4rem}.cd-compact .cd-add{flex:1;border-radius:999px}
+.hm-rainbow{background:linear-gradient(120deg,#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7);color:#fff;text-align:center;padding:3.5rem 1rem;margin:1rem 0 1.5rem;border-radius:24px}.hm-rainbow h1{color:#fff;font-size:clamp(2rem,5vw,3.4rem);text-shadow:0 2px 6px rgba(0,0,0,.25)}.hm-rainbow p{font-size:1.1rem;margin-bottom:1.2rem}.hm-chips{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-bottom:2rem}.hm-chip{padding:.5rem 1.1rem;border-radius:999px;color:#fff;font-weight:700}.hm-chip0{background:#ef4444}.hm-chip1{background:#f59e0b}.hm-chip2{background:#22c55e}.hm-chip3{background:#3b82f6}
+.hm-art::after{content:'🥦';}
+.hm-rainbow{background:linear-gradient(135deg,#16a34a,#4ade80)}.hm-chip0{background:#16a34a}.hm-chip1{background:#f59e0b}.hm-chip2{background:#ef4444}.hm-chip3{background:#0ea5e9}.tb{background:#14532d}

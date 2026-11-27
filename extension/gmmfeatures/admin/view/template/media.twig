@@ -1,0 +1,27 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <h1>Media Gallery</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-body text-center py-5">
+        <p class="lead">Apni images upload karo, folders banao aur purani images delete karo.</p>
+        <img src="{{ placeholder }}" id="thumb-gallery" data-oc-placeholder="{{ placeholder }}" class="d-none" alt=""/>
+        <input type="hidden" id="input-gallery" value=""/>
+        <button type="button" id="gm-open-gallery" data-oc-toggle="image" data-oc-target="#input-gallery" data-oc-thumb="#thumb-gallery" class="btn btn-primary btn-lg"><i class="fa-regular fa-images"></i> Open Media Gallery</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript"><!--
+$(function () { setTimeout(function () { $('#gm-open-gallery').trigger('click'); }, 400); });
+//--></script>
+{{ footer }}

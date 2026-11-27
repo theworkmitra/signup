@@ -1,0 +1,28 @@
+{% if error %}
+  <div class="text-danger" role="alert">{{ error }}</div>
+{% else %}
+  <div class="border rounded p-3 mb-3">
+    <p class="mb-1">{{ text_pay_to }} <b>{{ upi_id }}</b></p>
+    <p class="mb-2">{{ text_amount }} <b>{{ amount }}</b></p>
+    {% if qr %}<img src="{{ qr }}" alt="UPI QR" style="max-width:200px" class="d-block mb-2">{% endif %}
+    <a href="{{ pay_link }}" class="btn btn-outline-primary btn-sm">{{ button_open_app }}</a>
+    {% if instructions %}<p class="small text-muted mt-2 mb-0">{{ instructions }}</p>{% endif %}
+  </div>
+  <div class="input-group mb-2">
+    <input type="text" id="gmm-utr" class="form-control" placeholder="{{ entry_utr }}" maxlength="30" autocomplete="off">
+    <button type="button" id="button-confirm" class="btn btn-primary">{{ button_confirm }}</button>
+  </div>
+  <div id="gmm-pay-message" class="text-danger" role="alert"></div>
+  <script>
+  (function () {
+    var btn = document.getElementById('button-confirm'), box = document.getElementById('gmm-pay-message'), utr = document.getElementById('gmm-utr');
+    btn.onclick = function () {
+      btn.disabled = true; box.textContent = '';
+      var fd = new FormData(); fd.append('utr', utr.value);
+      fetch('{{ confirm_url }}', { method: 'POST', body: fd }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.redirect) { location.href = j.redirect; } else { box.textContent = j.error || '{{ error_gateway }}'; btn.disabled = false; }
+      }).catch(function () { box.textContent = '{{ error_gateway }}'; btn.disabled = false; });
+    };
+  })();
+  </script>
+{% endif %}

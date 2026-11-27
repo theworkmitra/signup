@@ -1,0 +1,15 @@
+# BEGIN GMM TENANTS
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^([a-z0-9-]+)\.theworkmitra\.estore\.com(:[0-9]+)?$ [NC]
+RewriteCond %1 !^www$ [NC]
+RewriteRule ^image/(?!tenants/)(.+)$ image/tenants/%1/$1 [L]
+RewriteCond %{HTTP_HOST} !^([a-z0-9-]+\.)?theworkmitra\.estore\.com(:[0-9]+)?$ [NC]
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+RewriteRule ^image/(?!tenants/)(.+)$ gmm_image.php?f=$1 [L,QSA]
+</IfModule>
+# END GMM TENANTS
+
+
+
+

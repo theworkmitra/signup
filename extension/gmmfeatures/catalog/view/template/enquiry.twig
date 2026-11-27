@@ -1,0 +1,25 @@
+{{ header }}
+<div id="gmm-enquiry" class="container">
+  <ol class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ol>
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}
+      <h1>Send us an enquiry</h1>
+      {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+      {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+      <form action="{{ action }}" method="post" class="mb-4" style="max-width:640px;">
+        <div class="mb-3"><label class="form-label">Name *</label><input type="text" name="name" value="{{ name }}" class="form-control" maxlength="64"/></div>
+        <div class="mb-3"><label class="form-label">Email *</label><input type="email" name="email" value="{{ email }}" class="form-control"/></div>
+        <div class="mb-3"><label class="form-label">Phone</label><input type="text" name="phone" value="{{ phone }}" class="form-control" maxlength="32"/></div>
+        <div class="mb-3"><label class="form-label">Subject</label><input type="text" name="subject" value="{{ subject }}" class="form-control" maxlength="200"/></div>
+        <div class="mb-3"><label class="form-label">Message *</label><textarea name="message" rows="5" class="form-control" maxlength="2000">{{ message }}</textarea></div>
+        <div style="position:absolute;left:-9999px;" aria-hidden="true"><input type="text" name="website" value="" tabindex="-1" autocomplete="off"/></div>
+        <button type="submit" class="btn btn-primary">Send Enquiry</button>
+      </form>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+{{ footer }}

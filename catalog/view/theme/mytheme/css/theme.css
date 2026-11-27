@@ -1,0 +1,12 @@
+/* mytheme theme: default ka CSS pehle lagta hai, ye uske upar */
+:root{--th:#e11d48;--th-soft:color-mix(in srgb,var(--th) 8%,#fff)}
+a{color:var(--th)}
+.btn-primary{background:var(--th);border-color:var(--th)}
+.btn-primary:hover{filter:brightness(.9)}
+nav#top{background:var(--th)}nav#top a,nav#top .dropdown-toggle{color:#fff!important}
+.product-thumb{border:1px solid color-mix(in srgb,var(--th) 25%,#fff);border-radius:12px;background:var(--th-soft);transition:box-shadow .2s}
+.product-thumb:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--th) 30%,transparent)}
+.price-new,.price{color:var(--th);font-weight:700}
+footer{background:var(--th);color:#fff;margin-top:3rem}footer a,footer h5{color:#fff}
+.th-hero{background:linear-gradient(135deg,var(--th),color-mix(in srgb,var(--th) 55%,#000));color:#fff;text-align:center;padding:3.5rem 1rem;margin:1rem 0 2rem;border-radius:14px}
+.th-hero h1{color:#fff;margin:0 0 .5rem;font-size:clamp(1.8rem,4.5vw,3rem)}.th-hero p{margin:0 0 1.2rem;font-size:1.1rem;opacity:.95}

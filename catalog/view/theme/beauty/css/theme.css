@@ -1,0 +1,20 @@
+/* Beauty & Cosmetics Theme - beauty: apna alag design. Default ka CSS pehle lagta hai, ye uske upar. */
+:root{--c1:#e11d48;--c2:#881337;--bg:#fff1f2;--ink:#1f2937;--page:#fffafb;--rad:20px;--btn:999px;--font:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;--hfont:Georgia,'Times New Roman',serif}
+body{font-family:var(--font);color:var(--ink);background:var(--page)}
+h1,h2,h3,h4,h5{font-family:var(--hfont);color:var(--ink)}
+a{color:var(--c1)}
+.btn-primary{background:var(--c1);border-color:var(--c1);border-radius:var(--btn)}.btn-primary:hover{filter:brightness(.9);background:var(--c1);border-color:var(--c1)}
+.btn-light{border-radius:var(--btn)}
+.price-new,.price{color:var(--c1);font-weight:700}.price-old{color:#999}
+.product-thumb{border-radius:var(--rad)}
+.tb{background:var(--bg);font-size:.8rem;padding:.35rem 0}.tb a{color:var(--ink)}
+.hd-center{padding:1.5rem 0}.hd-center #logo a{font-family:var(--hfont);font-size:2rem;letter-spacing:4px;text-transform:uppercase;text-decoration:none;color:var(--c2)}
+.hd-center #search .form-control{border:0;border-bottom:1px solid #999;border-radius:0;background:transparent}.hd-center #search .btn{border:0;background:transparent;color:var(--ink)}
+.mn-center #menu{background:transparent;border-top:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.12);margin-bottom:1.5rem}
+.mn-center #menu .navbar-nav{margin:0 auto}.mn-center #menu .nav-link{text-transform:uppercase;letter-spacing:2px;font-size:.8rem;color:var(--ink)}
+.ft-center{background:var(--bg);border-top:1px solid rgba(0,0,0,.1);padding:3rem 0 1.5rem;margin-top:3rem}.ft-brand{font-family:var(--hfont);font-size:1.8rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:1rem}.ft-links a{color:var(--ink);text-transform:uppercase;letter-spacing:2px;font-size:.75rem;margin:0 .6rem}.ft-copy{color:#888;font-size:.8rem;margin-top:1.5rem}
+.cd-pastel{border:0;background:var(--bg);overflow:hidden}.cd-pastel .image{position:relative}.cd-fav{position:absolute;top:10px;right:10px;border:0;background:#fff;color:var(--c1);width:36px;height:36px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.15)}.cd-pastel .content{padding:.8rem 1rem 1rem;text-align:center}.cd-pastel h4{font-size:1rem}.cd-pastel h4 a{color:var(--ink);text-decoration:none}.cd-pastel .cd-add{width:100%;margin-top:.4rem}
+.hm-split{padding:2.5rem 0}.hm-split h1{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:1rem}.hm-split p{font-size:1.1rem;opacity:.8;margin-bottom:1.5rem}.hm-art{min-height:300px;border-radius:var(--rad);background:radial-gradient(circle at 25% 30%,var(--c1) 0,transparent 55%),radial-gradient(circle at 75% 70%,color-mix(in srgb,var(--c1) 35%,#fff) 0,transparent 50%),var(--bg);display:flex;align-items:center;justify-content:center;font-size:7rem}
+.hm-card{background:var(--bg);border-radius:var(--rad);padding:1.2rem;height:100%;text-align:center}.hm-card i{font-size:1.8rem;color:var(--c1);margin-bottom:.5rem}.hm-card h5{margin:.3rem 0}.hm-card p{margin:0;font-size:.88rem;opacity:.75}
+.hm-art::after{content:'💄';}
+.hm-art{font-size:8rem}.hd-center #logo a{font-style:italic;text-transform:none;letter-spacing:1px}

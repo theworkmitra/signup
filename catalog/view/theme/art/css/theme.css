@@ -1,0 +1,19 @@
+/* Art Gallery Theme - art: apna alag design. Default ka CSS pehle lagta hai, ye uske upar. */
+:root{--c1:#7c3aed;--c2:#111111;--bg:#f5f3ff;--ink:#1f2937;--page:#fbfaf7;--rad:0px;--btn:0px;--font:'Helvetica Neue',Arial,sans-serif;--hfont:'Palatino Linotype',Palatino,'Book Antiqua',serif}
+body{font-family:var(--font);color:var(--ink);background:var(--page)}
+h1,h2,h3,h4,h5{font-family:var(--hfont);color:var(--ink)}
+a{color:var(--c1)}
+.btn-primary{background:var(--c1);border-color:var(--c1);border-radius:var(--btn)}.btn-primary:hover{filter:brightness(.9);background:var(--c1);border-color:var(--c1)}
+.btn-light{border-radius:var(--btn)}
+.price-new,.price{color:var(--c1);font-weight:700}.price-old{color:#999}
+.product-thumb{border-radius:var(--rad)}
+.hd-minimal{position:sticky;top:0;z-index:1000;background:var(--page);border-bottom:1px solid rgba(128,128,128,.25);padding:.6rem 0;backdrop-filter:blur(6px)}
+.hd-minimal #logo a{font-size:1.3rem;font-weight:800;color:var(--ink);text-decoration:none;font-family:var(--hfont)}
+.mn-inline #menu{background:transparent;border:0;margin:0;padding:0}.mn-inline #menu .nav-link,.mn-inline #menu .navbar-brand{color:var(--ink)}
+.hd-icons a{color:var(--ink);text-decoration:none}
+.ft-big{background:var(--bg);margin-top:3rem;padding:3rem 0 1.5rem;overflow:hidden}.ft-giant{font-family:var(--hfont);font-size:clamp(3rem,12vw,9rem);line-height:1;font-weight:800;color:rgba(0,0,0,.08);margin-bottom:1.5rem;text-transform:uppercase}.ft-big a{color:var(--ink)}
+.cd-overlay{border:0;position:relative}.cd-overlay .image{position:relative;overflow:hidden}.cd-over{position:absolute;left:0;right:0;bottom:-60px;display:flex;transition:bottom .3s}.cd-overlay:hover .cd-over{bottom:0}.cd-over button{flex:1;border:0;background:rgba(17,17,17,.92);color:#fff;padding:.75rem;text-transform:uppercase;letter-spacing:2px;font-size:.75rem}.cd-over button:hover{background:var(--c1)}.cd-overlay .content{padding:.85rem 0;text-align:center}.cd-overlay h4{font-size:.95rem;font-weight:400}.cd-overlay h4 a{color:var(--ink);text-decoration:none}
+.hm-gallery{padding:4rem 0 2.5rem;text-align:left;border-bottom:1px solid rgba(0,0,0,.15);margin-bottom:2rem}.hm-eyebrow{text-transform:uppercase;letter-spacing:5px;font-size:.75rem;opacity:.6}.hm-gallery h1{font-size:clamp(2.4rem,7vw,5rem);font-weight:400;line-height:1.05;margin:.8rem 0}.hm-gallery p{max-width:520px;opacity:.75}.hm-underline{color:var(--ink);border-bottom:2px solid var(--c1);text-decoration:none;font-weight:600}
+.hm-strip{display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:2rem}.hm-strip span{font-size:.9rem;letter-spacing:1px;opacity:.8}.hm-strip i{color:var(--c1);margin-right:.3rem}
+.hm-art::after{content:'🎨';}
+.hd-minimal{background:#fbfaf7}.btn-primary{text-transform:uppercase;letter-spacing:2px;font-size:.78rem}.cd-over button{background:rgba(124,58,237,.95)}

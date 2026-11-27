@@ -1,0 +1,12 @@
+{{ header }}
+<div id="common-home" class="container">
+  <section class="hm hm-pf"><h1>Hi, I'm <span>Your Name</span></h1><p>Designer and developer building thoughtful digital work. Take a look at some of my recent projects below.</p><a href="#content" class="btn btn-primary btn-lg">View Projects</a> <a href="index.php?route=information/contact&amp;language=en-gb" class="btn btn-light btn-lg">Contact Me</a></section>
+  {% if gm_categories %}
+  <section class="sec"><h2 class="sec-title">Work Categories</h2><div class="cat-grid">{% for c in gm_categories %}<a class="cat" href="{{ c.href }}">{% if c.thumb %}<img src="{{ c.thumb }}" alt="{{ c.name }}"/>{% else %}<span class="cat-ic"><i class="fa-solid fa-tag"></i></span>{% endif %}<span>{{ c.name }}</span></a>{% endfor %}</div></section>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}{{ content_bottom }}</div>
+    {{ column_right }}</div>
+  <section class="sec"><h2 class="sec-title">Client words</h2><div class="review-grid"><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Delivered on time and the result was beyond what we imagined.&rdquo;</p><b>Client A</b></div><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Clear communication and thoughtful design at every step.&rdquo;</p><b>Client B</b></div><div class="review"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;A pleasure to work with. We will be back.&rdquo;</p><b>Client C</b></div></div></section>
+</div>
+{{ footer }}
