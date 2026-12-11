@@ -118,5 +118,5 @@ function gmm_pay_url(string $sub): string {
 	$sig = substr(hash_hmac('sha256', $sub . '|' . $ts, $conf['secret']), 0, 32);
 	$token = rtrim(strtr(base64_encode($sub . '|' . $ts), '+/', '-_'), '=') . '.' . $sig;
 
-	return ($conf['scheme'] ?? 'http') . '://' . $conf['main_domain'] . '/pay.php?t=' . $token;
+	return ($conf['scheme'] ?? 'http') . '://' . ($conf['platform_host'] ?? $conf['main_domain']) . '/pay.php?t=' . $token;
 }

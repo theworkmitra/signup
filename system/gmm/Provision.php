@@ -7,7 +7,7 @@ require_once __DIR__ . '/Settings.php';
 require_once __DIR__ . '/Mail.php';
 
 class GmmProvision {
-	public static array $reserved = ['www', 'admin', 'administrator', 'controlpanel', 'panel', 'estore', 'mail', 'smtp', 'ftp', 'api', 'master', 'template', 'tpl', 'root', 'support', 'help', 'static', 'cdn', 'ns1', 'ns2', 'mysql', 'ssh', 'localhost', 'signup', 'platform', 'default', 'tenants'];
+	public static array $reserved = ['www', 'admin', 'administrator', 'controlpanel', 'panel', 'estore', 'mail', 'smtp', 'ftp', 'api', 'master', 'template', 'tpl', 'root', 'support', 'help', 'static', 'cdn', 'ns1', 'ns2', 'mysql', 'ssh', 'localhost', 'signup', 'platform', 'default', 'tenants', 'app', 'backend', 'dashboard', 'login', 'logout', 'billing', 'pay', 'payment', 'webhook', 'ovaam', 'webmail', 'imap', 'pop', 'mx'];
 
 	/** Store owners must never get these: they could run code on the shared server. */
 	public static array $blocked = ['marketplace/installer', 'marketplace/modification', 'marketplace/startup', 'marketplace/event', 'marketplace/cron', 'marketplace/marketplace', 'design/theme', 'tool/backup', 'common/developer', 'user/api'];
@@ -73,8 +73,8 @@ class GmmProvision {
 		return $db;
 	}
 
+	/** One shared connection (a temporary connection object would be closed while a prepared statement still needs it). */
 	public static function master(): mysqli {
-		/* One shared connection (a temporary connection object is closed while a prepared statement still needs it). */
 		static $db = null;
 
 		if ($db === null) {
@@ -213,13 +213,14 @@ class GmmProvision {
 
 		$master = self::master();
 
+		if (self::tenant($sub)) {
+			throw new InvalidArgumentException('Ye store address pehle se kisi ne le liya hai, koi aur chuno.');
+		}
+
 		$imageDir = self::root() . 'image/tenants/' . $sub;
 		$storageDir = self::root() . 'system/storage/tenants/' . $sub;
 
-		$probe = self::prov();
-		$exists = $probe->query("SHOW DATABASES LIKE '" . $dbName . "'")->num_rows > 0;
-
-		if ($exists || is_dir($imageDir) || is_dir($storageDir)) {
+		if (self::prov()->query("SHOW DATABASES LIKE '" . $dbName . "'")->num_rows > 0 || is_dir($imageDir) || is_dir($storageDir)) {
 			throw new InvalidArgumentException('Is naam ka purana data pada hai. Koi aur naam chuno (ya admin se purana data saaf karwao).');
 		}
 
@@ -337,8 +338,7 @@ class GmmProvision {
 			'plan'    => $plan,
 			'expires' => (string)$expires,
 			'email'   => $email,
-			'name'    => $name,
-			'password' => $pass
+			'name'    => $name
 		];
 
 		GmmMail::welcome($info);
@@ -949,5 +949,93 @@ class GmmProvision {
 		$src->close();
 
 		return $report;
+	}
+
+	// ------------------------------------------------------------------ client ip + rate limits
+	/** Real visitor IP. nginx/Apache sit in front, so REMOTE_ADDR is 127.0.0.1; trust X-Real-IP only from loopback. */
+	public static function clientIp(): string {
+		$ip = (string)($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+
+		if (in_array($ip, ['127.0.0.1', '::1'], true)) {
+			foreach (['HTTP_X_REAL_IP', 'HTTP_X_FORWARDED_FOR'] as $h) {
+				if (!empty($_SERVER[$h])) {
+					$c = trim(explode(',', (string)$_SERVER[$h])[0]);
+
+					if (filter_var($c, FILTER_VALIDATE_IP)) {
+						return $c;
+					}
+				}
+			}
+		}
+
+		return $ip;
+	}
+
+	private static function rateFile(string $bucket): string {
+		$dir = self::root() . 'system/storage/tenants/_rate';
+		@mkdir($dir, 0775, true);
+
+		return $dir . '/' . preg_replace('/[^a-z0-9_]/i', '', $bucket) . '.json';
+	}
+
+	public static function rateHits(string $bucket, int $window): int {
+		$list = (array)json_decode((string)@file_get_contents(self::rateFile($bucket)), true);
+
+		return count(array_filter($list, fn($t) => $t > time() - $window));
+	}
+
+	public static function rateAdd(string $bucket, int $window = 3600): void {
+		$file = self::rateFile($bucket);
+		$fp = fopen($file, 'c+');
+
+		if (!$fp) {
+			return;
+		}
+
+		flock($fp, LOCK_EX);
+		$list = array_filter((array)json_decode((string)stream_get_contents($fp), true), fn($t) => $t > time() - $window);
+		$list[] = time();
+		ftruncate($fp, 0);
+		rewind($fp);
+		fwrite($fp, json_encode(array_values($list)));
+		flock($fp, LOCK_UN);
+		fclose($fp);
+	}
+
+	/** Is this store address free? Returns null if free, or the reason. */
+	public static function subTaken(string $sub): ?string {
+		if ($e = self::validateSub($sub)) {
+			return $e;
+		}
+
+		if (self::tenant($sub) || self::prov()->query("SHOW DATABASES LIKE 'store_" . $sub . "'")->num_rows > 0 || is_dir(self::root() . 'image/tenants/' . $sub) || is_dir(self::root() . 'system/storage/tenants/' . $sub)) {
+			return 'Ye address pehle se kisi ne le liya hai, koi aur chuno.';
+		}
+
+		return null;
+	}
+
+	public static function platformHost(): string {
+		$c = self::conf();
+
+		return $c['platform_host'] ?? $c['main_domain'];
+	}
+
+	/** After a domain change: point every store's own url setting at its new address. */
+	public static function rehostUrls(): int {
+		$conf = self::conf();
+		$n = 0;
+
+		foreach (self::listing() as $row) {
+			$t = self::tenant($row['sub']);
+			$host = !empty($t['custom_domain']) ? $t['custom_domain'] : $t['sub'] . '.' . $conf['main_domain'];
+
+			self::tenantUrl($t, ($conf['scheme'] ?? 'http') . '://' . $host . '/');
+			$n++;
+		}
+
+		self::forget();
+
+		return $n;
 	}
 }

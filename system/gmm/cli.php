@@ -128,6 +128,10 @@ try {
 			echo 'Done: ' . GmmProvision::buildTemplate() . "\n";
 			break;
 
+		case 'rehost-urls':
+			echo GmmProvision::rehostUrls() . " store(s) ke url update hue\n";
+			break;
+
 		case 'hosts':
 			echo implode("\n", GmmProvision::hostsLines()) . "\n";
 			break;
@@ -165,11 +169,11 @@ try {
 		case 'platform-password':
 			$pass = $opt['set'] ?? substr(bin2hex(random_bytes(8)), 0, 12);
 			GmmSettings::set('platform_password_hash', password_hash($pass, PASSWORD_DEFAULT));
-			echo "Platform admin password: $pass\n(Login: " . (GmmProvision::conf()['scheme'] ?? 'http') . '://' . GmmProvision::conf()['main_domain'] . "/platform.php)\n";
+			echo "Platform admin password: $pass\n(Login: " . (GmmProvision::conf()['scheme'] ?? 'http') . '://' . GmmProvision::platformHost() . "/platform.php)\n";
 			break;
 
 		default:
-			echo "Use: gmm-tenant create|list|stats|suspend|activate|delete|plan|extend|expiry|domain|plans|payments|cron|sync|template|hosts|nginx|themes|set|settings|mailtest|platform-password|migrate-master\n";
+			echo "Use: gmm-tenant create|list|stats|suspend|activate|delete|plan|extend|expiry|domain|plans|payments|cron|sync|template|hosts|nginx|themes|set|settings|mailtest|platform-password|migrate-master|rehost-urls\n";
 	}
 } catch (Throwable $e) {
 	fwrite(STDERR, 'ERROR: ' . $e->getMessage() . "\n");

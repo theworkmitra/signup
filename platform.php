@@ -15,7 +15,7 @@ function e($v): string {
 	return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
 }
 
-$ip = (string)($_SERVER['REMOTE_ADDR'] ?? '0');
+$ip = GmmProvision::clientIp();
 $lockDir = GmmProvision::root() . 'system/storage/tenants/_rate';
 $lockFile = $lockDir . '/platform_' . md5($ip) . '.json';
 @mkdir($lockDir, 0775, true);
@@ -122,6 +122,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 					}
 
 					$_SESSION['flash'] = 'Settings save ho gayi';
+					break;
+
+				case 'apisettings':
+					GmmSettings::set('api_origins', trim((string)($_POST['api_origins'] ?? '')));
+					GmmSettings::set('api_require_key', empty($_POST['api_require_key']) ? '0' : '1');
+
+					if (trim((string)($_POST['api_key_secret'] ?? '')) !== '') {
+						GmmSettings::set('api_key_secret', trim((string)$_POST['api_key_secret']));
+					}
+
+					$_SESSION['flash'] = 'API settings save ho gayi';
 					break;
 
 				case 'mailtest':
@@ -236,12 +247,13 @@ button{padding:.45rem .9rem;border:0;border-radius:9px;background:#222;color:#ff
 	<div><label>Key ID</label><input name="razorpay_key_id" value="' . e($g('razorpay_key_id')) . '"></div>
 	<div><label>Key Secret</label><input type="password" name="razorpay_key_secret" placeholder="' . ($g('razorpay_key_secret') ? '******** (badalna ho to likho)' : '') . '"></div>
 	<div><label>Webhook Secret</label><input type="password" name="razorpay_webhook_secret" placeholder="' . ($g('razorpay_webhook_secret') ? '********' : '') . '"></div></div>
-	<p><label><input type="checkbox" name="razorpay_mock" value="1"' . ($g('razorpay_mock') === '1' ? ' checked' : '') . '> Test mode (sirf local; asli paisa nahi)</label><br><small>Webhook URL (Razorpay dashboard me): ' . e($scheme . '://' . $conf['main_domain'] . '/razorpay_webhook.php') . ' &nbsp; Events: payment.captured, order.paid</small></p>
+	<p><label><input type="checkbox" name="razorpay_mock" value="1"' . ($g('razorpay_mock') === '1' ? ' checked' : '') . '> Test mode (sirf local; asli paisa nahi)</label><br><small>Webhook URL (Razorpay dashboard me): ' . e($scheme . '://' . GmmProvision::platformHost() . '/razorpay_webhook.php') . ' &nbsp; Events: payment.captured, order.paid</small></p>
 	<h3>Email</h3><div class="grid"><div><label>Kaise bhejna</label><select name="mail_transport">' . implode('', array_map(fn($k, $v) => '<option value="' . $k . '"' . ($g('mail_transport', 'log') === $k ? ' selected' : '') . '>' . $v . '</option>', ['log', 'smtp', 'mail'], ['Sirf log (test)', 'SMTP', 'Server mail()'])) . '</select></div>
 	<div><label>From email</label><input name="mail_from" value="' . e($g('mail_from')) . '"></div><div><label>From name</label><input name="mail_from_name" value="' . e($g('mail_from_name', 'GMM')) . '"></div>
 	<div><label>SMTP host</label><input name="smtp_host" value="' . e($g('smtp_host')) . '"></div><div><label>SMTP port</label><input name="smtp_port" value="' . e($g('smtp_port', '587')) . '"></div>
 	<div><label>SMTP security</label><select name="smtp_secure">' . implode('', array_map(fn($k) => '<option value="' . $k . '"' . ($g('smtp_secure', 'tls') === $k ? ' selected' : '') . '>' . $k . '</option>', ['tls', 'ssl', 'none'])) . '</select></div>
 	<div><label>SMTP user</label><input name="smtp_user" value="' . e($g('smtp_user')) . '"></div><div><label>SMTP password</label><input type="password" name="smtp_pass" placeholder="' . ($g('smtp_pass') ? '********' : '') . '"></div></div><p><button>Save settings</button></p>', '') ?>
+	<h3>Website API (ovaam.com signup)</h3><?= pform('apisettings', $csrf, [], '<div class="grid"><div><label>Allowed websites (browser se seedha call ke liye)</label><input name="api_origins" style="width:100%" value="' . e($g('api_origins')) . '" placeholder="https://ovaam.com,https://www.ovaam.com"></div><div><label>API key (ovaam-backend ke liye)</label><input type="password" name="api_key_secret" placeholder="' . ($g('api_key_secret') ? '******** (badalna ho to likho)' : 'lamba random key') . '"></div></div><p><label><input type="checkbox" name="api_require_key" value="1"' . ($g('api_require_key') === '1' ? ' checked' : '') . '> Sirf backend (API key ke bina koi store nahi bana sakta)</label><br><small>API URL: ' . e($scheme . '://' . GmmProvision::platformHost() . '/api.php') . '</small></p><p><button>Save API settings</button></p>', '') ?>
 	<h3>Test email</h3><?= pform('mailtest', $csrf, [], '<input type="email" name="to" placeholder="aapka email" required><button class="l">Bhejo</button>') ?></div>
 <?php endif; ?>
 </main>

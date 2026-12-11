@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		$val[$k] = trim((string)($_POST[$k] ?? ''));
 	}
 
-	$ip = (string)($_SERVER['REMOTE_ADDR'] ?? '0');
+	$ip = GmmProvision::clientIp();
 	$rateDir = GmmProvision::root() . 'system/storage/tenants/_rate';
 	$rateFile = $rateDir . '/' . md5($ip) . '.json';
 	@mkdir($rateDir, 0775, true);
