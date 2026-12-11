@@ -11,3 +11,4 @@ system/storage/session/*
 system/storage/modification/*
 Environment/env.ini
 system/storage/*
+system/gmm/conf.php
