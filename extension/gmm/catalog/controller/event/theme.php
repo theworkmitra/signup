@@ -44,12 +44,9 @@ class Theme extends \Opencart\System\Engine\Controller {
 		if (!$theme) {
 			return;
 		}
-// Fashion uses only its own assets; other themes keep default fallback.
-$folders = ($theme == 'fashion')
-    ? ['fashion']
-    : array_unique(['default', $theme == 'basic' ? 'default' : $theme]);
 
-foreach ($folders as $folder) {
+		// default theme loads for every theme first, then the active theme on top
+		foreach (array_unique(['default', $theme == 'basic' ? 'default' : $theme]) as $folder) {
 			$base = 'catalog/view/theme/' . $folder . '/';
 
 			foreach (['css', 'stylesheet'] as $dir) {
