@@ -16,6 +16,14 @@ class Menu extends \Opencart\System\Engine\Controller {
 	public function index(): string {
 		$this->load->language('common/menu');
 
+		$custom = $this->gmmMenu();
+
+		if ($custom) {
+			$data['categories'] = $custom;
+
+			return $this->load->view('common/menu', $data);
+		}
+
 		// Category
 		$this->load->model('catalog/category');
 
@@ -52,5 +60,88 @@ class Menu extends \Opencart\System\Engine\Controller {
 		}
 
 		return $this->load->view('common/menu', $data);
+	}
+
+	/**
+	 * Store owner's own menu (Design > Menu). Empty array = use the category menu.
+	 */
+	private function gmmMenu(): array {
+		$items = $this->config->get('gmm_menu_items');
+
+		if (is_string($items)) {
+			$items = json_decode($items, true);
+		}
+
+		if (!is_array($items) || !$items) {
+			return [];
+		}
+
+		$language_id = (string)$this->config->get('config_language_id');
+		$code = (string)$this->config->get('config_language');
+		$nodes = [];
+
+		foreach ($items as $item) {
+			if (!is_array($item) || empty($item['id'])) {
+				continue;
+			}
+
+			$titles = (array)($item['titles'] ?? []);
+			$title = trim((string)($titles[$language_id] ?? ''));
+
+			if ($title === '') {
+				foreach ($titles as $text) {
+					if (trim((string)$text) !== '') {
+						$title = trim((string)$text);
+
+						break;
+					}
+				}
+			}
+
+			if ($title === '') {
+				continue;
+			}
+
+			$value = trim((string)($item['value'] ?? ''));
+
+			switch ((string)($item['type'] ?? 'custom')) {
+				case 'category':
+					$href = $this->url->link('product/category', 'language=' . $code . '&path=' . (int)$value);
+					break;
+				case 'information':
+					$href = $this->url->link('information/information', 'language=' . $code . '&information_id=' . (int)$value);
+					break;
+				case 'home':
+					$href = $this->url->link('common/home', 'language=' . $code);
+					break;
+				default:
+					$href = preg_match('#^(https?://|/|\#|mailto:|tel:)#i', $value) ? $value : 'https://' . $value;
+					$href = htmlspecialchars($href, ENT_QUOTES, 'UTF-8');
+					break;
+			}
+
+			$nodes[(int)$item['id']] = [
+				'parent'   => (int)($item['parent_id'] ?? 0),
+				'name'     => htmlspecialchars($title, ENT_QUOTES, 'UTF-8'),
+				'href'     => $href,
+				'children' => []
+			];
+		}
+
+		$menu = [];
+
+		foreach ($nodes as $id => $node) {
+			if ($node['parent'] === 0 || !isset($nodes[$node['parent']]) || $nodes[$node['parent']]['parent'] !== 0) {
+				$menu[$id] = $node;
+			}
+		}
+
+		foreach ($nodes as $id => $node) {
+			if (!isset($menu[$id]) && isset($menu[$node['parent']])) {
+				$menu[$node['parent']]['children'][] = ['name' => $node['name'], 'href' => $node['href']];
+			}
+		}
+
+		return array_values($menu);
 	}
 }
