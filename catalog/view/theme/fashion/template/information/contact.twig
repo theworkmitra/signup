@@ -1,136 +1,514 @@
+
 {{ header }}
-<div id="information-contact" class="container">
-  <ul class="breadcrumb">
-    {% for breadcrumb in breadcrumbs %}
-      <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
-    {% endfor %}
-  </ul>
-  <div class="row">{{ column_left }}
-    <div id="content" class="col">{{ content_top }}
-      <h1>{{ heading_title }}</h1>
-      <h3>{{ text_location }}</h3>
-      <div class="card mb-3">
-        <div class="card-body">
-          <div class="row">
-            {% if image %}
-              <div class="col-sm-3"><img src="{{ image }}" alt="{{ store }}" title="{{ store }}" class="img-thumbnail"/></div>
-            {% endif %}
-            <div class="col-sm-3"><strong>{{ store }}</strong>
-              <br/>
-              <address>
-                {{ address }}
-              </address>
-              {% if geocode %}
-                <a href="https://maps.google.com/maps?q={{ geocode|url_encode }}&hl={{ geocode_hl }}&t=m&z=15" target="_blank" class="btn btn-info"><i class="fa-solid fa-location-dot"></i> {{ button_map }}</a>
-              {% endif %}
-            </div>
-            {% if telephone %}
-              <div class="col-sm-3"><strong>{{ text_telephone }}</strong>
-                <br/>
-                {{ telephone }}
-                <br/>
-                <br/>
-              </div>
-            {% endif %}
-            <div class="col-sm-3">
-              {% if open %}
-                <strong>{{ text_open }}</strong>
-                <br/>
-                {{ open }}
-                <br/>
-                <br/>
-              {% endif %}
-              {% if comment %}
-                <strong>{{ text_comment }}</strong>
-                <br/>
-                {{ comment }}
-              {% endif %}
-            </div>
-          </div>
-        </div>
-      </div>
-      {% if locations %}
-        <h3>{{ text_store }}</h3>
-        <div id="accordion" class="accordion mb-3">
 
-          {% for location in locations %}
+<style>
+/* KAUSTUBA LUXURY CONTACT PAGE */
+#information-contact {
+    --contact-gold: #b38a45;
+    --contact-dark: #29251f;
+    --contact-muted: #77716a;
+    --contact-cream: #faf8f4;
+    --contact-border: #e9e1d5;
+    color: var(--contact-dark);
+    padding-bottom: 65px;
+}
 
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button type="button" class="accordion-button" data-bs-toggle="collapse" data-bs-target="#collapse-location-{{ location.location_id }}">{{ location.name }}</button>
-              </h2>
+#information-contact .breadcrumb {
+    background: transparent;
+    padding: 18px 0;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
 
-              <div id="collapse-location-{{ location.location_id }}" class="accordion-collapse collapse" data-bs-parent="#accordion">
+#information-contact .breadcrumb a {
+    color: #82786b;
+    text-decoration: none;
+}
 
-                <div class="accordion-body">
-                  <div class="row">
-                    {% if location.image %}
-                      <div class="col-sm-3"><img src="{{ location.image }}" alt="{{ location.name }}" title="{{ location.name }}" class="img-thumbnail"/></div>
+#information-contact .contact-heading {
+    text-align: center;
+    padding: 48px 15px 55px;
+    background: var(--contact-cream);
+    margin-bottom: 55px;
+}
+
+#information-contact .contact-eyebrow {
+    color: var(--contact-gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+#information-contact .contact-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    font-weight: 400;
+    color: var(--contact-dark);
+    margin: 0 0 15px;
+}
+
+#information-contact .contact-heading p {
+    color: var(--contact-muted);
+    font-size: 15px;
+    max-width: 570px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+#information-contact .contact-layout {
+    align-items: stretch;
+}
+
+#information-contact .contact-info-panel {
+    background: #29251f;
+    color: #fff;
+    padding: 42px 35px;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+#information-contact .contact-info-panel:after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(196,158,96,.2);
+    border-radius: 50%;
+    right: -110px;
+    bottom: -110px;
+}
+
+#information-contact .info-small-title {
+    color: #c6a46c;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+#information-contact .contact-info-panel h2 {
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+#information-contact .info-description {
+    color: #c9c2b7;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+#information-contact .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 27px;
+}
+
+#information-contact .contact-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border: 1px solid rgba(198,164,108,.6);
+    color: #c6a46c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+#information-contact .contact-detail h5 {
+    color: #c6a46c;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 2px 0 8px;
+}
+
+#information-contact .contact-detail p,
+#information-contact .contact-detail a {
+    color: #eee8df;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+#information-contact .contact-form-panel {
+    background: #fff;
+    border: 1px solid var(--contact-border);
+    padding: 42px 40px;
+    height: 100%;
+    box-shadow: 0 12px 40px rgba(0,0,0,.035);
+}
+
+#information-contact .form-top-label {
+    color: var(--contact-gold);
+    letter-spacing: 3px;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#information-contact .contact-form-panel h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: var(--contact-dark);
+}
+
+#information-contact .form-intro {
+    font-size: 14px;
+    color: var(--contact-muted);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+#information-contact .contact-form-panel label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #49433c;
+    margin-bottom: 9px;
+}
+
+#information-contact .contact-form-panel .form-control {
+    height: 49px;
+    border: 1px solid var(--contact-border);
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    padding: 12px 15px;
+    font-size: 14px;
+    color: var(--contact-dark);
+}
+
+#information-contact .contact-form-panel textarea.form-control {
+    height: 145px;
+    resize: vertical;
+}
+
+#information-contact .contact-form-panel .form-control:focus {
+    border-color: var(--contact-gold);
+    box-shadow: 0 0 0 2px rgba(179,138,69,.08);
+}
+
+#information-contact .contact-form-panel .form-control::placeholder {
+    color: #aaa39a;
+}
+
+#information-contact .luxury-submit {
+    background: var(--contact-gold);
+    color: #fff;
+    border: 1px solid var(--contact-gold);
+    border-radius: 0;
+    padding: 15px 32px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: all .3s ease;
+}
+
+#information-contact .luxury-submit:hover {
+    background: #29251f;
+    border-color: #29251f;
+    color: #fff;
+}
+
+#information-contact .contact-note {
+    color: #918a80;
+    font-size: 12px;
+    margin-top: 18px;
+    line-height: 1.7;
+}
+
+#information-contact .contact-map-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #d2b17c;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border-bottom: 1px solid #b38a45;
+    padding-bottom: 5px;
+}
+
+#information-contact .contact-bottom {
+    text-align: center;
+    background: var(--contact-cream);
+    margin-top: 55px;
+    padding: 38px 20px;
+}
+
+#information-contact .contact-bottom h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+#information-contact .contact-bottom p {
+    color: var(--contact-muted);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+@media(max-width:767px) {
+    #information-contact .contact-heading {
+        padding: 35px 15px;
+        margin-bottom: 30px;
+    }
+
+    #information-contact .contact-heading h1 {
+        font-size: 32px;
+    }
+
+    #information-contact .contact-info-panel {
+        padding: 30px 24px;
+        margin-bottom: 20px;
+    }
+
+    #information-contact .contact-form-panel {
+        padding: 30px 22px;
+    }
+
+    #information-contact .contact-form-panel h2 {
+        font-size: 27px;
+    }
+
+    #information-contact .luxury-submit {
+        width: 100%;
+    }
+}
+</style>
+
+<div id="information-contact" class="container-fluid px-0">
+
+    <div class="container">
+        <ul class="breadcrumb">
+            {% for breadcrumb in breadcrumbs %}
+                <li class="breadcrumb-item">
+                    <a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <section class="contact-heading">
+        <div class="contact-eyebrow">WE WOULD LOVE TO HEAR FROM YOU</div>
+        <h1>Get In Touch</h1>
+        <p>
+            Have a question about our jewellery collection?
+            Our team is here to assist you with every detail.
+            Let's make your experience special.
+        </p>
+    </section>
+
+    <div class="container">
+
+        <div class="row contact-layout">
+
+            <!-- LEFT CONTACT INFORMATION -->
+            <div class="col-lg-5 col-md-5 mb-4">
+
+                <div class="contact-info-panel">
+
+                    <div class="info-small-title">CONTACT INFORMATION</div>
+
+                    <h2>Let's Connect & Make Something Beautiful</h2>
+
+                    <p class="info-description">
+                        Whether you need assistance choosing the perfect
+                        piece or have a question about an order,
+                        we are always happy to help.
+                    </p>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon">&#9826;</div>
+                        <div>
+                            <h5>Our Store</h5>
+                            <p>{{ store }}</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon">&#8962;</div>
+                        <div>
+                            <h5>Our Address</h5>
+                            <p>{{ address }}</p>
+                            {% if map %}
+                                <a href="{{ map }}" target="_blank"
+                                   rel="noopener" class="contact-map-link">
+                                    VIEW ON MAP &rarr;
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if telephone %}
+                    <div class="contact-detail">
+                        <div class="contact-icon">&#9742;</div>
+                        <div>
+                            <h5>Call Us</h5>
+                            <p>
+                                <a href="tel:{{ telephone }}">{{ telephone }}</a>
+                            </p>
+                        </div>
+                    </div>
                     {% endif %}
-                    <div class="col-sm-3"><strong>{{ location.name }}</strong>
-                      <br/>
-                      <address>
-                        {{ location.address }}
-                      </address>
-                      {% if location.geocode %}
-                        <a href="https://maps.google.com/maps?q={{ location.geocode|url_encode }}&hl={{ geocode_hl }}&t=m&z=15" target="_blank" class="btn btn-outline-secondary"><i class="fa-solid fa-location-dot"></i> {{ button_map }}</a>
-                      {% endif %}
+
+                    <div class="contact-detail">
+                        <div class="contact-icon">&#9993;</div>
+                        <div>
+                            <h5>Email Us</h5>
+                            <p>
+                                <a href="mailto:{{ config_email }}">
+                                    {{ config_email }}
+                                </a>
+                            </p>
+                        </div>
                     </div>
-                    <div class="col-sm-3"><strong>{{ text_telephone }}</strong>
-                      <br/>
-                      {{ location.telephone }}
-                      <br/>
-                      <br/>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon">&#10022;</div>
+                        <div>
+                            <h5>Customer Care</h5>
+                            <p>We're here to help you with your queries.</p>
+                        </div>
                     </div>
-                    <div class="col-sm-3">
-                      {% if location.open %}
-                        <strong>{{ text_open }}</strong>
-                        <br/>
-                        {{ location.open }}
-                        <br/>
-                      {% endif %}
-                      {% if location.comment %}
-                        {{ location.comment }}
-                      {% endif %}
-                    </div>
-                  </div>
+
                 </div>
-              </div>
+
             </div>
-          {% endfor %}
+
+            <!-- RIGHT CONTACT FORM -->
+            <div class="col-lg-7 col-md-7 mb-4">
+
+                <div class="contact-form-panel">
+
+                    <div class="form-top-label">SEND US A MESSAGE</div>
+
+                    <h2>How Can We Help You?</h2>
+
+                    <p class="form-intro">
+                        Fill in the details below and our team will
+                        get back to you as soon as possible.
+                    </p>
+
+                    <form id="form-contact"
+                          action="{{ send }}"
+                          method="post"
+                          data-oc-toggle="ajax">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label for="input-name">
+                                    Your Name *
+                                </label>
+
+                                <input type="text"
+                                       name="name"
+                                       value="{{ name }}"
+                                       placeholder="Enter your full name"
+                                       id="input-name"
+                                       class="form-control"
+                                       required/>
+
+                                <div id="error-name"
+                                     class="invalid-feedback"></div>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label for="input-email">
+                                    Email Address *
+                                </label>
+
+                                <input type="email"
+                                       name="email"
+                                       value="{{ email }}"
+                                       placeholder="Enter your email"
+                                       id="input-email"
+                                       class="form-control"
+                                       required/>
+
+                                <div id="error-email"
+                                     class="invalid-feedback"></div>
+
+                            </div>
+
+                            <div class="col-12 mb-3">
+
+                                <label for="input-enquiry">
+                                    Your Message *
+                                </label>
+
+                                <textarea name="enquiry"
+                                          rows="6"
+                                          placeholder="Write your message here..."
+                                          id="input-enquiry"
+                                          class="form-control"
+                                          required>{{ enquiry }}</textarea>
+
+                                <div id="error-enquiry"
+                                     class="invalid-feedback"></div>
+
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                {{ captcha }}
+                                <div id="error-captcha"
+                                     class="invalid-feedback"></div>
+                            </div>
+
+                            <div class="col-12 mt-2">
+
+                                <button type="submit"
+                                        class="btn luxury-submit">
+                                    SEND MESSAGE &nbsp; &#8594;
+                                </button>
+
+                                <p class="contact-note">
+                                    Your information is kept private
+                                    and will only be used to respond
+                                    to your enquiry.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
         </div>
-      {% endif %}
-      <form id="form-contact" action="{{ send }}" method="post" data-oc-toggle="ajax">
-        <fieldset>
-          <legend>{{ text_contact }}</legend>
-          <div class="row mb-3 required">
-            <label for="input-name" class="col-sm-2 col-form-label">{{ entry_name }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="name" value="{{ name }}" id="input-name" class="form-control"/>
-              <div id="error-name" class="invalid-feedback"></div>
-            </div>
-          </div>
-          <div class="row mb-3 required">
-            <label for="input-email" class="col-sm-2 col-form-label">{{ entry_email }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="email" value="{{ email }}" id="input-email" class="form-control"/>
-              <div id="error-email" class="invalid-feedback"></div>
-            </div>
-          </div>
-          <div class="row mb-3 required">
-            <label for="input-enquiry" class="col-sm-2 col-form-label">{{ entry_enquiry }}</label>
-            <div class="col-sm-10">
-              <textarea name="enquiry" rows="10" id="input-enquiry" class="form-control"></textarea>
-              <div id="error-enquiry" class="invalid-feedback"></div>
-            </div>
-          </div>
-          {{ captcha }}
-        </fieldset>
-        <div class="text-end">
-          <button type="submit" class="btn btn-primary">{{ button_submit }}</button>
+
+        <div class="contact-bottom">
+            <h3>Thank You For Choosing {{ store }}</h3>
+            <p>
+                Your satisfaction is our priority.
+                We look forward to assisting you.
+            </p>
         </div>
-      </form>
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
+
+    </div>
+
 </div>
+
 {{ footer }}
