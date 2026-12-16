@@ -323,6 +323,14 @@ class ColumnLeft extends \Opencart\System\Engine\Controller {
 				];
 			}
 
+			if ($this->user->hasPermission('access', 'design/banner') || $this->user->hasPermission('access', 'design/layout')) {
+				$design[] = [
+					'name'     => 'Menu',
+					'href'     => $this->url->link('design/menu', 'user_token=' . $this->session->data['user_token']),
+					'children' => []
+				];
+			}
+
 			if ($design) {
 				$data['menus'][] = [
 					'id'       => 'menu-design',
