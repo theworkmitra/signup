@@ -1972,3 +1972,151 @@ $('#report').on('click', '.pagination a', function(e) {
 });
 //--></script>
 {{ footer }}
+<!-- ===== One Page Product Editor: START ===== -->
+<style>
+body.op-on { background:#f1f1f1; }
+body.op-on #content .container-fluid { max-width:1480px; }
+body.op-on #content .card { background:transparent; border:0; box-shadow:none; }
+body.op-on #content .card > .card-header { display:none; }
+body.op-on #content .card > .card-body { padding:0; }
+
+/* page header */
+body.op-on .page-header .breadcrumb { display:none; }
+body.op-on .page-header h1 { font-size:26px; font-weight:700; color:#222; }
+body.op-on .page-header h1::before { content:"\00BB"; margin-right:8px; }
+body.op-on .page-header .btn { border-radius:12px; background:#fff; border:1px solid #ddd; color:#222; font-weight:500; padding:8px 16px; }
+body.op-on .page-header .btn-primary { background:#2b2b2b; border-color:#2b2b2b; color:#fff; }
+
+/* top tabs */
+.op-tabs { border:0 !important; gap:6px; margin:6px 0 22px; }
+.op-tabs .nav-link { border:0 !important; border-radius:14px !important; padding:11px 24px; color:#222; font-weight:500; background:transparent; }
+.op-tabs .nav-link:hover { background:#e9e9e9; }
+.op-tabs .nav-link.active { background:#e4e4e4; color:#111; }
+
+/* layout */
+.op-tc { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:26px; align-items:start; font-family:Inter,"Segoe UI",system-ui,sans-serif; }
+.op-tc > #tab-general { grid-column:1; grid-row:1; }
+.op-tc > .op-right { grid-column:2; grid-row:1; }
+.op-tc > .op-bottom { grid-column:1 / -1; grid-row:2; }
+.op-tc > .tab-pane:not(#tab-general) { grid-column:1 / -1; }
+.op-tc > .op-right, .op-tc > .op-bottom { display:none; }
+.op-tc > #tab-general.active ~ .op-right, .op-tc > #tab-general.active ~ .op-bottom { display:block; }
+
+/* cards */
+.op-tc > .tab-pane, .op-card { background:#fff; border:1px solid #e6e6e6; border-radius:30px; padding:26px 26px 12px; opacity:1; }
+
+/* inputs: pill style */
+.op-tc .form-control, .op-tc .form-select { border-radius:22px; border:1px solid #bdbdbd; padding:.7rem 1rem; min-height:46px; background-color:#fff; }
+.op-tc textarea.form-control { border-radius:20px; }
+.op-tc .form-control::placeholder { color:#9a9a9a; }
+.op-tc .form-control:focus, .op-tc .form-select:focus { border-color:#2b2b2b; box-shadow:0 0 0 .2rem rgba(0,0,0,.08); }
+.op-tc .col-form-label, .op-tc label.form-label { color:#555; font-weight:500; font-size:14.5px; }
+.op-tc .form-text { color:#777; font-size:12.5px; }
+.op-tc .btn-primary { background:#2b2b2b; border-color:#2b2b2b; border-radius:12px; }
+.op-tc .btn-light { border-radius:12px; }
+.op-tc .table thead th { background:#f6f6f6; color:#444; font-size:12px; text-transform:uppercase; }
+.cke_chrome { border-radius:18px !important; border-color:#bdbdbd !important; overflow:hidden; }
+
+/* language pills (inside General) */
+#tab-general > .nav-tabs { border:0; margin-bottom:22px; gap:6px; }
+#tab-general > .nav-tabs .nav-link { border:0; background:#ebebeb; border-radius:14px; padding:10px 16px; color:#222; font-weight:500; }
+#tab-general > .nav-tabs .nav-link.active { background:#e0e0e0; }
+
+/* LEFT card: label above input */
+#tab-general .row.mb-3 > * { flex:0 0 100%; max-width:100%; width:100%; }
+#tab-general .row.mb-3 { padding:8px 0; }
+#tab-general .col-form-label { padding-bottom:6px; }
+
+/* RIGHT card: label left, input right */
+.op-right .row.mb-3 { align-items:center; padding:7px 0; margin-bottom:.4rem !important; }
+.op-right .row.mb-3 > label { flex:0 0 42%; max-width:42%; }
+.op-right .row.mb-3 > div { flex:0 0 58%; max-width:58%; }
+.op-more { margin:8px 0 14px; border-top:1px solid #eee; padding-top:12px; }
+.op-more summary { cursor:pointer; font-weight:600; color:#444; padding:6px 0; }
+
+/* BOTTOM card: label left (28%), input right */
+.op-bottom .row.mb-3 { padding:14px 0; }
+.op-bottom .row.mb-3 > label { flex:0 0 28%; max-width:28%; }
+.op-bottom .row.mb-3 > div { flex:0 0 72%; max-width:72%; }
+
+@media (max-width:1100px){
+  .op-tc { grid-template-columns:1fr; }
+  .op-tc > .op-right { grid-column:1; grid-row:auto; }
+  .op-tc > .op-bottom { grid-row:auto; }
+}
+@media (max-width:768px){
+  .op-bottom .row.mb-3 > label, .op-bottom .row.mb-3 > div,
+  .op-right .row.mb-3 > label, .op-right .row.mb-3 > div { flex:0 0 100%; max-width:100%; }
+  .op-tc > .tab-pane, .op-card { border-radius:22px; padding:18px 16px 8px; }
+}
+</style>
+
+<script>
+(function () {
+  function init() {
+    var gl = document.querySelector('a.nav-link[href="#tab-general"]');
+    var gen = document.getElementById('tab-general');
+    if (!gl || !gen) return;
+    var nav = gl.closest('.nav-tabs');
+    var tc = gen.parentElement;
+    if (!nav || !tc) return;
+
+    document.body.classList.add('op-on');
+    tc.classList.add('op-tc');
+    nav.classList.add('op-tabs');
+
+    // merged tabs ko menu se hata do
+    ['tab-data', 'tab-links', 'tab-image', 'tab-seo'].forEach(function (id) {
+      var a = nav.querySelector('a[href="#' + id + '"]');
+      if (a && a.parentElement) a.parentElement.style.display = 'none';
+    });
+
+    function pane(id) { return document.getElementById(id); }
+    function row(id) {
+      var el = document.getElementById(id);
+      if (!el) return null;
+      return el.closest('.row.mb-3') || el.closest('.row');
+    }
+
+    /* RIGHT card */
+    var right = document.createElement('div');
+    right.className = 'op-card op-right';
+    var seen = [];
+    function take(id) {
+      var r = row(id);
+      if (r && seen.indexOf(r) < 0) { seen.push(r); right.appendChild(r); }
+    }
+    ['input-status', 'input-model', 'input-sku', 'input-price', 'input-quantity', 'input-sort-order',
+     'input-weight', 'input-weight-class', 'input-minimum', 'input-tax-class', 'input-subtract',
+     'input-stock-status', 'input-shipping', 'input-manufacturer', 'input-length-class',
+     'input-length', 'input-date-available'].forEach(take);
+
+    // Data tab me bacha hua sab (UPC, EAN, JAN, ISBN, MPN, Location...) "More details" me
+    var dp = pane('tab-data');
+    if (dp && dp.children.length) {
+      var d = document.createElement('details');
+      d.className = 'op-more';
+      var s = document.createElement('summary');
+      s.textContent = 'More product details';
+      d.appendChild(s);
+      [].slice.call(dp.children).forEach(function (c) { d.appendChild(c); });
+      right.appendChild(d);
+    }
+
+    /* BOTTOM card: Image, SEO URL, Links (categories, related...) */
+    var bottom = document.createElement('div');
+    bottom.className = 'op-card op-bottom';
+    ['tab-image', 'tab-seo', 'tab-links'].forEach(function (id) {
+      var p = pane(id);
+      if (!p) return;
+      [].slice.call(p.children).forEach(function (c) { bottom.appendChild(c); });
+    });
+
+    gen.after(right);
+    right.after(bottom);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- ===== One Page Product Editor: END ===== -->
