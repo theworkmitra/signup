@@ -1,13 +1,19 @@
 {{ header }}{{ column_left }}
-<style>
-  .menu-item{display:flex;justify-content:space-between;align-items:center;border:1px solid #dee2e6;border-radius:.6rem;padding:.55rem .85rem;margin-bottom:.5rem;background:#fff;cursor:grab}
-  .menu-child{margin-left:2rem}
-  .menu-editing{border-color:#212529;background:#f8f9fa}
-  .menu-item.drop-before{box-shadow:0 -3px 0 #0d6efd}
-  .menu-item.drop-after{box-shadow:0 3px 0 #0d6efd}
-  .menu-item.drop-inside{outline:2px dashed #0d6efd}
-</style>
 <div id="content">
+<style>
+  .mm-item{display:flex;justify-content:space-between;align-items:center;border:1px solid #dee2e6;border-radius:6px;padding:.6rem .85rem;margin-bottom:.5rem;background:#fff;cursor:grab}
+  .mm-item.mm-child{margin-left:2rem}
+  .mm-item.mm-editing{border-color:#212529;background:#f8f9fa}
+  .mm-item.drop-before{box-shadow:0 -3px 0 #0d6efd}
+  .mm-item.drop-after{box-shadow:0 3px 0 #0d6efd}
+  .mm-item.drop-inside{outline:2px dashed #0d6efd}
+  .mm-item a{color:#212529;text-decoration:none}
+  .mm-item .mm-del{margin-right:.9rem}
+  .mm-form .form-control,.mm-form .form-select{border-radius:20px;min-height:46px;padding-left:1rem}
+  .mm-lang{border:0;background:#e9ecef;border-radius:14px;padding:.55rem .9rem}
+  .mm-lang.active{background:#d5d9de;font-weight:600}
+  @media (min-width:992px){.mm-left{border-right:1px solid #e5e5e5}}
+</style>
   <div class="page-header">
     <div class="container-fluid">
       <div class="float-end">
@@ -25,46 +31,42 @@
   <div class="container-fluid">
     <div id="menu-alert"></div>
     <div class="card">
-      <div class="card-body">
+      <div class="card-body p-4 p-lg-5">
         <div class="row">
-          <div class="col-lg-5 mb-4">
-            <p class="text-muted fst-italic">{{ text_help }}</p>
+          <div class="col-lg-5 mm-left pe-lg-4 mb-4">
+            <p class="fst-italic text-muted">{{ text_help }}</p>
             <div id="menu-tree"></div>
-            <span id="unsaved" class="badge bg-warning text-dark d-none">{{ text_unsaved }}</span>
           </div>
-          <div class="col-lg-7">
-            <h4 id="form-title" class="mb-3"></h4>
-            <ul class="nav nav-tabs mb-3" id="lang-tabs"></ul>
-            <div class="row mb-3">
-              <label class="col-sm-3 col-form-label"><span class="text-danger">*</span> {{ entry_title }}</label>
+          <div class="col-lg-7 ps-lg-4 mm-form">
+            <h3 id="form-title" class="mb-3"></h3>
+            <div id="lang-tabs" class="d-flex flex-wrap gap-2 pb-3 border-bottom mb-4"></div>
+            <div class="row mb-3 align-items-center">
+              <label class="col-sm-3 col-form-label"><span class="text-danger">*</span> {{ entry_title }}:</label>
               <div class="col-sm-9" id="title-wrap"></div>
             </div>
-            <hr>
-            <div class="row mb-3">
-              <label class="col-sm-3 col-form-label" for="f-parent">{{ entry_parent }}</label>
+            <hr class="my-4">
+            <div class="row mb-3 align-items-center">
+              <label class="col-sm-3 col-form-label" for="f-parent">{{ entry_parent }}:</label>
               <div class="col-sm-9"><select id="f-parent" class="form-select"></select></div>
             </div>
-            <div class="row mb-3">
-              <label class="col-sm-3 col-form-label" for="f-type">{{ entry_link }}</label>
+            <div class="row mb-3 align-items-center">
+              <label class="col-sm-3 col-form-label" for="f-type">{{ entry_link }}:</label>
               <div class="col-sm-9"><select id="f-type" class="form-select"></select></div>
             </div>
-            <div class="row mb-3" id="row-custom">
-              <label class="col-sm-3 col-form-label" for="f-custom">{{ entry_custom }}</label>
+            <div class="row mb-3 align-items-center" id="row-custom">
+              <label class="col-sm-3 col-form-label" for="f-custom">{{ entry_custom }}:</label>
               <div class="col-sm-9"><input type="text" id="f-custom" class="form-control" maxlength="500" placeholder="https://example.com  or  /page"></div>
             </div>
-            <div class="row mb-3 d-none" id="row-category">
-              <label class="col-sm-3 col-form-label" for="f-category">{{ entry_category }}</label>
+            <div class="row mb-3 align-items-center d-none" id="row-category">
+              <label class="col-sm-3 col-form-label" for="f-category">{{ entry_category }}:</label>
               <div class="col-sm-9"><select id="f-category" class="form-select"></select></div>
             </div>
-            <div class="row mb-3 d-none" id="row-information">
-              <label class="col-sm-3 col-form-label" for="f-information">{{ entry_information }}</label>
+            <div class="row mb-3 align-items-center d-none" id="row-information">
+              <label class="col-sm-3 col-form-label" for="f-information">{{ entry_information }}:</label>
               <div class="col-sm-9"><select id="f-information" class="form-select"></select></div>
             </div>
-            <div class="row">
-              <div class="col-sm-9 offset-sm-3">
-                <button type="button" id="f-apply" class="btn btn-secondary"></button>
-                <button type="button" id="f-new" class="btn btn-light d-none">{{ button_new }}</button>
-              </div>
+            <div class="row d-none" id="row-new">
+              <div class="col-sm-9 offset-sm-3"><button type="button" id="f-new" class="btn btn-light">{{ button_new }}</button></div>
             </div>
           </div>
         </div>
@@ -80,7 +82,7 @@
   var items = D.items || [];
   var langs = D.languages;
   var activeLang = String(D.current);
-  var editId = 0, dirty = false, dragId = 0;
+  var editId = 0, dragId = 0;
 
   function $(id) { return document.getElementById(id); }
   function byId(id) { for (var i = 0; i < items.length; i++) { if (items[i].id === id) { return items[i]; } } return null; }
@@ -104,23 +106,23 @@
     d.appendChild(b);
     box.appendChild(d);
   }
-  function setDirty(v) { dirty = v; $('unsaved').classList.toggle('d-none', !v); }
 
-  // language tabs and title inputs
   function showLang() {
     langs.forEach(function (l) { $('title-' + l.id).classList.toggle('d-none', String(l.id) !== activeLang); });
-    [].forEach.call($('lang-tabs').querySelectorAll('a'), function (a) { a.classList.toggle('active', a.dataset.lang === activeLang); });
+    [].forEach.call($('lang-tabs').querySelectorAll('button'), function (b) { b.classList.toggle('active', b.dataset.lang === activeLang); });
   }
   langs.forEach(function (l) {
-    var li = document.createElement('li'); li.className = 'nav-item';
-    var a = document.createElement('a'); a.href = '#'; a.className = 'nav-link'; a.textContent = l.name; a.dataset.lang = String(l.id);
-    a.addEventListener('click', function (e) { e.preventDefault(); activeLang = this.dataset.lang; showLang(); });
-    li.appendChild(a); $('lang-tabs').appendChild(li);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'mm-lang'; b.dataset.lang = String(l.id);
+    var code = l.code || 'en-gb';
+    var img = document.createElement('img'); img.src = 'language/' + code + '/' + code + '.png'; img.alt = ''; img.className = 'me-1'; img.style.height = '14px';
+    img.onerror = function () { this.style.display = 'none'; };
+    b.appendChild(img); b.appendChild(document.createTextNode(l.name));
+    b.addEventListener('click', function () { activeLang = this.dataset.lang; showLang(); });
+    $('lang-tabs').appendChild(b);
     var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'form-control'; inp.id = 'title-' + l.id; inp.maxLength = 100;
     $('title-wrap').appendChild(inp);
   });
 
-  // link type controls
   var typeSel = $('f-type');
   [['custom', T.text_custom], ['category', T.text_category], ['information', T.text_information], ['home', T.text_home_page]].forEach(function (p) { typeSel.appendChild(opt(p[0], p[1])); });
   D.categories.forEach(function (c) { $('f-category').appendChild(opt(c.id, c.name)); });
@@ -143,7 +145,6 @@
     sel.value = String(selected || 0);
     sel.disabled = !!(editId && hasKids(editId));
   }
-
   function resetForm() {
     editId = 0;
     langs.forEach(function (l) { $('title-' + l.id).value = ''; });
@@ -154,8 +155,7 @@
     toggleType();
     fillParents(0);
     $('form-title').textContent = T.text_add;
-    $('f-apply').textContent = T.button_add;
-    $('f-new').classList.add('d-none');
+    $('row-new').classList.add('d-none');
   }
   function loadForm(it) {
     editId = it.id;
@@ -167,8 +167,7 @@
     toggleType();
     fillParents(it.parent_id);
     $('form-title').textContent = T.text_edit + ' (ID:' + it.id + ')';
-    $('f-apply').textContent = T.button_update;
-    $('f-new').classList.remove('d-none');
+    $('row-new').classList.remove('d-none');
     render();
   }
   function formHasInput() {
@@ -186,7 +185,7 @@
     if (type === 'custom') { value = $('f-custom').value.trim(); }
     if (type === 'category') { value = $('f-category').value; }
     if (type === 'information') { value = $('f-information').value; }
-    if ((type === 'custom' && !value) || ((type === 'category' || type === 'information') && !value)) { notify('danger', T.error_link); return false; }
+    if ((type === 'custom' || type === 'category' || type === 'information') && !value) { notify('danger', T.error_link); return false; }
     var parent = parseInt($('f-parent').value, 10) || 0;
     if (editId) {
       var it = byId(editId);
@@ -195,14 +194,24 @@
       items.push({ id: nextId(), parent_id: parent, titles: titles, type: type, value: value });
     }
     resetForm();
-    setDirty(true);
     render();
     return true;
   }
 
-  // tree
+  function persist(withForm) {
+    if (withForm && formHasInput() && !applyForm()) { return; }
+    var body = new URLSearchParams();
+    body.set('items', JSON.stringify(items));
+    fetch(D.save_url.replace(/&amp;/g, '&'), { method: 'POST', body: body, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.error) { notify('danger', j.error); } else { notify('success', j.success); }
+      })
+      .catch(function () { notify('danger', T.error_network); });
+  }
+
   function clearDrop() {
-    [].forEach.call(document.querySelectorAll('.menu-item'), function (n) { n.classList.remove('drop-before', 'drop-after', 'drop-inside'); });
+    [].forEach.call(document.querySelectorAll('.mm-item'), function (n) { n.classList.remove('drop-before', 'drop-after', 'drop-inside'); });
   }
   function move(dId, tId, pos) {
     if (dId === tId) { return; }
@@ -218,29 +227,26 @@
       var idx = items.indexOf(t);
       items.splice(pos === 'before' ? idx : idx + 1, 0, d);
     }
-    setDirty(true);
     render();
+    persist(false);
   }
   function row(it, child) {
     var el = document.createElement('div');
-    el.className = 'menu-item' + (child ? ' menu-child' : '') + (it.id === editId ? ' menu-editing' : '');
+    el.className = 'mm-item' + (child ? ' mm-child' : '') + (it.id === editId ? ' mm-editing' : '');
     el.draggable = true;
-    var left = document.createElement('span');
-    var grip = document.createElement('i'); grip.className = 'fa-solid fa-grip-vertical text-muted me-2';
     var label = document.createElement('span'); label.textContent = titleOf(it) + ' (ID:' + it.id + ')';
-    left.appendChild(grip); left.appendChild(label);
     var right = document.createElement('span');
-    var del = document.createElement('a'); del.href = '#'; del.className = 'text-danger me-3'; del.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
-    var edit = document.createElement('a'); edit.href = '#'; edit.className = 'text-dark'; edit.innerHTML = '<i class="fa-solid fa-pencil"></i>';
+    var del = document.createElement('a'); del.href = '#'; del.className = 'mm-del'; del.innerHTML = '<i class="fa-regular fa-trash-can"></i>';
+    var edit = document.createElement('a'); edit.href = '#'; edit.innerHTML = '<i class="fa-solid fa-pencil"></i>';
     right.appendChild(del); right.appendChild(edit);
-    el.appendChild(left); el.appendChild(right);
+    el.appendChild(label); el.appendChild(right);
     del.addEventListener('click', function (e) {
       e.preventDefault();
       if (!confirm(T.text_confirm_delete)) { return; }
       items = items.filter(function (i) { return i.id !== it.id && i.parent_id !== it.id; });
       if (editId && !byId(editId)) { resetForm(); }
-      setDirty(true);
       render();
+      persist(false);
     });
     edit.addEventListener('click', function (e) { e.preventDefault(); loadForm(it); });
     el.addEventListener('dragstart', function (e) {
@@ -283,21 +289,8 @@
     fillParents(parseInt($('f-parent').value, 10) || 0);
   }
 
-  $('f-apply').addEventListener('click', function () { applyForm(); });
   $('f-new').addEventListener('click', function () { resetForm(); render(); });
-  $('button-save').addEventListener('click', function () {
-    if (formHasInput() && !applyForm()) { return; }
-    var body = new URLSearchParams();
-    body.set('items', JSON.stringify(items));
-    fetch(D.save_url.replace(/&amp;/g, '&'), { method: 'POST', body: body, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (j.error) { notify('danger', j.error); }
-        else { setDirty(false); notify('success', j.success); }
-      })
-      .catch(function () { notify('danger', T.error_network); });
-  });
-  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  $('button-save').addEventListener('click', function () { persist(true); });
 
   showLang();
   resetForm();

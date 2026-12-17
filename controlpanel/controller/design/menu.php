@@ -117,7 +117,7 @@ class Menu extends \Opencart\System\Engine\Controller {
         $languages = [];
 
         foreach ($this->model_localisation_language->getLanguages() as $language) {
-            $languages[] = ['id' => (int)$language['language_id'], 'name' => (string)$language['name']];
+            $languages[] = ['id' => (int)$language['language_id'], 'name' => (string)$language['name'], 'code' => (string)$language['code']];
         }
 
         if (!$languages) {
