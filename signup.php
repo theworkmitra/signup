@@ -20,7 +20,7 @@ if (empty($_SESSION['csrf'])) {
 	$_SESSION['csrf'] = bin2hex(random_bytes(16));
 }
 
-$themes = GmmProvision::themes();
+$themes = GmmProvision::signupThemes();
 $error = '';
 $done = null;
 $val = ['name' => '', 'sub' => '', 'owner' => '', 'email' => '', 'theme' => 'ecommerce'];

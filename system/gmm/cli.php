@@ -128,7 +128,13 @@ try {
 			echo 'Done: ' . GmmProvision::buildTemplate() . "\n";
 			break;
 
-		case 'rehost-urls':
+		case 'template-from':
+                $theme = $pos[1] ?? '';
+                echo "Base store '{$sub}' se template ban raha hai (theme: {$theme})...\n";
+                echo 'Done: ' . GmmProvision::buildBaseTemplate($sub, $theme) . "\n";
+                break;
+
+        case 'rehost-urls':
 			echo GmmProvision::rehostUrls() . " store(s) ke url update hue\n";
 			break;
 

@@ -199,7 +199,11 @@ class GmmProvision {
 
 		$expires = ((int)$planInfo['days'] > 0) ? date('Y-m-d', strtotime('+' . (int)$planInfo['days'] . ' days')) : null;
 
-		$template = self::root() . 'system/storage/tenants/_template/template.sql';
+		$template = self::root() . 'system/storage/tenants/_template/template_' . $theme . '.sql';
+
+                if (!is_file($template)) {
+                        $template = self::root() . 'system/storage/tenants/_template/template.sql';
+                }
 
 		if (!is_file($template)) {
 			throw new RuntimeException('Store template nahi bana hai. Pehle chalao: gmm-tenant template');
@@ -304,6 +308,13 @@ class GmmProvision {
 
 			@symlink('../../vendor', $storageDir . '/vendor');
 
+                        // base store images (products, banners, logo ...) for this theme
+                        $tplImg = self::root() . 'system/storage/tenants/_template/images_' . $theme;
+
+                        if (is_dir($tplImg)) {
+                                self::rcopy($tplImg, $imageDir);
+                        }
+
 			$master->query("UPDATE `tenants` SET `status` = 'active' WHERE `sub` = '" . $master->real_escape_string($sub) . "'");
 			self::forget();
 		} catch (Throwable $e) {
@@ -397,7 +408,119 @@ class GmmProvision {
 		return $lines;
 	}
 
-	/** Build a clean store template from the main store database. */
+	/** Themes that have their own base template (signup form shows only these). */
+        public static function signupThemes(): array {
+                $all = self::themes();
+                $out = [];
+
+                foreach ($all as $code => $title) {
+                        if (is_file(self::root() . 'system/storage/tenants/_template/template_' . $code . '.sql')) {
+                                $out[$code] = $title;
+                        }
+                }
+
+                return $out ?: $all;
+        }
+
+        private static function rcopy(string $from, string $to): void {
+                @mkdir($to, 0775, true);
+
+                foreach (scandir($from) ?: [] as $f) {
+                        if ($f === '.' || $f === '..' || $f === 'cache') {
+                                continue;
+                        }
+
+                        $src = $from . '/' . $f;
+                        $dst = $to . '/' . $f;
+
+                        if (is_dir($src)) {
+                                self::rcopy($src, $dst);
+                        } else {
+                                @copy($src, $dst);
+                        }
+                }
+        }
+
+        /** Wipe only private data (customers, orders, carts, sessions, extra admins). Everything else is kept. */
+        private static function cleanLight(mysqli $db, string $p): void {
+                $db->query('SET FOREIGN_KEY_CHECKS = 0');
+
+                $wipe = '/^(address|api_history|api_session|cart|customer|customer_(?!group|custom_field).*|gdpr|order|order_(?!status).*|return|return_history|session|statistics|subscription|upload|user_authorize|user_login|user_session|voucher_history|marketing_report|product_report)$/';
+
+                foreach ($db->query('SHOW TABLES')->fetch_all() as $row) {
+                        $table = $row[0];
+                        $short = strpos($table, $p) === 0 ? substr($table, strlen($p)) : $table;
+
+                        if (preg_match($wipe, $short)) {
+                                $db->query("TRUNCATE TABLE `{$table}`");
+                        }
+                }
+
+                $db->query("DELETE FROM `{$p}user` WHERE `user_id` <> '1'");
+                $db->query('SET FOREIGN_KEY_CHECKS = 1');
+        }
+
+        /** Build a template from a base store (full copy: products, pages, banners, modules, settings, images). */
+        public static function buildBaseTemplate(string $sub, string $theme): string {
+                $conf = self::conf();
+                $p = $conf['prefix'];
+
+                if (!self::tenant($sub)) {
+                        throw new InvalidArgumentException('Base store nahi mila.');
+                }
+
+                if (!isset(self::themes()[$theme])) {
+                        throw new InvalidArgumentException('Ye theme maujood nahi hai.');
+                }
+
+                $dir = self::root() . 'system/storage/tenants/_template';
+                $dump = $dir . '/base_' . $theme . '.sql';
+                $out = $dir . '/template_' . $theme . '.sql';
+                $tpl = 'store_zz_tpl';
+                $env = ['MYSQL_PWD' => $conf['prov']['pass']];
+                $cmd = self::mysqlCmd('mysqldump', $conf['prov'], '--single-transaction --skip-comments ');
+
+                @mkdir($dir, 0775, true);
+
+                try {
+                        self::run($cmd . '--no-tablespaces ' . escapeshellarg('store_' . $sub), $env, null, $dump);
+                } catch (RuntimeException $e) {
+                        self::run($cmd . escapeshellarg('store_' . $sub), $env, null, $dump);
+                }
+
+                $db = self::prov();
+                $db->query("DROP DATABASE IF EXISTS `{$tpl}`");
+                $db->query("CREATE DATABASE `{$tpl}` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci");
+
+                self::run(self::mysqlCmd($conf['mysql_bin'] ?? 'mysql', $conf['prov'], escapeshellarg($tpl)), $env, $dump);
+
+                $db->select_db($tpl);
+                self::cleanLight($db, $p);
+
+                try {
+                        self::run($cmd . '--no-tablespaces ' . escapeshellarg($tpl), $env, null, $out);
+                } catch (RuntimeException $e) {
+                        self::run($cmd . escapeshellarg($tpl), $env, null, $out);
+                }
+
+                $db->query("DROP DATABASE `{$tpl}`");
+                @unlink($dump);
+
+                $imgSrc = self::root() . 'image/tenants/' . $sub;
+                $imgDst = $dir . '/images_' . $theme;
+
+                if (is_dir($imgDst)) {
+                        self::rrmdir($imgDst);
+                }
+
+                if (is_dir($imgSrc)) {
+                        self::rcopy($imgSrc, $imgDst);
+                }
+
+                return $out;
+        }
+
+        /** Build a clean store template from the main store database. */
 	public static function buildTemplate(): string {
 		$conf = self::conf();
 		$p = $conf['prefix'];
