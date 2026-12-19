@@ -1,0 +1,72 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <style>
+    #gmm-css-code{font-family:SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.9rem;line-height:1.5;tab-size:2;min-height:200px;border-radius:12px;white-space:pre}
+  </style>
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <a href="{{ cancel }}" class="btn btn-light"><i class="fa-solid fa-reply"></i> {{ button_cancel }}</a>
+        <button type="button" id="button-save" class="btn btn-dark"><i class="fa-solid fa-floppy-disk"></i> {{ button_save }}</button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div id="css-alert"></div>
+    <div class="card">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="mb-0">{{ text_edit }}</h4>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="css-status"{% if status %} checked{% endif %}>
+            <label class="form-check-label" for="css-status">{{ text_enabled }}</label>
+          </div>
+        </div>
+        <p class="text-muted fst-italic">{{ text_help }}</p>
+        <textarea id="gmm-css-code" class="form-control" spellcheck="false" placeholder=".btn { border-radius: 0; }">{{ css }}</textarea>
+        <div class="d-flex justify-content-between mt-2">
+          <small class="text-muted" id="css-count"></small>
+          <small class="text-muted">{{ text_note }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="css-config">{{ css_json|raw }}</script>
+<script>
+(function () {
+  var C = JSON.parse(document.getElementById('css-config').textContent);
+  var ta = document.getElementById('gmm-css-code');
+  var st = document.getElementById('css-status');
+  var box = document.getElementById('css-alert');
+  function count() { document.getElementById('css-count').textContent = ta.value.length + ' / 100000'; }
+  function notify(type, text) {
+    box.innerHTML = '';
+    var d = document.createElement('div');
+    d.className = 'alert alert-' + type + ' alert-dismissible';
+    d.textContent = text;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn-close'; b.setAttribute('data-bs-dismiss', 'alert');
+    d.appendChild(b);
+    box.appendChild(d);
+  }
+  ta.addEventListener('input', count);
+  count();
+  document.getElementById('button-save').addEventListener('click', function () {
+    var body = new URLSearchParams();
+    body.set('css', ta.value);
+    body.set('status', st.checked ? '1' : '');
+    fetch(C.save_url, { method: 'POST', body: body, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.error) { notify('danger', j.error); } else { notify('success', j.success || C.saved); } })
+      .catch(function () { notify('danger', C.err_net); });
+  });
+})();
+</script>
+{{ footer }}
