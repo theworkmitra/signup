@@ -13,6 +13,7 @@
     <meta name="keywords" content="{{ keywords }}"/>
   {% endif %}
   <script src="{{ jquery }}" type="text/javascript"></script>
+  <script src="catalog/view/javascript/bootstrap/js/bootstrap.bundle.min.js" type="text/javascript"></script>
   <link href="{{ bootstrap }}" type="text/css" rel="stylesheet" media="screen"/>
   <link href="{{ icons }}" rel="stylesheet" type="text/css"/>
   <link href="{{ stylesheet }}" type="text/css" rel="stylesheet"/>
@@ -32,29 +33,130 @@
   {% for analytic in analytics %}
     {{ analytic }}
   {% endfor %}
+  <style>
+    /* FASHION HEADER: logo left, menu centre, icons right */
+    #top.tb{background:#000;color:#fff;padding:.25rem 0 !important;font-size:12px;line-height:1.2}
+    #top.tb a,#top.tb .dropdown-toggle,#top.tb button{color:#fff}
+    .hd-fashion{background:#fff;border-bottom:1px solid #e6e6e6;padding:.9rem 0}
+    .hd-fashion .fh-row{display:flex;align-items:center;gap:1rem}
+    .hd-fashion .fh-logo{flex:0 0 auto}
+    .hd-fashion .fh-logo a{font-family:Arial,Helvetica,sans-serif;font-size:2rem;font-weight:400;letter-spacing:.28em;line-height:1;color:#000;text-decoration:none}
+    .hd-fashion .fh-logo img{max-height:46px;width:auto}
+    .hd-fashion .fh-menu{flex:1 1 auto;min-width:0}
+    .hd-fashion .fh-menu .container{max-width:none;padding:0}
+    .hd-fashion .fh-menu #menu{background:transparent !important;padding:0;border:0}
+    .hd-fashion .fh-menu #menu .navbar-nav{gap:.3rem 1.7rem}
+    .hd-fashion .fh-menu #menu .nav-link{color:#111 !important;font-family:Arial,Helvetica,sans-serif;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;padding:.4rem 0;background:none}
+    .hd-fashion .fh-menu #menu .nav-link:hover{opacity:.6}
+    .hd-fashion .fh-menu #menu .dropdown-toggle{display:inline-flex !important;align-items:center;white-space:nowrap}
+    .hd-fashion .fh-menu #menu .dropdown-toggle::after{content:"" !important;display:inline-block !important;position:static;width:7px;height:7px;margin:-3px 0 0 .55rem;vertical-align:baseline;border-top:0 !important;border-left:0 !important;border-right:1.5px solid #111 !important;border-bottom:1.5px solid #111 !important;background:none;transform:rotate(45deg)}
+    .hd-fashion .fh-menu #menu .dropdown-menu{border:1px solid #eee;border-radius:0;box-shadow:0 8px 22px rgba(0,0,0,.08);margin-top:.9rem}
+    .hd-fashion .fh-menu #menu .dropdown-item{font-size:.9rem}
+    .hd-fashion #category{color:#111;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em}
+    .hd-fashion .navbar-toggler{border-color:#ccc;color:#111}
+    @media (min-width:992px){.hd-fashion .fh-menu #menu .navbar-nav{justify-content:center}.hd-fashion .fh-menu #menu{justify-content:center}}
+    .hd-fashion .fh-icons{display:flex;align-items:center;gap:.25rem;flex:0 0 auto;margin-left:auto}
+    .hd-fashion .fh-ico{background:none;border:0;font-size:1.3rem;color:#111;padding:.3rem .55rem;line-height:1;cursor:pointer}
+    .hd-fashion .fh-ico:hover{opacity:.6}
+    .hd-fashion .fh-cart .dropdown-toggle{background:transparent !important;border:0 !important;box-shadow:none !important;color:#111 !important;font-size:0 !important;padding:.3rem .55rem;position:relative;width:auto}
+    .hd-fashion .fh-cart .dropdown-toggle i{font-size:1.3rem}
+    .hd-fashion .fh-cart .dropdown-toggle::after{display:none}
+    .hd-fashion .fh-cart .dropdown-toggle::before{content:attr(data-count);position:absolute;right:-1px;top:-3px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#000;color:#fff;font-size:.62rem;font-weight:700;line-height:16px;text-align:center}
+    .hd-fashion #fh-search{border-top:1px solid #eee;background:#fafafa}
+    .hd-fashion .fh-close,.fh-backdrop{display:none}
+    @media (max-width:991.98px){
+      .hd-fashion .fh-logo a{font-size:1.4rem;letter-spacing:.18em}
+      .hd-fashion .fh-menu{order:-1;flex:0 0 auto}
+      .hd-fashion .fh-menu .container{padding:0}
+      .hd-fashion .fh-menu #menu{padding:0}
+      .hd-fashion #category{display:none !important}
+      .hd-fashion .navbar-toggler{border:0;padding:.3rem .5rem;font-size:1.35rem;color:#111;box-shadow:none}
+      .hd-fashion #navbar-menu{display:block !important;position:fixed;top:0;left:0;bottom:0;width:82%;max-width:320px;background:#fff;z-index:1060;padding:3.5rem 1.25rem 1.5rem;overflow-y:auto;transform:translateX(-100%);visibility:hidden;transition:transform .3s ease,visibility .3s;box-shadow:4px 0 24px rgba(0,0,0,.18)}
+      body.fh-nav-open .hd-fashion #navbar-menu{transform:none;visibility:visible}
+      .hd-fashion #navbar-menu .navbar-nav{flex-direction:column;gap:0}
+      .hd-fashion #navbar-menu .nav-item{border-bottom:1px solid #eee}
+      .hd-fashion #navbar-menu .nav-link{padding:.85rem 0;display:flex;justify-content:space-between;align-items:center}
+      .hd-fashion #navbar-menu .dropdown-menu{border:0;box-shadow:none;margin:0 0 .5rem;padding:0 0 0 1rem;background:transparent}
+      .hd-fashion .fh-close{display:block;position:absolute;top:.6rem;right:.9rem;background:none;border:0;font-size:2rem;line-height:1;color:#111}
+      .fh-backdrop{display:block;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.45);z-index:1055;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+      body.fh-nav-open .fh-backdrop{opacity:1;visibility:visible}
+      body.fh-nav-open{overflow:hidden}
+    }
+  </style>
 </head>
 <body>
 <div id="container">
   <div id="alert"></div>
-  <nav id="top" class="tb"><div class="container d-flex justify-content-between align-items-center"><ul class="list-inline mb-0"><li class="list-inline-item">{{ currency }}</li><li class="list-inline-item">{{ language }}</li></ul><ul class="list-inline mb-0"><li class="list-inline-item"><div class="dropdown d-inline-block">
-          <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown"><i class="fa-solid fa-user"></i> <span class="d-none d-lg-inline">{{ text_account }}</span></a>
-          <ul class="dropdown-menu dropdown-menu-end">
-            {% if not logged %}
-              <li><a href="{{ register }}" class="dropdown-item">{{ text_register }}</a></li>
-              <li><a href="{{ login }}" class="dropdown-item">{{ text_login }}</a></li>
-            {% else %}
-              <li><a href="{{ account }}" class="dropdown-item">{{ text_account }}</a></li>
-              <li><a href="{{ order }}" class="dropdown-item">{{ text_order }}</a></li>
-              <li><a href="{{ transaction }}" class="dropdown-item">{{ text_transaction }}</a></li>
-              <li><a href="{{ download }}" class="dropdown-item">{{ text_download }}</a></li>
-              <li><a href="{{ logout }}" class="dropdown-item">{{ text_logout }}</a></li>
-            {% endif %}
-          </ul>
-        </div></li><li class="list-inline-item"><a href="{{ wishlist }}" id="wishlist-total" title="{{ text_wishlist }}"><i class="fa-solid fa-heart"></i> <span class="d-none d-lg-inline">{{ text_wishlist }}</span></a></li></ul></div></nav>
-  <header class="hd hd-center"><div class="container"><div class="row align-items-center">
-    <div class="col-4 d-none d-md-block">{{ search }}</div>
-    <div class="col-8 col-md-4 text-md-center"><div id="logo">{% if logo %}<a href="{{ home }}"><img src="{{ logo }}" title="{{ name }}" alt="{{ name }}" class="img-fluid"/></a>{% else %}<a href="{{ home }}" class="logo-text">{{ name }}</a>{% endif %}</div></div>
-    <div id="cart" class="col-4 text-end">{{ cart }}</div>
-  </div></div></header>
+  <nav id="top" class="tb"><div class="container d-flex justify-content-between align-items-center"><ul class="list-inline mb-0"><li class="list-inline-item">{{ currency }}</li><li class="list-inline-item">{{ language }}</li></ul><ul class="list-inline mb-0"><li class="list-inline-item"><a href="{{ wishlist }}" id="wishlist-total" title="{{ text_wishlist }}"><i class="fa-solid fa-heart"></i> <span class="d-none d-lg-inline">{{ text_wishlist }}</span></a></li></ul></div></nav>
+  <header class="hd hd-fashion">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="fh-row">
+        <div id="logo" class="fh-logo">{% if logo %}<a href="{{ home }}"><img src="{{ logo }}" title="{{ name }}" alt="{{ name }}" class="img-fluid"/></a>{% else %}<a href="{{ home }}" class="logo-text">{{ name }}</a>{% endif %}</div>
+        <div class="fh-menu">{{ menu }}</div>
+        <div class="fh-icons">
+          <button type="button" class="fh-ico" data-bs-toggle="collapse" data-bs-target="#fh-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <div class="dropdown">
+            <button type="button" class="fh-ico" data-bs-toggle="dropdown" aria-label="Account"><i class="fa-regular fa-user"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              {% if not logged %}
+                <li><a href="{{ register }}" class="dropdown-item">{{ text_register }}</a></li>
+                <li><a href="{{ login }}" class="dropdown-item">{{ text_login }}</a></li>
+              {% else %}
+                <li><a href="{{ account }}" class="dropdown-item">{{ text_account }}</a></li>
+                <li><a href="{{ order }}" class="dropdown-item">{{ text_order }}</a></li>
+                <li><a href="{{ transaction }}" class="dropdown-item">{{ text_transaction }}</a></li>
+                <li><a href="{{ download }}" class="dropdown-item">{{ text_download }}</a></li>
+                <li><a href="{{ logout }}" class="dropdown-item">{{ text_logout }}</a></li>
+              {% endif %}
+            </ul>
+          </div>
+          <div id="cart" class="fh-cart">{{ cart }}</div>
+        </div>
+      </div>
+    </div>
+    <div id="fh-search" class="collapse"><div class="container-fluid px-3 px-lg-5 py-3">{{ search }}</div></div>
+  </header>
+  <script>
+  (function () {
+    var c = document.getElementById('cart');
+    if (!c) { return; }
+    function u() {
+      var b = c.querySelector('.dropdown-toggle');
+      if (!b) { return; }
+      var m = (b.textContent || '').match(/(\d+)\s*item/i);
+      b.setAttribute('data-count', m ? m[1] : '0');
+    }
+    u();
+    new MutationObserver(u).observe(c, { childList: true, subtree: true, characterData: true });
+  })();
+  </script>
+  <script>
+  (function () {
+    var nav = document.getElementById('navbar-menu');
+    var tg = document.querySelector('.hd-fashion .navbar-toggler');
+    var hd = document.querySelector('header.hd-fashion');
+    if (!nav || !tg || !hd) { return; }
+    tg.removeAttribute('data-bs-toggle');
+    tg.removeAttribute('data-bs-target');
+    var bd = document.createElement('div');
+    bd.className = 'fh-backdrop';
+    hd.appendChild(bd);
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'fh-close';
+    x.setAttribute('aria-label', 'Close');
+    x.innerHTML = '&times;';
+    nav.insertBefore(x, nav.firstChild);
+    function set(o) { document.body.classList.toggle('fh-nav-open', o); }
+    tg.addEventListener('click', function (e) { e.preventDefault(); set(!document.body.classList.contains('fh-nav-open')); });
+    bd.addEventListener('click', function () { set(false); });
+    x.addEventListener('click', function () { set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); } });
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (a && !a.hasAttribute('data-bs-toggle')) { set(false); }
+    });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 992) { set(false); } });
+  })();
+  </script>
   <main>
-    <div class="mn mn-center">{{ menu }}</div>
