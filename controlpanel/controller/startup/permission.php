@@ -33,7 +33,7 @@ class Permission extends \Opencart\System\Engine\Controller {
 				'error/permission'
 			];
 
-			if (!in_array($route, $ignore) && !($this->user->hasPermission('access', $route) || ($route == 'design/menu' && ($this->user->hasPermission('access', 'design/banner') || $this->user->hasPermission('access', 'design/layout'))))) {
+			if (!in_array($route, $ignore) && !($this->user->hasPermission('access', $route) || (in_array($route, ['design/menu', 'design/custom_css']) && ($this->user->hasPermission('access', 'design/banner') || $this->user->hasPermission('access', 'design/layout'))))) {
 				return new \Opencart\System\Engine\Action('error/permission');
 			}
 		}

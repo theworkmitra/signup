@@ -102,6 +102,31 @@ class Header extends \Opencart\System\Engine\Controller {
 		$data['cart'] = $this->load->controller('common/cart');
 		$data['menu'] = $this->load->controller('common/menu');
 
-		return $this->load->view('common/header', $data);
+		return $this->gmmCustomCss($this->load->view('common/header', $data));
 	}
+
+    /**
+     * Store owner's own CSS (Design > Custom CSS), printed just before </head>.
+     */
+    private function gmmCustomCss(string $output): string {
+        if (!$this->config->get('gmm_custom_css_status')) {
+            return $output;
+        }
+
+        $css = trim((string)$this->config->get('gmm_custom_css_code'));
+
+        if ($css === '') {
+            return $output;
+        }
+
+        $css = str_ireplace(['</style', '<script'], '', $css);
+
+        $pos = strripos($output, '</head>');
+
+        if ($pos === false) {
+            return $output;
+        }
+
+        return substr($output, 0, $pos) . "<style id=\"gmm-custom-css\">\n" . $css . "\n</style>\n" . substr($output, $pos);
+    }
 }
