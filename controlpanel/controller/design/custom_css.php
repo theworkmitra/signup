@@ -1,0 +1,83 @@
+<?php
+namespace Opencart\Admin\Controller\Design;
+/**
+ * Design > Custom CSS: the store owner adds their own CSS. It is printed before </head> on the storefront.
+ */
+class CustomCss extends \Opencart\System\Engine\Controller {
+    public function index(): void {
+        $this->load->language('design/custom_css');
+
+        $this->document->setTitle($this->language->get('heading_title'));
+
+        $token = 'user_token=' . $this->session->data['user_token'];
+
+        $data['breadcrumbs'] = [];
+
+        $data['breadcrumbs'][] = [
+            'text' => $this->language->get('text_home'),
+            'href' => $this->url->link('common/dashboard', $token)
+        ];
+
+        $data['breadcrumbs'][] = [
+            'text' => $this->language->get('heading_title'),
+            'href' => $this->url->link('design/custom_css', $token)
+        ];
+
+        $data['cancel'] = $this->url->link('common/dashboard', $token);
+
+        $this->load->model('setting/setting');
+
+        $setting = $this->model_setting_setting->getSetting('gmm_custom_css');
+
+        $data['css'] = (string)($setting['gmm_custom_css_code'] ?? '');
+        $data['status'] = (int)($setting['gmm_custom_css_status'] ?? 1);
+
+        $data['css_json'] = json_encode([
+            'save_url'  => str_replace('&amp;', '&', $this->url->link('design/custom_css.save', $token)),
+            'saved'     => $this->language->get('text_success'),
+            'err_net'   => $this->language->get('error_network')
+        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
+
+        $data['header'] = $this->load->controller('common/header');
+        $data['column_left'] = $this->load->controller('common/column_left');
+        $data['footer'] = $this->load->controller('common/footer');
+
+        $this->response->setOutput($this->load->view('design/custom_css', $data));
+    }
+
+    public function save(): void {
+        $this->load->language('design/custom_css');
+
+        $json = [];
+
+        if (!$this->user->hasPermission('modify', 'design/banner') && !$this->user->hasPermission('modify', 'design/layout')) {
+            $json['error'] = $this->language->get('error_permission');
+        }
+
+        $css = '';
+
+        if (!$json) {
+            $css = html_entity_decode((string)($this->request->post['css'] ?? ''), ENT_QUOTES, 'UTF-8');
+            $css = str_replace(["\r\n", "\r"], "\n", $css);
+            $css = str_ireplace(['</style', '<script'], '', $css);
+
+            if (strlen($css) > 100000) {
+                $json['error'] = $this->language->get('error_size');
+            }
+        }
+
+        if (!$json) {
+            $this->load->model('setting/setting');
+
+            $this->model_setting_setting->editSetting('gmm_custom_css', [
+                'gmm_custom_css_status' => !empty($this->request->post['status']) ? 1 : 0,
+                'gmm_custom_css_code'   => trim($css)
+            ]);
+
+            $json['success'] = $this->language->get('text_success');
+        }
+
+        $this->response->addHeader('Content-Type: application/json');
+        $this->response->setOutput(json_encode($json));
+    }
+}
