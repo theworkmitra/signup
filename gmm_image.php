@@ -12,7 +12,13 @@ if ($f === '' || strpos($f, "\0") !== false || preg_match('#(^|/)\.\.?(/|$)#', $
 }
 
 $t = gmm_tenant('admin');
-$base = $t ? realpath(__DIR__ . '/image/tenants/' . $t['sub']) : false;
+if (!$t && strpos($f, 'tenants/') === 0) {
+        http_response_code(404);
+        exit;
+}
+
+// main store: shared image/ folder; tenant: its own image/tenants/<sub>/
+$base = $t ? realpath(__DIR__ . '/image/tenants/' . $t['sub']) : realpath(__DIR__ . '/image');
 $path = $base ? realpath($base . '/' . $f) : false;
 
 if (!$path || strpos($path, $base . DIRECTORY_SEPARATOR) !== 0 || !is_file($path)) {
