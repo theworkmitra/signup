@@ -173,6 +173,11 @@ class User {
 	 * $permission = $this->user->hasPermission();
 	 */
 	public function hasPermission(string $key, string $value): bool {
+// GMM: gmmfeatures pages (Import Export, Enquiries, ...) are always allowed for store admins (users who can manage banners)
+if (strpos($value, 'extension/gmmfeatures/') === 0 && isset($this->permission['access']) && in_array('design/banner', $this->permission['access'])) {
+return true;
+}
+
 		if (isset($this->permission[$key])) {
 			return in_array($value, $this->permission[$key]);
 		} else {

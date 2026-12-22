@@ -1,7 +1,12 @@
 {{ header }}{{ column_left }}
 <div id="content">
   <style>
-    #gmm-css-code{font-family:SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.9rem;line-height:1.5;tab-size:2;min-height:200px;border-radius:12px;white-space:pre}
+    .cc-row{border-bottom:1px solid #eee;padding:1rem 0}
+    .cc-row:last-child{border-bottom:0}
+    .cc-code{font-family:SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88rem;line-height:1.5;tab-size:2;min-height:200px;border-radius:14px;white-space:pre}
+    .cc-swatch{width:90px;height:42px;padding:4px;border-radius:14px;cursor:pointer;flex:0 0 auto}
+    .cc-swatch.cc-unset{opacity:.35}
+    .cc-hex{max-width:150px;border-radius:14px;font-family:monospace}
   </style>
   <div class="page-header">
     <div class="container-fluid">
@@ -21,7 +26,7 @@
     <div id="css-alert"></div>
     <div class="card">
       <div class="card-body p-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
           <h4 class="mb-0">{{ text_edit }}</h4>
           <div class="form-check form-switch">
             <input class="form-check-input" type="checkbox" id="css-status"{% if status %} checked{% endif %}>
@@ -29,11 +34,53 @@
           </div>
         </div>
         <p class="text-muted fst-italic">{{ text_help }}</p>
-        <textarea id="gmm-css-code" class="form-control" spellcheck="false" placeholder=".btn { border-radius: 0; }">{{ css }}</textarea>
-        <div class="d-flex justify-content-between mt-2">
-          <small class="text-muted" id="css-count"></small>
-          <small class="text-muted">{{ text_note }}</small>
+
+        <div class="cc-row row align-items-center">
+          <label class="col-sm-3 col-form-label">{{ entry_primary }}<br><small class="text-muted">{{ help_primary }}</small></label>
+          <div class="col-sm-9 d-flex align-items-center gap-2 flex-wrap">
+            <input type="color" class="form-control form-control-color cc-swatch" data-color="primary" value="#000000">
+            <input type="text" class="form-control cc-hex" data-hex="primary" maxlength="7" placeholder="{{ text_default }}">
+            <button type="button" class="btn btn-light btn-sm" data-reset="primary">{{ button_default }}</button>
+          </div>
         </div>
+        <div class="cc-row row align-items-center">
+          <label class="col-sm-3 col-form-label">{{ entry_secondary }}<br><small class="text-muted">{{ help_secondary }}</small></label>
+          <div class="col-sm-9 d-flex align-items-center gap-2 flex-wrap">
+            <input type="color" class="form-control form-control-color cc-swatch" data-color="secondary" value="#000000">
+            <input type="text" class="form-control cc-hex" data-hex="secondary" maxlength="7" placeholder="{{ text_default }}">
+            <button type="button" class="btn btn-light btn-sm" data-reset="secondary">{{ button_default }}</button>
+          </div>
+        </div>
+        <div class="cc-row row align-items-center">
+          <label class="col-sm-3 col-form-label">{{ entry_bg }}<br><small class="text-muted">{{ help_bg }}</small></label>
+          <div class="col-sm-9 d-flex align-items-center gap-2 flex-wrap">
+            <input type="color" class="form-control form-control-color cc-swatch" data-color="bg" value="#000000">
+            <input type="text" class="form-control cc-hex" data-hex="bg" maxlength="7" placeholder="{{ text_default }}">
+            <button type="button" class="btn btn-light btn-sm" data-reset="bg">{{ button_default }}</button>
+          </div>
+        </div>
+        <div class="cc-row row align-items-center">
+          <label class="col-sm-3 col-form-label">{{ entry_bg2 }}<br><small class="text-muted">{{ help_bg2 }}</small></label>
+          <div class="col-sm-9 d-flex align-items-center gap-2 flex-wrap">
+            <input type="color" class="form-control form-control-color cc-swatch" data-color="bg2" value="#000000">
+            <input type="text" class="form-control cc-hex" data-hex="bg2" maxlength="7" placeholder="{{ text_default }}">
+            <button type="button" class="btn btn-light btn-sm" data-reset="bg2">{{ button_default }}</button>
+          </div>
+        </div>
+
+        <div class="cc-row row">
+          <label class="col-sm-3 col-form-label" for="cc-header">{{ entry_header }}<br><small class="text-muted">{{ help_header }}</small></label>
+          <div class="col-sm-9"><textarea id="cc-header" class="form-control cc-code" spellcheck="false" placeholder=".btn { border-radius: 0; }">{{ css }}</textarea></div>
+        </div>
+        <div class="cc-row row">
+          <label class="col-sm-3 col-form-label" for="cc-cart">{{ entry_cart }}<br><small class="text-muted">{{ help_cart }}</small></label>
+          <div class="col-sm-9"><textarea id="cc-cart" class="form-control cc-code" spellcheck="false">{{ cart_css }}</textarea></div>
+        </div>
+        <div class="cc-row row">
+          <label class="col-sm-3 col-form-label" for="cc-product">{{ entry_product }}<br><small class="text-muted">{{ help_product }}</small></label>
+          <div class="col-sm-9"><textarea id="cc-product" class="form-control cc-code" spellcheck="false">{{ product_css }}</textarea></div>
+        </div>
+        <small class="text-muted">{{ text_note }}</small>
       </div>
     </div>
   </div>
@@ -42,10 +89,10 @@
 <script>
 (function () {
   var C = JSON.parse(document.getElementById('css-config').textContent);
-  var ta = document.getElementById('gmm-css-code');
-  var st = document.getElementById('css-status');
   var box = document.getElementById('css-alert');
-  function count() { document.getElementById('css-count').textContent = ta.value.length + ' / 100000'; }
+  var keys = ['primary', 'secondary', 'bg', 'bg2'];
+  var HEX = /^#[0-9a-fA-F]{6}$/;
+
   function notify(type, text) {
     box.innerHTML = '';
     var d = document.createElement('div');
@@ -55,13 +102,40 @@
     b.type = 'button'; b.className = 'btn-close'; b.setAttribute('data-bs-dismiss', 'alert');
     d.appendChild(b);
     box.appendChild(d);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  ta.addEventListener('input', count);
-  count();
+  function sw(k) { return document.querySelector('[data-color="' + k + '"]'); }
+  function hx(k) { return document.querySelector('[data-hex="' + k + '"]'); }
+  function setColor(k, v) {
+    var s = sw(k), h = hx(k);
+    if (HEX.test(v)) {
+      s.value = v.toLowerCase(); h.value = v.toLowerCase(); s.classList.remove('cc-unset');
+    } else {
+      h.value = ''; s.value = '#000000'; s.classList.add('cc-unset');
+    }
+  }
+  keys.forEach(function (k) {
+    setColor(k, C.colors[k] || '');
+    sw(k).addEventListener('input', function () { setColor(k, this.value); });
+    hx(k).addEventListener('input', function () {
+      var v = this.value.trim();
+      if (HEX.test(v)) { sw(k).value = v.toLowerCase(); sw(k).classList.remove('cc-unset'); }
+      else if (v === '') { sw(k).classList.add('cc-unset'); }
+    });
+    document.querySelector('[data-reset="' + k + '"]').addEventListener('click', function () { setColor(k, ''); });
+  });
+
   document.getElementById('button-save').addEventListener('click', function () {
     var body = new URLSearchParams();
-    body.set('css', ta.value);
-    body.set('status', st.checked ? '1' : '');
+    for (var i = 0; i < keys.length; i++) {
+      var v = hx(keys[i]).value.trim();
+      if (v !== '' && !HEX.test(v)) { notify('danger', C.err_color); return; }
+      body.set('color_' + keys[i], v);
+    }
+    body.set('css', document.getElementById('cc-header').value);
+    body.set('cart', document.getElementById('cc-cart').value);
+    body.set('product', document.getElementById('cc-product').value);
+    body.set('status', document.getElementById('css-status').checked ? '1' : '');
     fetch(C.save_url, { method: 'POST', body: body, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (j.error) { notify('danger', j.error); } else { notify('success', j.success || C.saved); } })

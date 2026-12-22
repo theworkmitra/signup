@@ -105,21 +105,77 @@ class Header extends \Opencart\System\Engine\Controller {
 		return $this->gmmCustomCss($this->load->view('common/header', $data));
 	}
 
+    // GMM-CUSTOM-CSS-BEGIN
     /**
-     * Store owner's own CSS (Design > Custom CSS), printed just before </head>.
+     * Store owner's colours + custom code (Design > Custom CSS), printed just before </head>.
      */
     private function gmmCustomCss(string $output): string {
         if (!$this->config->get('gmm_custom_css_status')) {
             return $output;
         }
 
-        $css = trim((string)$this->config->get('gmm_custom_css_code'));
+        $clean = function (string $code): string {
+            $code = (string)preg_replace('~</?style[^>]*>~i', '', $code);
+            $code = (string)preg_replace('~<script\b.*?</script\s*>~is', '', $code);
+
+            return trim(str_ireplace(['</script', '<script'], '', $code));
+        };
+
+        $vars = [];
+
+        foreach (['primary', 'secondary', 'bg', 'bg2'] as $key) {
+            $color = (string)$this->config->get('gmm_custom_css_' . $key);
+
+            if (preg_match('/^#[0-9a-fA-F]{6}$/', $color)) {
+                $vars[$key] = $color;
+            }
+        }
+
+        $css = '';
+
+        if ($vars) {
+            $css .= ':root{';
+
+            foreach ($vars as $key => $color) {
+                $css .= '--gm-' . $key . ':' . $color . ';';
+            }
+
+            $css .= "}\n";
+
+            if (isset($vars['primary'])) {
+                $css .= ".bg-primary{background-color:var(--gm-primary) !important}.btn-primary{background-color:var(--gm-primary) !important;border-color:var(--gm-primary) !important}.text-primary{color:var(--gm-primary) !important}\n";
+            }
+
+            if (isset($vars['secondary'])) {
+                $css .= ".btn-primary:hover,.btn-primary:focus,.btn-primary:active{background-color:var(--gm-secondary) !important;border-color:var(--gm-secondary) !important}\n";
+            }
+
+            if (isset($vars['bg'])) {
+                $css .= "body{background-color:var(--gm-bg) !important}\n";
+            }
+
+            if (isset($vars['bg2'])) {
+                $css .= "footer,.card,.list-group-item{background-color:var(--gm-bg2) !important}\n";
+            }
+        }
+
+        $css .= $clean((string)$this->config->get('gmm_custom_css_code')) . "\n";
+
+        $route = (string)($this->request->get['route'] ?? '');
+
+        if (strpos($route, 'checkout/cart') === 0) {
+            $css .= $clean((string)$this->config->get('gmm_custom_css_cart')) . "\n";
+        }
+
+        if (strpos($route, 'product/product') === 0) {
+            $css .= $clean((string)$this->config->get('gmm_custom_css_product')) . "\n";
+        }
+
+        $css = trim($css);
 
         if ($css === '') {
             return $output;
         }
-
-        $css = str_ireplace(['</style', '<script'], '', $css);
 
         $pos = strripos($output, '</head>');
 
@@ -129,4 +185,5 @@ class Header extends \Opencart\System\Engine\Controller {
 
         return substr($output, 0, $pos) . "<style id=\"gmm-custom-css\">\n" . $css . "\n</style>\n" . substr($output, $pos);
     }
+    // GMM-CUSTOM-CSS-END
 }
