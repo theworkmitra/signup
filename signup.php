@@ -12,6 +12,11 @@ if (!($host === $conf['main_domain'] || $host === 'www.' . $conf['main_domain'] 
 	exit('Not found');
 }
 
+if (($conf['local_mode'] ?? true) !== false) {
+	http_response_code(403);
+	exit('Store signup is available on the live website only.');
+}
+
 function e(string $v): string {
 	return htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 }

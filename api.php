@@ -85,6 +85,10 @@ try {
 	}
 
 	if ($action === 'signup') {
+		if (($conf['local_mode'] ?? true) !== false) {
+			fail(403, 'Store signup is available on the live website only.');
+		}
+
 		if ($method !== 'POST') {
 			fail(405, 'POST se bhejo.');
 		}
