@@ -302,4 +302,78 @@ $('#module-column-left, #module-column-right, #module-content-top, #module-conte
     }
 });
 //--></script>
+<!-- gmm-drag -->
+<style>
+.gmm-handle{cursor:grab;touch-action:none;user-select:none;padding:6px 10px;font-size:20px;line-height:1;color:#666}
+tr.gmm-dragging{opacity:.55;outline:2px dashed #1d6dff}
+</style>
+<script>
+$(function () {
+  var tables = 'table[id^="module-"]';
+  var row = null;
+
+  function handles() {
+    $(tables).find('tbody tr').each(function () {
+      var tr = $(this);
+      var select = tr.find('select[name^="layout_module"]').first();
+      if (!select.length || tr.find('.gmm-handle').length) return;
+      var handle = $('<span class="gmm-handle input-group-text" title="Drag to move">&#10303;</span>');
+      if (select.parent().hasClass('input-group')) select.before(handle);
+      else tr.children('td').first().prepend(handle);
+    });
+  }
+
+  function renumber() {
+    $(tables).each(function () {
+      var position = this.id.replace('module-', '').replace(/-/g, '_');
+      $(this).find('tbody tr').each(function (i) {
+        var select = $(this).find('select[name^="layout_module"]').first();
+        if (!select.length) return;
+        var base = select.attr('name').replace(/\[code\]$/, '');
+        var tr = $(this);
+        $.each({position: position, sort_order: i}, function (key, value) {
+          var field = tr.find('[name="' + base + '[' + key + ']"]');
+          if (!field.length) field = $('<input type="hidden">').attr('name', base + '[' + key + ']').appendTo(tr.children('td').first());
+          field.val(value);
+        });
+      });
+    });
+  }
+
+  $(document).on('pointerdown', '.gmm-handle', function (e) {
+    e.preventDefault();
+    row = $(this).closest('tr').addClass('gmm-dragging');
+  });
+
+  $(document).on('pointermove', function (e) {
+    if (!row) return;
+    var under = $(document.elementFromPoint(e.clientX, e.clientY));
+    var table = under.closest(tables);
+    if (!table.length) return;
+    var target = under.closest('tbody tr', table[0]);
+    if (target.length) {
+      if (target[0] === row[0]) return;
+      var box = target[0].getBoundingClientRect();
+      if (e.clientY < box.top + box.height / 2) target.before(row);
+      else target.after(row);
+    } else if (!$.contains(table.children('tbody')[0], row[0])) {
+      table.children('tbody').append(row);
+    }
+  });
+
+  $(document).on('pointerup pointercancel', function () {
+    if (!row) return;
+    row.removeClass('gmm-dragging');
+    row = null;
+    renumber();
+  });
+
+  $(tables).each(function () {
+    if (!$(this).children('tbody').length) $(this).children('thead').after('<tbody></tbody>');
+    new MutationObserver(handles).observe($(this).children('tbody')[0], {childList: true});
+  });
+  handles();
+});
+</script>
+
 {{ footer }}
