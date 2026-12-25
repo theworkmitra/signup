@@ -1,34 +1,58 @@
 <style>
+body { overflow-x: clip }
+#{{ uid }} { width:100vw; max-width:100vw; margin-left:calc(50% - 50vw) }
 #{{ uid }} .gmm-slide { position:relative; overflow:hidden; aspect-ratio:{{ desktop_width }}/{{ desktop_height }} }
-#{{ uid }} picture, #{{ uid }} img, #{{ uid }} video { display:block; width:100%; height:100%; object-fit:cover }
+#{{ uid }} picture, #{{ uid }} .gmm-slide img, #{{ uid }} video { display:block; width:100%; height:100%; object-fit:cover }
 #{{ uid }} .gmm-text { position:absolute; left:8%; top:50%; transform:translateY(-50%); max-width:40%; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.6); z-index:2 }
+#{{ uid }} .gmm-stage { position:relative }
+#{{ uid }} .gmm-arrow { position:absolute; top:50%; transform:translateY(-50%); width:50px; height:50px; border:0; border-radius:50%; background:#fff; color:#111; font-size:24px; line-height:1; box-shadow:0 2px 8px rgba(0,0,0,.2); z-index:3 }
+#{{ uid }} .gmm-prev { left:18px }
+#{{ uid }} .gmm-next { right:18px }
+#{{ uid }} .carousel-indicators { position:static; margin:14px 0 0; gap:12px }
+#{{ uid }} .carousel-indicators button { width:8px; height:8px; margin:0; padding:0; border:0; border-radius:50%; background:#bbb; opacity:1; text-indent:0 }
+#{{ uid }} .carousel-indicators button.active { background:#333 }
 @media (max-width:1199px) { #{{ uid }} .gmm-slide { aspect-ratio:{{ tablet_width }}/{{ tablet_height }} } }
-@media (max-width:767px) { #{{ uid }} .gmm-slide { aspect-ratio:{{ mobile_width }}/{{ mobile_height }} } #{{ uid }} .gmm-text { top:auto; bottom:8%; transform:none; max-width:84% } }
+@media (max-width:767px) {
+  #{{ uid }} .gmm-slide { aspect-ratio:{{ mobile_width }}/{{ mobile_height }} }
+  #{{ uid }} .gmm-text { top:auto; bottom:8%; transform:none; max-width:84% }
+  #{{ uid }} .gmm-arrow { width:36px; height:36px; font-size:18px }
+  #{{ uid }} .gmm-prev { left:8px }
+  #{{ uid }} .gmm-next { right:8px }
+}
 </style>
 <div id="{{ uid }}" class="carousel slide mb-4" data-bs-interval="{{ interval }}"{% if autoplay %} data-bs-ride="carousel"{% endif %}>
-  <div class="carousel-inner">
-    {% for s in slides %}
-    <div class="carousel-item{% if loop.first %} active{% endif %}"><div class="gmm-slide">
-      {% if s.video_desktop or s.video_mobile %}
-        <video muted autoplay loop playsinline data-desktop="{{ s.video_desktop ? s.video_desktop : s.video_mobile }}" data-mobile="{{ s.video_mobile ? s.video_mobile : s.video_desktop }}"></video>
-      {% else %}
-        <picture><source media="(max-width:767px)" srcset="{{ s.mobile }}"><source media="(max-width:1199px)" srcset="{{ s.tablet }}"><img src="{{ s.image }}" alt="{{ s.title }}"></picture>
-      {% endif %}
-      {% if s.heading or s.description or s.button_text %}
-        <div class="gmm-text">
-          {% if s.heading %}<h2 class="text-white">{{ s.heading }}</h2>{% endif %}
-          {% if s.description %}<p>{{ s.description|nl2br }}</p>{% endif %}
-          {% if s.button_text and s.link %}<a href="{{ s.link }}" class="btn btn-light">{{ s.button_text }}</a>{% endif %}
-        </div>
-      {% elseif s.link %}
-        <a href="{{ s.link }}" class="stretched-link" aria-label="{{ s.title }}"></a>
-      {% endif %}
-    </div></div>
-    {% endfor %}
+  <div class="gmm-stage">
+    <div class="carousel-inner">
+      {% for s in slides %}
+      <div class="carousel-item{% if loop.first %} active{% endif %}"><div class="gmm-slide">
+        {% if s.video_desktop or s.video_mobile %}
+          <video muted autoplay loop playsinline data-desktop="{{ s.video_desktop ? s.video_desktop : s.video_mobile }}" data-mobile="{{ s.video_mobile ? s.video_mobile : s.video_desktop }}"></video>
+        {% else %}
+          <picture><source media="(max-width:767px)" srcset="{{ s.mobile }}"><source media="(max-width:1199px)" srcset="{{ s.tablet }}"><img src="{{ s.image }}" alt="{{ s.title }}"></picture>
+        {% endif %}
+        {% if s.heading or s.description or s.button_text %}
+          <div class="gmm-text">
+            {% if s.heading %}<h2 class="text-white">{{ s.heading }}</h2>{% endif %}
+            {% if s.description %}<p>{{ s.description|nl2br }}</p>{% endif %}
+            {% if s.button_text and s.link %}<a href="{{ s.link }}" class="btn btn-light">{{ s.button_text }}</a>{% endif %}
+          </div>
+        {% elseif s.link %}
+          <a href="{{ s.link }}" class="stretched-link" aria-label="{{ s.title }}"></a>
+        {% endif %}
+      </div></div>
+      {% endfor %}
+    </div>
+    {% if slides|length > 1 %}
+      <button type="button" class="gmm-arrow gmm-prev" data-bs-target="#{{ uid }}" data-bs-slide="prev" aria-label="Previous">&#8592;</button>
+      <button type="button" class="gmm-arrow gmm-next" data-bs-target="#{{ uid }}" data-bs-slide="next" aria-label="Next">&#8594;</button>
+    {% endif %}
   </div>
   {% if slides|length > 1 %}
-    <button type="button" class="carousel-control-prev" style="width:7%;z-index:3" data-bs-target="#{{ uid }}" data-bs-slide="prev" aria-label="Previous"><span class="carousel-control-prev-icon"></span></button>
-    <button type="button" class="carousel-control-next" style="width:7%;z-index:3" data-bs-target="#{{ uid }}" data-bs-slide="next" aria-label="Next"><span class="carousel-control-next-icon"></span></button>
+    <div class="carousel-indicators">
+      {% for s in slides %}
+        <button type="button" data-bs-target="#{{ uid }}" data-bs-slide-to="{{ loop.index0 }}"{% if loop.first %} class="active"{% endif %} aria-label="Slide {{ loop.index }}"></button>
+      {% endfor %}
+    </div>
   {% endif %}
 </div>
 <script>
