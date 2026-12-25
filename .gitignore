@@ -12,3 +12,6 @@ system/storage/modification/*
 Environment/env.ini
 system/storage/*
 system/gmm/conf.php
+
+# OpenCart generated image cache
+image/cache/*
