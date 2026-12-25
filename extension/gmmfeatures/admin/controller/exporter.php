@@ -35,7 +35,7 @@ class Exporter extends \Opencart\System\Engine\Controller {
 		$handle = fopen('php://temp', 'r+');
 
 		fwrite($handle, "\xEF\xBB\xBF");
-		fputcsv($handle, $header);
+		fputcsv($handle, $header, ',', '"', '');
 
 		foreach ($rows as $row) {
 			$clean = [];
@@ -51,7 +51,7 @@ class Exporter extends \Opencart\System\Engine\Controller {
 				$clean[] = $cell;
 			}
 
-			fputcsv($handle, $clean);
+			fputcsv($handle, $clean, ',', '"', '');
 		}
 
 		rewind($handle);
