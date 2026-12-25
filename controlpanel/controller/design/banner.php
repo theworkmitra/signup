@@ -263,6 +263,23 @@ class Banner extends \Opencart\System\Engine\Controller {
 			}
 		}
 
+		$data['gmm'] = json_decode((string)($banner_info['gmm'] ?? ''), true) ?: [];
+
+		foreach ($data['banner_images'] as $language_id => &$gmm_rows) {
+			$originals = array_values($banner_images[$language_id]);
+
+			foreach ($gmm_rows as $i => &$gmm_row) {
+				$gmm_row['extra'] = json_decode((string)($originals[$i]['extra'] ?? ''), true) ?: [];
+
+				foreach (['tablet', 'mobile'] as $device) {
+					$file = html_entity_decode($gmm_row['extra'][$device] ?? '', ENT_QUOTES, 'UTF-8');
+					$gmm_row['thumb_' . $device] = $this->model_tool_image->resize($file && is_file(DIR_IMAGE . $file) ? $file : 'no_image.png', $this->config->get('config_image_default_width'), $this->config->get('config_image_default_height'));
+				}
+			}
+			unset($gmm_row);
+		}
+		unset($gmm_rows);
+
 		$data['placeholder'] = $this->model_tool_image->resize('no_image.png', $this->config->get('config_image_default_width'), $this->config->get('config_image_default_height'));
 
 		$data['user_token'] = $this->session->data['user_token'];

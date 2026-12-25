@@ -126,4 +126,122 @@ $('button[id^=\'button-banner\']').on('click', function() {
     image_row++;
 });
 //--></script>
-{{ footer }}
+{% if banner_id == 9 %}
+<style>
+#form-banner{color:#333}
+#form-banner .gmm-top .form-label{font-weight:500}
+#form-banner .gmm-t{table-layout:fixed;width:100%;min-width:1000px}
+#form-banner .gmm-t th,#form-banner .gmm-t td{background:#fff!important;vertical-align:middle;border-color:#ddd}
+#form-banner .gmm-t thead th{padding:14px 10px;font-weight:600}
+#form-banner .gmm-grid{display:grid;grid-template-columns:minmax(400px,1.3fr) 1fr 1fr;gap:28px;align-items:center;padding:10px}
+#form-banner .gmm-media{display:flex;justify-content:center;gap:28px}
+#form-banner .gmm-pic{width:128px;text-align:center}
+#form-banner .gmm-pic strong{display:block;margin-bottom:2px;color:#111}
+#form-banner .gmm-card{position:relative;background:#f1f1f1;border:1px solid #e2e2e2;border-radius:4px;overflow:hidden}
+#form-banner .gmm-card img{display:block;width:100%;height:92px;object-fit:contain}
+#form-banner .gmm-browse{display:block;width:100%;border:0;background:#f1f1f1;padding:9px 4px;color:#111}
+#form-banner .gmm-x{position:absolute;top:2px;right:2px;border:0;border-radius:50%;width:22px;height:22px;line-height:1;background:#fff;color:#c00;padding:0}
+#form-banner .gmm-or{text-align:center;margin:14px 0}
+#form-banner .gmm-fields .form-control{margin-bottom:22px;height:46px}
+#form-banner .gmm-fields .invalid-feedback{margin:-16px 0 12px}
+#form-banner textarea.gmm-desc{height:262px}
+#form-banner .gmm-t .form-control{border-radius:12px;border:1px solid #bbb}
+#form-banner .gmm-del{border:1px solid #222;border-radius:8px;background:#fff;color:#d32;padding:6px 10px}
+@media(max-width:1400px){ #form-banner .gmm-grid{grid-template-columns:1fr 1fr}#form-banner .gmm-media-col{grid-column:1/-1}}
+</style>
+<script>
+$(function () {
+  var rows = {{ banner_images ? banner_images|json_encode : '{}' }};
+  var gmm = {{ gmm ? gmm|json_encode : '{}' }};
+  var placeholder = '{{ placeholder|escape('js') }}';
+  var form = $('#form-banner');
+  var decode = function (v) { return $('<textarea>').html(v == null ? '' : String(v)).text(); };
+  var val = function (o, k, d) { return o[k] === undefined ? d : decode(o[k]); };
+  var input = function (name, value, label, type) {
+    return $('<input class="form-control">').attr({type: type || 'text', name: name, placeholder: label, 'aria-label': label}).val(value);
+  };
+  var select = function (name, value) {
+    return $('<select class="form-select">').attr('name', name).append('<option value="1">Enabled</option><option value="0">Disabled</option>').val(value);
+  };
+  var field = function (css, label, el, help) {
+    var box = $('<div class="mb-3">').addClass(css).append($('<label class="form-label">').text(label), el);
+    return help ? box.append($('<div class="form-text">').text(help)) : box;
+  };
+
+  // top: name, autoplay, status, sizes
+  var status = form.find('#input-status').is(':checked') ? '1' : '0';
+  var name = form.find('#input-name');
+  var nameRow = name.closest('.row');
+  form.find('#input-status').closest('.row').remove();
+  var top = $('<div class="row gmm-top">').append(
+    field('col-md-4', 'Banner Name', name.add(form.find('#error-name'))),
+    field('col-md-2', 'Autoplay', select('gmm[autoplay]', val(gmm, 'autoplay', '1')), 'Applicable for Main Banner'),
+    field('col-md-2', 'Status', select('status', status)),
+    field('col-md-2', 'Main slider design', select('gmm[on]', val(gmm, 'on', '0'))),
+    field('col-md-2', 'Seconds per slide', input('gmm[interval]', val(gmm, 'interval', 5), 'Seconds', 'number'))
+  );
+  [['desktop', 'Desktop', 1920, 700], ['tablet', 'Tablet', 1200, 600], ['mobile', 'Mobile', 800, 1000]].forEach(function (d) {
+    var group = $('<div class="input-group">').append(
+      input('gmm[' + d[0] + '_width]', val(gmm, d[0] + '_width', d[2]), d[1] + ' width', 'number'),
+      '<span class="input-group-text">×</span>',
+      input('gmm[' + d[0] + '_height]', val(gmm, d[0] + '_height', d[3]), d[1] + ' height', 'number'));
+    top.append(field('col-md-4', d[1] + ' image size (px)', group));
+  });
+  nameRow.replaceWith(top);
+
+  form.find('table[id^="image-"]').each(function () {
+    var table = $(this).addClass('gmm-t').removeClass('table-hover');
+    table.find('thead tr').html('<th style="width:80px">Sort<br>Order</th><th class="text-center">Banner Images Banner Content</th><th style="width:90px" class="text-center">Action</th>');
+    table.find('tfoot td').eq(0).attr('colspan', 2);
+    table.wrap('<div class="table-responsive">');
+  });
+
+  function card(label, img, hidden, edit, clear) {
+    edit.attr('class', 'gmm-browse').html('<i class="fa-solid fa-upload"></i> Browse');
+    clear.attr({'class': 'gmm-x', title: 'Remove image', 'aria-label': 'Remove ' + label + ' image'}).html('×');
+    return $('<div class="gmm-pic">').append($('<strong>').text(label), $('<div class="gmm-card">').append(img.removeAttr('class'), hidden, edit, clear));
+  }
+
+  function build() {
+    form.find('table[id^="image-"]').each(function () {
+      var lang = this.id.replace('image-', '');
+      $(this).find('tbody tr').each(function (i) {
+        var tr = $(this);
+        if (tr.data('gmm')) return;
+        tr.data('gmm', 1);
+        var td = tr.children('td');
+        var hidden = td.eq(2).find('input[type=hidden]');
+        var base = hidden.attr('name').replace('[image]', '[extra]');
+        var saved = (rows[lang] || [])[i] || {};
+        var extra = saved.extra || {};
+        var media = $('<div class="gmm-media">').append(card('Desktop', td.eq(2).find('img'), hidden, td.eq(2).find('[data-oc-toggle=image]'), td.eq(2).find('[data-oc-toggle=clear]')));
+        [['tablet', 'Tablet'], ['mobile', 'Mobile']].forEach(function (d) {
+          var id = 'gmm-' + d[0] + '-' + lang + '-' + tr.attr('id');
+          var attrs = {type: 'button', 'data-oc-target': '#input-' + id, 'data-oc-thumb': '#thumb-' + id};
+          media.append(card(d[1],
+            $('<img alt="">').attr({id: 'thumb-' + id, src: saved['thumb_' + d[0]] || placeholder, 'data-oc-placeholder': placeholder}),
+            $('<input type="hidden">').attr({id: 'input-' + id, name: base + '[' + d[0] + ']'}).val(val(extra, d[0], '')),
+            $('<button>').attr(attrs).attr('data-oc-toggle', 'image'),
+            $('<button>').attr(attrs).attr('data-oc-toggle', 'clear')));
+        });
+        var ex = function (k, label) { return input(base + '[' + k + ']', val(extra, k, ''), label); };
+        var left = $('<div class="gmm-media-col">').append(media, '<div class="gmm-or">OR</div>',
+          ex('video_desktop', 'Video Link Desktop').addClass('mb-3'), ex('video_mobile', 'Video Link Mobile'));
+        var link = td.eq(1).children().attr('placeholder', 'Button Link');
+        var alt = td.eq(0).children().filter('input').attr('placeholder', 'Alt Text');
+        var middle = $('<div class="gmm-fields">').append(ex('heading', 'Heading'), ex('button_text', 'Button Text'), link, alt, td.eq(0).children('.invalid-feedback'));
+        var desc = $('<textarea class="form-control gmm-desc" placeholder="Description" aria-label="Description">').attr('name', base + '[description]').val(val(extra, 'description', ''));
+        var sort = td.eq(3).children('input');
+        var del = td.eq(4).children('button').attr('class', 'gmm-del').html('<i class="fa-solid fa-circle-minus"></i>');
+        tr.empty().append(
+          $('<td>').append(sort),
+          $('<td>').append($('<div class="gmm-grid">').append(left, middle, $('<div>').append(desc))),
+          $('<td class="text-center">').append(del));
+      });
+    });
+  }
+  build();
+  $('button[id^="button-banner"]').on('click', build);
+});
+</script>
+{% endif %}{{ footer }}
