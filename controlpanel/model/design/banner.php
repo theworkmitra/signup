@@ -30,7 +30,7 @@ class Banner extends \Opencart\System\Engine\Model {
 	 * $banner_id = $this->model_design_banner->addBanner($banner_data);
 	 */
 	public function addBanner(array $data): int {
-		$this->db->query("INSERT INTO `" . DB_PREFIX . "banner` SET `name` = '" . $this->db->escape((string)$data['name']) . "', `status` = '" . (bool)($data['status'] ?? 0) . "'");
+		$this->db->query("INSERT INTO `" . DB_PREFIX . "banner` SET `name` = '" . $this->db->escape((string)$data['name']) . "', `status` = '" . (bool)($data['status'] ?? 0) . "', `gmm` = '" . $this->db->escape(json_encode($data['gmm'] ?? [])) . "'");
 
 		$banner_id = $this->db->getLastId();
 
@@ -68,7 +68,7 @@ class Banner extends \Opencart\System\Engine\Model {
 	 * $this->model_design_banner->editBanner($banner_id, $banner_data);
 	 */
 	public function editBanner(int $banner_id, array $data): void {
-		$this->db->query("UPDATE `" . DB_PREFIX . "banner` SET `name` = '" . $this->db->escape((string)$data['name']) . "', `status` = '" . (bool)($data['status'] ?? 0) . "' WHERE `banner_id` = '" . (int)$banner_id . "'");
+		$this->db->query("UPDATE `" . DB_PREFIX . "banner` SET `name` = '" . $this->db->escape((string)$data['name']) . "', `status` = '" . (bool)($data['status'] ?? 0) . "', `gmm` = '" . $this->db->escape(json_encode($data['gmm'] ?? [])) . "' WHERE `banner_id` = '" . (int)$banner_id . "'");
 
 		$this->deleteImages($banner_id);
 
@@ -226,7 +226,7 @@ class Banner extends \Opencart\System\Engine\Model {
 	 * $this->model_design_banner->addImage($banner_id, $language_id, $banner_image_data);
 	 */
 	public function addImage(int $banner_id, int $language_id, array $data): void {
-		$this->db->query("INSERT INTO `" . DB_PREFIX . "banner_image` SET `banner_id` = '" . (int)$banner_id . "', `language_id` = '" . (int)$language_id . "', `title` = '" . $this->db->escape($data['title']) . "', `link` = '" . $this->db->escape($data['link']) . "', `image` = '" . $this->db->escape($data['image']) . "', `sort_order` = '" . (int)$data['sort_order'] . "'");
+		$this->db->query("INSERT INTO `" . DB_PREFIX . "banner_image` SET `banner_id` = '" . (int)$banner_id . "', `language_id` = '" . (int)$language_id . "', `title` = '" . $this->db->escape($data['title']) . "', `link` = '" . $this->db->escape($data['link']) . "', `image` = '" . $this->db->escape($data['image']) . "', `sort_order` = '" . (int)$data['sort_order'] . "', `extra` = '" . $this->db->escape(is_string($data['extra'] ?? null) ? $data['extra'] : json_encode($data['extra'] ?? [])) . "'");
 	}
 
 	/**
