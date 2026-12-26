@@ -1,45 +1,124 @@
 {{ header }}
+<style>
+  #header, #footer, #column-left { display: none !important; }
+  body { background: #f5f8fa; }
+  #container, #content { margin: 0 !important; padding: 0 !important; }
+  .ov { display: flex; min-height: 100vh; }
+  .ov-left { width: 50%; background: #16394a url('view/image/ovaam-left.jpg?v=2') left center / cover no-repeat; }
+  .ov-right { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; color: #07152f; }
+  .ov-card { width: 100%; max-width: 504px; background: #fff; border-radius: 18px; padding: 0 30px 26px; box-shadow: 0 14px 40px rgba(7,21,47,.13); margin-top: 42px; text-align: center; }
+  .ov-icon { width: 84px; height: 84px; margin: -42px auto 20px; border-radius: 18px; background: #fff; border: 2px solid #c9f0b8; box-shadow: 0 6px 20px rgba(110,210,50,.3); display: flex; align-items: center; justify-content: center; }
+  .ov-icon img { width: 54px; }
+  .ov-card h1 { font-size: 34px; font-weight: 700; margin: 0 0 4px; color: #07152f; }
+  .ov-field { display: flex; border: 1px solid #c9d2dc; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+  .ov-field:focus-within { border-color: #35b85a; box-shadow: 0 0 0 3px rgba(53,184,90,.2); }
+  .ov-field span { width: 58px; display: flex; align-items: center; justify-content: center; background: #edf1f5; font-size: 20px; }
+  .ov-field input { flex: 1; min-width: 0; border: 0; outline: 0; height: 56px; padding: 0 16px; font-size: 18px; }
+  .ov-forgot { text-align: right; margin-bottom: 20px; }
+  .ov-btn { width: 100%; height: 56px; border: 0; border-radius: 10px; color: #fff; font-size: 20px; font-weight: 600; background: linear-gradient(90deg, #82d616, #22b96e); box-shadow: 0 6px 16px rgba(60,190,70,.35); }
+  .ov-btn:hover { filter: brightness(.95); }
+  .ov-note { border-top: 1px solid #e3e8ee; margin-top: 30px; padding-top: 20px; color: #667085; }
+  .ov-copy { margin-top: 40px; color: #475467; }
+  .ov-right { position: relative; overflow: hidden; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27440%27%20height%3D%27440%27%20fill%3D%27none%27%20stroke%3D%27%2307152f%27%20stroke-opacity%3D%27.09%27%20stroke-width%3D%271.5%27%3E%3Ccircle%20cx%3D%27350%27%20cy%3D%2770%27%20r%3D%27210%27/%3E%3Ccircle%20cx%3D%27420%27%20cy%3D%2730%27%20r%3D%27200%27/%3E%3Ccircle%20cx%3D%27430%27%20cy%3D%27150%27%20r%3D%27180%27/%3E%3C/svg%3E") top right no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27440%27%20height%3D%27440%27%20fill%3D%27none%27%20stroke%3D%27%2307152f%27%20stroke-opacity%3D%27.09%27%20stroke-width%3D%271.5%27%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%27390%27%20r%3D%27190%27/%3E%3Ccircle%20cx%3D%27-30%27%20cy%3D%27420%27%20r%3D%27230%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27470%27%20r%3D%27200%27/%3E%3C/svg%3E") bottom left no-repeat, radial-gradient(circle at 100% 100%, rgba(130,214,22,.18), transparent 50%), linear-gradient(135deg, #ffffff 0%, #f5f9fb 60%, #eef7f2 100%) !important; }
+  .ov-field input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px #fff inset; -webkit-text-fill-color: #07152f; }
+  .ov-icon { position: relative; }
+  .ov-icon .fa-lock { position: absolute; right: 12px; bottom: 14px; color: #6f9f85; font-size: 18px; }
+  .ov-field { position: relative; overflow: visible; }
+  .ov-field span { border-radius: 9px 0 0 9px; }
+  .ov-field input { height: 56px; border-radius: 0 9px 9px 0; background: #fff; }
+  .ov-field label { position: absolute; left: 70px; top: 50%; transform: translateY(-50%); padding: 0 6px; background: #fff; color: #667085; font-size: 18px; line-height: 1.2; pointer-events: none; transition: top .25s ease, font-size .25s ease, color .25s ease; }
+  .ov-field input:focus + label, .ov-field input:not(:placeholder-shown) + label { top: 0; font-size: 13px; color: #1f9d52; }
+  .ov-field input:-webkit-autofill + label { top: 0; font-size: 13px; color: #1f9d52; }
+  .ov-eye { border: 0; background: transparent; width: 52px; color: #667085; font-size: 18px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .ov-field label { transition: none; } }
+  .ov-forgot a { display: inline-block; position: relative; padding-bottom: 3px; font-weight: 600; color: #07152f; text-decoration: none; transition: color .25s ease, transform .25s ease; }
+  .ov-forgot a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: linear-gradient(90deg, #82d616, #22b96e); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+  .ov-forgot a:hover, .ov-forgot a:focus-visible { color: #1f9d52; font-style: italic; text-decoration: none; transform: translateX(-4px); }
+  .ov-forgot a:hover::after, .ov-forgot a:focus-visible::after { transform: scaleX(1); }
+  .ov-field input::-ms-reveal, .ov-field input::-ms-clear { display: none; }
+  @media (max-width: 900px) { .ov-left { display: none; } }
+  .ov-card, .ov-copy { animation: ov-in .6s cubic-bezier(.2,.8,.2,1) both; }
+  .ov-copy { animation-delay: .12s; }
+  .ov-leave .ov-card, .ov-leave .ov-copy { animation: ov-out .35s ease-in forwards; }
+  .ov-bar { position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 9999; background: linear-gradient(90deg, #82d616, #22b96e); transition: width .4s ease; }
+  .ov-leave .ov-bar { width: 100%; }
+  @keyframes ov-in { from { opacity: 0; transform: translateX(-60px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes ov-out { to { opacity: 0; transform: translateX(-60px) scale(.96); } }
+  @media (prefers-reduced-motion: reduce) { .ov-card, .ov-copy { animation: none !important; } }
+  .ov-left { position: relative; overflow: hidden; background-image: none; }
+  .ov-left::before { content: ""; position: absolute; inset: 0; background: url('view/image/ovaam-left.jpg?v=2') left center / cover no-repeat; transform-origin: 30% 48%; animation: ov-reveal 1.2s ease-out both, ov-zoom 12s ease-in-out 1.2s infinite alternate; }
+  .ov-left::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 35%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); transform: translateX(-160%) skewX(-18deg); animation: ov-shine 6s ease-in-out 1s infinite; pointer-events: none; }
+  @keyframes ov-reveal { from { opacity: 0; filter: blur(14px); } to { opacity: 1; filter: blur(0); } }
+  @keyframes ov-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @keyframes ov-shine { 0% { transform: translateX(-160%) skewX(-18deg); } 35%, 100% { transform: translateX(420%) skewX(-18deg); } }
+  @media (prefers-reduced-motion: reduce) { .ov-left::before, .ov-left::after { animation: none; } }
+  .ov { position: relative; }
+  .ov-line { position: absolute; top: 0; bottom: 0; left: calc(50% - 2px); width: 4px; z-index: 3; overflow: hidden; background: rgba(130,214,22,.25); pointer-events: none; }
+  .ov-line::before, .ov-line::after { content: ""; position: absolute; left: 0; width: 100%; height: 30%; top: -30%; background: linear-gradient(180deg, transparent, #82d616, #fff, #22b96e, transparent); animation: ov-flow 3s linear infinite; }
+  .ov-line::after { animation-delay: 1.5s; }
+  @keyframes ov-flow { to { top: 100%; } }
+  @media (max-width: 900px) { .ov-line { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .ov-line::before, .ov-line::after { animation: none; } }
+</style>
+
 <div id="content">
-  <div class="container-fluid">
-    <br/>
-    <br/>
-    <div class="row justify-content-sm-center">
-      <div class="col-sm-10 col-md-8 col-lg-5">
-        <div class="card">
-          <div class="card-header"><i class="fa-solid fa-lock"></i> {{ text_login }}</div>
-          <div class="card-body">
-            <form id="form-login" action="{{ login }}" method="post" data-oc-toggle="ajax">
-              {% if error_warning %}
-                <div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> {{ error_warning }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-              {% endif %}
-              {% if success %}
-                <div class="alert alert-success alert-dismissible"><i class="fa-solid fa-check-circle"></i> {{ success }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-              {% endif %}
-              <div class="mb-3">
-                <label for="input-username" class="form-label">{{ entry_username }}</label>
-                <div class="input-group">
-                  <div class="input-group-text"><i class="fa-solid fa-user"></i></div>
-                  <input type="text" name="username" value="" placeholder="{{ entry_username }}" id="input-username" class="form-control"/>
-                </div>
-              </div>
-              <div class="mb-3">
-                <label for="input-password" class="form-label">{{ entry_password }}</label>
-                <div class="input-group mb-2">
-                  <div class="input-group-text"><i class="fa-solid fa-lock"></i></div>
-                  <input type="password" name="password" value="" placeholder="{{ entry_password }}" id="input-password" class="form-control"/>
-                </div>
-                {% if forgotten %}
-                <div class="mb-3"><a href="{{ forgotten }}">{{ text_forgotten }}</a></div>
-                {% endif %}
-              </div>
-              <div class="text-end">
-                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-key"></i> {{ button_login }}</button>
-              </div>
-            </form>
+  <div class="ov">
+    <div class="ov-bar"></div>
+    <div class="ov-line"></div>
+    <div class="ov-left" role="img" aria-label="OVAAM"></div>
+    <div class="ov-right">
+      <div class="ov-card">
+        <div class="ov-icon"><img src="view/image/ovaam-icon.png" alt="OVAAM"><i class="fa-solid fa-lock"></i></div>
+        <h1>Admin Login</h1>
+        <p class="mb-4">Access your account to continue</p>
+
+        {% if error_warning %}<div class="alert alert-danger">{{ error_warning }}</div>{% endif %}
+        {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+
+        <form id="form-login" action="{{ login ? login : action }}" method="post" data-oc-toggle="ajax">
+          <div class="ov-field">
+            <span><i class="fa-solid fa-user"></i></span>
+            <input type="text" name="username" id="ov-username" placeholder=" " required>
+            <label for="ov-username">Username</label>
           </div>
-        </div>
+          <div class="ov-field">
+            <span><i class="fa-solid fa-lock"></i></span>
+            <input type="password" name="password" id="ov-password" placeholder=" " required>
+            <label for="ov-password">Password</label>
+            <button type="button" class="ov-eye" id="ov-eye" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          {% if forgotten %}<div class="ov-forgot"><a href="{{ forgotten }}">Forgot Password?</a></div>{% endif %}
+          {% if redirect %}<input type="hidden" name="redirect" value="{{ redirect }}">{% endif %}
+          <button type="submit" class="ov-btn"><i class="fa-solid fa-lock"></i>&nbsp; Login &nbsp;<i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+
+        <div class="ov-note"><i class="fa-solid fa-lock"></i> Secure Admin Portal</div>
       </div>
+      <div class="ov-copy">&copy; 2026 Ovaam. All Rights Reserved.</div>
     </div>
   </div>
 </div>
+<script>
+document.getElementById('ov-eye').addEventListener('click', function () {
+  var input = document.getElementById('ov-password');
+  var show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  this.querySelector('i').className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+});
+</script>
+<script>
+(function () {
+  var page = document.querySelector('.ov');
+  document.querySelectorAll('.ov-forgot a, .ov-back').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      page.classList.add('ov-leave');
+      setTimeout(function () { window.location.href = link.href; }, 350);
+    });
+  });
+  window.addEventListener('pageshow', function () { page.classList.remove('ov-leave'); });
+})();
+</script>
 {{ footer }}
