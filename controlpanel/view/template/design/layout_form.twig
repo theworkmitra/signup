@@ -32,7 +32,7 @@
             <table id="route" class="table table-bordered table-hover">
               <thead>
                 <tr>
-                  <th{{ entry_store }}</td>
+                  <th>{{ entry_store }}</th>
                   <th>{{ entry_route }}</th>
                   <th></th>
                 </tr>
@@ -304,45 +304,71 @@ $('#module-column-left, #module-column-right, #module-content-top, #module-conte
 //--></script>
 <!-- gmm-drag -->
 <style>
-.gmm-handle{cursor:grab;touch-action:none;user-select:none;padding:6px 10px;font-size:20px;line-height:1;color:#666}
-tr.gmm-dragging{opacity:.55;outline:2px dashed #1d6dff}
+#form-layout [id^="module-"] th{padding:16px 8px;font-weight:600;background:#fff}
+#form-layout [id^="module-"] td{padding:14px 16px;background:#fff}
+#form-layout [id^="module-"] tbody tr{cursor:move;touch-action:none}
+#form-layout tr.gmm-dragging td{background:#eef4ff;opacity:.7}
+#form-layout [id^="module-"] .input-group{flex-wrap:nowrap}
+#form-layout [id^="module-"] select{height:46px;min-width:0;border:1px solid #bbb;border-radius:12px 0 0 12px!important;font-size:15px}
+#form-layout [id^="module-"] .input-group .btn{display:flex;align-items:center;justify-content:center;width:36px;flex:none;background:#fff;border:1px solid #bbb;color:#111;margin:0}
+#form-layout [id^="module-"] .input-group .btn:last-child{border-radius:0 12px 12px 0}
+#form-layout [id^="module-"] .input-group .btn-danger{color:#dc3522}
 </style>
+<template id="gmm-options">
+  <option value=""></option>
+  {% for extension in extensions %}
+    <optgroup label="{{ extension.name }}">
+      {% if not extension.module %}
+        <option value="{{ extension.code }}">{{ extension.name }}</option>
+      {% else %}
+        {% for module in extension.module %}
+          <option value="{{ module.code }}">{{ module.name }}</option>
+        {% endfor %}
+      {% endif %}
+    </optgroup>
+  {% endfor %}
+</template>
 <script>
 $(function () {
-  var tables = 'table[id^="module-"]';
+  var tables = '#form-layout table[id^="module-"]';
   var row = null;
 
-  function handles() {
-    $(tables).find('tbody tr').each(function () {
-      var tr = $(this);
-      var select = tr.find('select[name^="layout_module"]').first();
-      if (!select.length || tr.find('.gmm-handle').length) return;
-      var handle = $('<span class="gmm-handle input-group-text" title="Drag to move">&#10303;</span>');
-      if (select.parent().hasClass('input-group')) select.before(handle);
-      else tr.children('td').first().prepend(handle);
+  // top buttons with text
+  $('.page-header button[form="form-layout"]').html('<i class="fa-solid fa-floppy-disk"></i> Save').css('order', 2);
+  $('.page-header .float-end a').html('<i class="fa-solid fa-reply"></i> Cancel');
+
+  // each column: heading text, dropdown + add button
+  $(tables).each(function () {
+    var table = $(this);
+    var type = this.id.replace('module-', '');
+    table.find('thead th').append(' (Drag &amp; Drop)');
+    var select = $('<select class="form-select" aria-label="Choose module">').html($('#gmm-options').html());
+    var add = $('<button type="button" class="btn btn-primary" title="Add module" aria-label="Add module"><i class="fa-solid fa-plus-circle"></i></button>');
+    add.on('click', function () {
+      var code = select.val();
+      if (!code) { select.trigger('focus'); return; }
+      addModule(type);
+      table.find('tbody select').last().val(code).trigger('change');
+      select.val('');
+      renumber();
     });
-  }
+    table.find('tfoot td').removeClass('text-end').empty().append($('<div class="input-group">').append(select, add));
+  });
 
   function renumber() {
     $(tables).each(function () {
       var position = this.id.replace('module-', '').replace(/-/g, '_');
       $(this).find('tbody tr').each(function (i) {
-        var select = $(this).find('select[name^="layout_module"]').first();
-        if (!select.length) return;
-        var base = select.attr('name').replace(/\[code\]$/, '');
-        var tr = $(this);
-        $.each({position: position, sort_order: i}, function (key, value) {
-          var field = tr.find('[name="' + base + '[' + key + ']"]');
-          if (!field.length) field = $('<input type="hidden">').attr('name', base + '[' + key + ']').appendTo(tr.children('td').first());
-          field.val(value);
-        });
+        $(this).find('input[name$="[position]"]').val(position);
+        $(this).find('input[name$="[sort_order]"]').val(i);
       });
     });
   }
 
-  $(document).on('pointerdown', '.gmm-handle', function (e) {
+  $('#form-layout').on('pointerdown', 'table[id^="module-"] tbody tr', function (e) {
+    if (e.button !== 0 || $(e.target).closest('select, a, button').length) return;
     e.preventDefault();
-    row = $(this).closest('tr').addClass('gmm-dragging');
+    row = $(this).addClass('gmm-dragging');
   });
 
   $(document).on('pointermove', function (e) {
@@ -367,12 +393,6 @@ $(function () {
     row = null;
     renumber();
   });
-
-  $(tables).each(function () {
-    if (!$(this).children('tbody').length) $(this).children('thead').after('<tbody></tbody>');
-    new MutationObserver(handles).observe($(this).children('tbody')[0], {childList: true});
-  });
-  handles();
 });
 </script>
 
