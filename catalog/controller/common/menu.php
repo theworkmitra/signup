@@ -115,7 +115,7 @@ class Menu extends \Opencart\System\Engine\Controller {
 					$href = $this->url->link('common/home', 'language=' . $code);
 					break;
 				default:
-					$href = preg_match('#^(https?://|/|\#|mailto:|tel:)#i', $value) ? $value : 'https://' . $value;
+					$href = $value === '' ? '#' : (preg_match('#^(https?://|/|\#|mailto:|tel:)#i', $value) ? $value : 'https://' . $value);
 					$href = htmlspecialchars($href, ENT_QUOTES, 'UTF-8');
 					break;
 			}
@@ -128,20 +128,22 @@ class Menu extends \Opencart\System\Engine\Controller {
 			];
 		}
 
-		$menu = [];
+		$kids = [];
 
 		foreach ($nodes as $id => $node) {
-			if ($node['parent'] === 0 || !isset($nodes[$node['parent']]) || $nodes[$node['parent']]['parent'] !== 0) {
-				$menu[$id] = $node;
-			}
+			$kids[isset($nodes[$node['parent']]) ? $node['parent'] : 0][] = $id;
 		}
 
-		foreach ($nodes as $id => $node) {
-			if (!isset($menu[$id]) && isset($menu[$node['parent']])) {
-				$menu[$node['parent']]['children'][] = ['name' => $node['name'], 'href' => $node['href']];
-			}
-		}
+		$build = function (int $parent, int $depth) use (&$build, $nodes, $kids): array {
+			$list = [];
 
-		return array_values($menu);
+			foreach ($kids[$parent] ?? [] as $id) {
+				$list[] = ['name' => $nodes[$id]['name'], 'href' => $nodes[$id]['href'], 'children' => $depth < 3 ? $build($id, $depth + 1) : []];
+			}
+
+			return $list;
+		};
+
+		return $build(0, 1);
 	}
 }

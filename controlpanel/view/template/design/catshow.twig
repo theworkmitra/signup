@@ -1,0 +1,61 @@
+{{ header }}{{ column_left }}
+<div id="content"><div class="container-fluid py-4">
+<h1>Category Module</h1>
+{% if saved %}<div class="alert alert-success">Save ho gaya</div>{% endif %}
+<form action="{{ action }}" method="post" enctype="multipart/form-data" class="card card-body">
+  <label>Heading</label><input name="heading" value="{{ heading }}" class="form-control mb-3">
+  <div class="row mb-3">{% for t in tabs %}<div class="col"><label>Tab {{ loop.index }}</label><input name="tabs[]" value="{{ t }}" class="form-control"></div>{% endfor %}</div>
+  <div id="rows">{% for r in rows %}{% set i = loop.index0 %}
+    <div class="cs-row row g-2 border rounded p-2 mb-2">
+      <div class="col-md-2"><select name="rows[{{ i }}][tab]" class="form-select">{% for n in 0..2 %}<option value="{{ n }}"{% if r.tab == n %} selected{% endif %}>{{ tabs[n] }}</option>{% endfor %}</select></div>
+      <div class="col-md-2"><select name="rows[{{ i }}][category_id]" class="form-select"><option value="0">Category</option>{% for c in categories %}<option value="{{ c.category_id }}"{% if c.category_id == r.category_id %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+      <div class="col-md-2"><input name="rows[{{ i }}][title]" value="{{ r.title }}" placeholder="Title" class="form-control"></div>
+      <div class="col-md-2"><input name="rows[{{ i }}][link]" value="{{ r.link }}" placeholder="Link (optional)" class="form-control"></div>
+      <div class="col-md-3"><input type="file" name="file{{ i }}" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="form-control"><input type="hidden" name="rows[{{ i }}][media]" value="{{ r.media }}">{% if r.media %}<a href="{{ base }}image/{{ r.media }}" target="_blank">current file</a>{% endif %}</div>
+      <div class="col-md-1"><button type="button" class="btn btn-light" onclick="var r=this.closest('.cs-row');if(r.previousElementSibling)r.parentNode.insertBefore(r,r.previousElementSibling)">&uarr;</button> <button type="button" class="btn btn-danger" onclick="this.closest('.cs-row').remove()">&times;</button></div>
+    </div>{% endfor %}</div>
+  <template id="tpl"><div class="cs-row row g-2 border rounded p-2 mb-2">
+      <div class="col-md-2"><select name="rows[__i][tab]" class="form-select">{% for n in 0..2 %}<option value="{{ n }}">{{ tabs[n] }}</option>{% endfor %}</select></div>
+      <div class="col-md-2"><select name="rows[__i][category_id]" class="form-select"><option value="0">Category</option>{% for c in categories %}<option value="{{ c.category_id }}">{{ c.name }}</option>{% endfor %}</select></div>
+      <div class="col-md-2"><input name="rows[__i][title]" placeholder="Title" class="form-control"></div>
+      <div class="col-md-2"><input name="rows[__i][link]" placeholder="Link (optional)" class="form-control"></div>
+      <div class="col-md-3"><input type="file" name="file__i" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="form-control"></div>
+      <div class="col-md-1"><button type="button" class="btn btn-danger" onclick="this.closest('.cs-row').remove()">&times;</button></div>
+  </div></template>
+  <div><button type="button" class="btn btn-light" onclick="document.getElementById('rows').insertAdjacentHTML('beforeend',document.getElementById('tpl').innerHTML.replace(/__i/g,Date.now()))">+ Card</button> <button class="btn btn-dark">Save</button></div>
+</form></div></div>
+<script>
+(function () {
+  var n = 0, box = document.getElementById('rows');
+  function setup() {
+    box.querySelectorAll('.cs-row:not([data-pick])').forEach(function (row) {
+      row.setAttribute('data-pick', '1');
+      var id = ++n;
+      var file = row.querySelector('input[type=file]');
+      var hidden = row.querySelector('input[type=hidden]');
+      if (!hidden) {
+        hidden = document.createElement('input');
+        hidden.type = 'hidden';
+        hidden.name = row.querySelector('select').name.replace('[tab]', '[media]');
+        file.parentNode.appendChild(hidden);
+      }
+      hidden.id = 'cs-media-' + id;
+      var img = document.createElement('img');
+      img.id = 'cs-thumb-' + id;
+      img.style.cssText = 'width:80px;height:80px;object-fit:cover;display:block;margin-bottom:6px;border:1px solid #ddd';
+      if (hidden.value && !/(mp4|webm)$/.test(hidden.value)) img.src = '{{ base }}image/' + hidden.value;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-dark btn-sm mb-1';
+      b.textContent = 'Panel se chuno';
+      b.setAttribute('data-oc-toggle', 'image');
+      b.setAttribute('data-oc-target', '#' + hidden.id);
+      b.setAttribute('data-oc-thumb', '#' + img.id);
+      file.parentNode.prepend(img, b);
+    });
+  }
+  new MutationObserver(setup).observe(box, { childList: true });
+  setup();
+})();
+</script>
+{{ footer }}
