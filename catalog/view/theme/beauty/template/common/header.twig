@@ -36,8 +36,15 @@
 <body>
 <div id="container">
   <div id="alert"></div>
-  <nav id="top" class="tb"><div class="container d-flex justify-content-between align-items-center"><ul class="list-inline mb-0"><li class="list-inline-item">{{ currency }}</li><li class="list-inline-item">{{ language }}</li></ul><ul class="list-inline mb-0"><li class="list-inline-item"><div class="dropdown d-inline-block">
-          <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown"><i class="fa-solid fa-user"></i> <span class="d-none d-lg-inline">{{ text_account }}</span></a>
+  <header class="lp">
+    <div class="lp-box">
+      <button type="button" class="lp-burger" data-bs-toggle="offcanvas" data-bs-target="#lp-drawer" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="lp-menu">{{ menu }}</div>
+      <div class="lp-logo" id="logo">{% if logo %}<a href="{{ home }}"><img src="{{ logo }}" alt="{{ name }}"></a>{% else %}<a href="{{ home }}">{{ name }}</a>{% endif %}</div>
+      <div class="lp-right">
+        <div class="lp-search">{{ search }}</div>
+        <div class="dropdown">
+          <a href="#" class="lp-icon" data-bs-toggle="dropdown" title="{{ text_account }}"><i class="fa-regular fa-user"></i></a>
           <ul class="dropdown-menu dropdown-menu-end">
             {% if not logged %}
               <li><a href="{{ register }}" class="dropdown-item">{{ text_register }}</a></li>
@@ -45,16 +52,109 @@
             {% else %}
               <li><a href="{{ account }}" class="dropdown-item">{{ text_account }}</a></li>
               <li><a href="{{ order }}" class="dropdown-item">{{ text_order }}</a></li>
-              <li><a href="{{ transaction }}" class="dropdown-item">{{ text_transaction }}</a></li>
-              <li><a href="{{ download }}" class="dropdown-item">{{ text_download }}</a></li>
               <li><a href="{{ logout }}" class="dropdown-item">{{ text_logout }}</a></li>
             {% endif %}
+            <li><a href="{{ wishlist }}" id="wishlist-total" class="dropdown-item">{{ text_wishlist }}</a></li>
           </ul>
-        </div></li><li class="list-inline-item"><a href="{{ wishlist }}" id="wishlist-total" title="{{ text_wishlist }}"><i class="fa-solid fa-heart"></i> <span class="d-none d-lg-inline">{{ text_wishlist }}</span></a></li></ul></div></nav>
-  <header class="hd hd-center"><div class="container"><div class="row align-items-center">
-    <div class="col-4 d-none d-md-block">{{ search }}</div>
-    <div class="col-8 col-md-4 text-md-center"><div id="logo">{% if logo %}<a href="{{ home }}"><img src="{{ logo }}" title="{{ name }}" alt="{{ name }}" class="img-fluid"/></a>{% else %}<a href="{{ home }}" class="logo-text">{{ name }}</a>{% endif %}</div></div>
-    <div id="cart" class="col-4 text-end">{{ cart }}</div>
-  </div></div></header>
+        </div>
+        <button type="button" class="lp-find" aria-label="Search" onclick="document.querySelector('.lp').classList.toggle('find')"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <div id="cart">{{ cart }}</div>
+      </div>
+    </div>
+  </header>
+<style>
+.lp { padding:14px 20px; position:relative; z-index:1000; }
+.lp-box { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:20px; background:#fff; border-radius:16px; padding:12px 28px; box-shadow:0 2px 14px rgba(0,0,0,.08); }
+.lp .container { padding:0; margin:0; max-width:none; }
+.lp #menu { background:transparent !important; background-image:none !important; border:0 !important; margin:0; padding:0; min-height:0; }
+.lp #menu .navbar-nav { gap:6px; }
+.lp #menu .nav-link { color:#000 !important; text-shadow:none; font-weight:600; font-size:16px; text-transform:none; letter-spacing:0; padding:10px 16px !important; border-radius:999px; }
+.lp #menu .nav-link:hover, .lp #menu .nav-link.show { background:#000 !important; color:#fff !important; }
+.lp .dropdown-menu { border:0; border-radius:12px; padding:18px 12px; box-shadow:0 12px 30px rgba(0,0,0,.12); min-width:230px; }
+.lp #menu .dropdown-inner { background:#fff; }
+.lp #menu .dropdown-item { color:#333 !important; padding:8px 18px; }
+.lp-logo { text-align:center; }
+.lp-logo img { max-height:56px; max-width:220px; }
+.lp-logo a { color:#000; font-size:28px; font-weight:800; text-decoration:none; }
+.lp-right { display:flex; justify-content:flex-end; align-items:center; gap:18px; }
+.lp-search form { margin:0 !important; flex-wrap:nowrap; border:1px solid transparent; border-radius:999px; }
+.lp-search form:hover, .lp-search form:focus-within { border-color:#555; }
+.lp-search input { border:0 !important; background:transparent !important; box-shadow:none !important; font-size:15px !important; }
+.lp-search .btn { border:0 !important; background:transparent !important; color:#000 !important; }
+.lp-icon, .lp #cart > .dropdown > button { color:#000 !important; font-size:20px; }
+.lp #cart > .dropdown > button { background:transparent !important; border:0 !important; box-shadow:none !important; padding:0; font-size:0; }
+.lp #cart > .dropdown > button i { font-size:20px; }
+.lp #cart > .dropdown > button::after { display:none; }
+@media (max-width:991px) {
+  .lp-box { display:flex; flex-wrap:wrap; justify-content:space-between; padding:12px 16px; }
+  .lp-menu { order:3; width:100%; }
+  .lp-search { display:none; }
+}
+@media (min-width:992px) {
+  .lp #menu .nav-item.dropdown:hover > .dropdown-menu { display:block; margin-top:0; }
+}
+</style>
+  <div class="offcanvas offcanvas-start lp-drawer" tabindex="-1" id="lp-drawer">
+  <div class="offcanvas-header border-bottom">
+    {% if logo %}<img src="{{ logo }}" alt="{{ name }}" style="max-height:48px">{% else %}<b>{{ name }}</b>{% endif %}
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="lp-mlist"></div>
+    <a class="lp-sign" href="{% if logged %}{{ account }}{% else %}{{ login }}{% endif %}">{% if logged %}{{ text_account }}{% else %}{{ text_login }} / {{ text_register }}{% endif %}</a>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var list = document.getElementById('lp-mlist');
+  document.querySelectorAll('.lp-menu .navbar-nav > li').forEach(function (li) {
+    var a = li.querySelector('a'), subs = li.querySelectorAll('.dropdown-inner a');
+    function link(x) { var c = document.createElement('a'); c.href = x.getAttribute('href'); c.textContent = x.textContent.trim(); return c; }
+    if (!subs.length) { list.appendChild(link(a)); return; }
+    var d = document.createElement('details'), t = document.createElement('summary');
+    t.textContent = a.textContent.trim(); d.appendChild(t);
+    subs.forEach(function (x) { d.appendChild(link(x)); });
+    list.appendChild(d);
+  });
+});
+</script>
+<style>
+.lp { padding:24px 40px; }
+.lp-box { min-height:100px; }
+.lp #logo { margin:0; }
+.lp-logo img { height:72px; max-height:72px; width:auto; }
+.lp #cart { display:flex; align-items:center; margin:0; }
+.lp #cart > .dropdown > button { margin:0; line-height:1; }
+.lp #menu .nav-link.dropdown-toggle::after { content:""; display:inline-block; width:7px; height:7px; margin-left:9px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); vertical-align:2px; }
+.lp-burger, .lp-find { display:none; background:none; border:0; color:#000; font-size:20px; padding:4px; }
+#lp-mlist a, #lp-mlist summary { display:block; padding:14px 0; font-size:20px; font-weight:700; color:#000; text-decoration:none; cursor:pointer; }
+#lp-mlist summary::after { content:"\203A"; float:right; }
+#lp-mlist details a { padding:8px 0 8px 16px; font-size:16px; font-weight:400; }
+.lp-sign { margin-top:auto; background:#000; color:#fff; text-align:center; padding:16px; border-radius:999px; font-weight:700; text-decoration:none; }
+@media (max-width:991px) {
+  .lp { padding:0; }
+  .lp-box { display:flex; flex-wrap:nowrap; min-height:72px; border-radius:0; padding:8px 14px; gap:14px; }
+  .lp-menu, .lp-right > .dropdown { display:none; }
+  .lp-burger, .lp-find { display:block; }
+  .lp-logo { flex:1; text-align:left; }
+  .lp-logo img { height:48px; }
+  .lp-right { gap:16px; }
+  .lp.find .lp-search { display:block; position:absolute; left:0; right:0; top:100%; background:#fff; padding:10px; }
+}
+</style>
+  <style id="lp-sticky">
+.lp { position:sticky; top:0; }
+.lp-box { transition:border-radius .25s; }
+.lp.stuck { padding:0; margin-bottom:48px; }
+.lp.stuck .lp-box { border-radius:0; }
+@media (max-width:991px) { .lp.stuck { margin-bottom:0; } }
+</style>
+<script>
+(function () {
+  var h = document.querySelector('.lp');
+  function check() { h.classList.toggle('stuck', window.scrollY > 30); }
+  window.addEventListener('scroll', check, { passive: true });
+  check();
+})();
+</script>
   <main>
-    <div class="mn mn-center">{{ menu }}</div>

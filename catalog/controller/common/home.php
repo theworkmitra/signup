@@ -28,6 +28,7 @@ class Home extends \Opencart\System\Engine\Controller {
 		$data['content_top'] = $this->load->controller('common/content_top');
 		$data['content_bottom'] = $this->load->controller('common/content_bottom');
 		$data['footer'] = $this->load->controller('common/footer');
+		$data['gmm_catshow'] = $this->load->controller('common/gmm_catshow');
 		$data['header'] = $this->load->controller('common/header');
 
 		$this->response->setOutput($this->load->view('common/home', $data));

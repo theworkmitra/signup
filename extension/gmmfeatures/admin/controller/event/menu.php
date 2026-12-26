@@ -63,6 +63,7 @@ class Menu extends \Opencart\System\Engine\Controller {
 		$menus[] = $group('menu-gmm-website', 'fa-solid fa-window-maximize', 'Online Website', [
 			$item('Design Website', 'marketplace/extension', '&type=theme'),
 			$item('Banners', 'design/banner'),
+			$item('Category Module', 'design/catshow'),
                         $this->user->hasPermission('access', 'design/banner') ? ['name' => 'Menu', 'href' => $this->url->link('design/menu', $t), 'children' => []] : null,
                         $this->user->hasPermission('access', 'design/banner') ? ['name' => 'Custom CSS', 'href' => $this->url->link('design/custom_css', $t), 'children' => []] : null,
 			$item('Image Dimension', 'setting/setting'),

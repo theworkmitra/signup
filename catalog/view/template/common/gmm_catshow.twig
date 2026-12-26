@@ -1,0 +1,24 @@
+<section class="cs">
+  <div class="cs-head"><h2>{{ heading }}</h2><div>{% for t in tabs %}<button type="button" class="cs-tab{% if loop.first %} on{% endif %}" data-i="{{ loop.index0 }}">{{ t.name }}</button>{% endfor %}</div></div>
+  {% for t in tabs %}<div class="cs-line"{% if not loop.first %} hidden{% endif %}>
+    {% for c in t.cards %}<a class="cs-card" href="{{ c.href }}">
+      <div class="cs-media">{% if c.video %}<video src="{{ c.media }}" autoplay muted loop playsinline></video>{% elseif c.media %}<img src="{{ c.media }}" alt="{{ c.title }}" loading="lazy">{% endif %}</div>
+      <b>{{ c.title }}</b> {% if c.count %}<sup>{{ c.count }}</sup>{% endif %}</a>{% endfor %}
+  </div>{% endfor %}
+  <div class="cs-nav"><button type="button" data-d="-1">&#8249;</button> <button type="button" data-d="1">&#8250;</button></div>
+</section>
+<style>
+.cs{padding:40px;background:#fff}.cs-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.cs-head h2{margin:0;font:800 40px system-ui,sans-serif;color:#000}
+.cs-tab{border:0;background:none;border-radius:999px;padding:10px 20px;font-weight:600;color:#000}.cs-tab.on{background:#ececec}
+.cs-line{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}.cs-line[hidden]{display:none}
+.cs-card{flex:0 0 19%;scroll-snap-align:start;color:#000;text-decoration:none}
+.cs-media{aspect-ratio:10/13;border-radius:18px;overflow:hidden;background:#eef0f2;margin-bottom:14px}.cs-media img,.cs-media video{width:100%;height:100%;object-fit:cover}
+.cs-nav{text-align:right;margin-top:14px}.cs-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:22px}
+@media(max-width:991px){.cs{padding:24px 16px}.cs-head{display:block}.cs-head h2{font-size:28px;margin-bottom:14px}.cs-card{flex-basis:46%}.cs-nav{display:none}}
+</style>
+<script>
+document.querySelectorAll('.cs').forEach(function(s){var lines=s.querySelectorAll('.cs-line'),tabs=s.querySelectorAll('.cs-tab'),now=0;
+tabs.forEach(function(b){b.onclick=function(){now=+b.dataset.i;tabs.forEach(function(x){x.classList.toggle('on',x===b)});lines.forEach(function(l,i){l.hidden=i!==now})}});
+s.querySelectorAll('.cs-nav button').forEach(function(b){b.onclick=function(){lines[now].scrollBy({left:b.dataset.d*lines[now].clientWidth*0.8})}})});
+</script>

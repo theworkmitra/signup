@@ -179,9 +179,7 @@ class Menu extends \Opencart\System\Engine\Controller {
             } else {
                 $value = mb_substr($value, 0, 500);
 
-                if ($value === '') {
-                    continue;
-                }
+                
             }
 
             $seen[$id] = true;
@@ -189,16 +187,18 @@ class Menu extends \Opencart\System\Engine\Controller {
             $clean[] = ['id' => $id, 'parent_id' => (int)($item['parent_id'] ?? 0), 'titles' => $titles, 'type' => $type, 'value' => $value];
         }
 
-        $tops = [];
-
-        foreach ($clean as $item) {
-            if ($item['parent_id'] === 0) {
-                $tops[$item['id']] = true;
-            }
-        }
+        $parents = array_column($clean, 'parent_id', 'id');
 
         foreach ($clean as $key => $item) {
-            if ($item['parent_id'] !== 0 && !isset($tops[$item['parent_id']])) {
+            $depth = 1;
+            $p = $item['parent_id'];
+
+            while ($p !== 0 && isset($parents[$p]) && $depth < 4) {
+                $depth++;
+                $p = $parents[$p];
+            }
+
+            if ($p !== 0 || $depth > 3) {
                 $clean[$key]['parent_id'] = 0;
             }
         }
