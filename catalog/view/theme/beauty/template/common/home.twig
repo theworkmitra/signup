@@ -1,7 +1,7 @@
 {{ header }}
 <div id="common-home" class="container">
   {% if gm_categories %}
-  <section class="sec"><h2 class="sec-title">Shop by Concern</h2><div class="cat-grid">{% for c in gm_categories %}<a class="cat" href="{{ c.href }}">{% if c.thumb %}<img src="{{ c.thumb }}" alt="{{ c.name }}"/>{% else %}<span class="cat-ic"><i class="fa-solid fa-tag"></i></span>{% endif %}<span>{{ c.name }}</span></a>{% endfor %}</div></section>
+  <section class="sec d-none"><h2 class="sec-title">Shop by Concern</h2><div class="cat-grid">{% for c in gm_categories %}<a class="cat" href="{{ c.href }}">{% if c.thumb %}<img src="{{ c.thumb }}" alt="{{ c.name }}"/>{% else %}<span class="cat-ic"><i class="fa-solid fa-tag"></i></span>{% endif %}<span>{{ c.name }}</span></a>{% endfor %}</div></section>
   {% endif %}
   <div class="row">{{ column_left }}
     <div id="content" class="col">{{ content_top }}{{ content_bottom }}</div>
