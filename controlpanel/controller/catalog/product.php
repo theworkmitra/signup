@@ -1153,6 +1153,7 @@ class Product extends \Opencart\System\Engine\Controller {
 
 		$data['user_token'] = $this->session->data['user_token'];
 
+		$data['pp'] = $this->config->get('gmm_pp_' . (int)($this->request->get['product_id'] ?? 0) . '_data') ?: [];
 		$data['header'] = $this->load->controller('common/header');
 		$data['column_left'] = $this->load->controller('common/column_left');
 		$data['footer'] = $this->load->controller('common/footer');
@@ -1287,6 +1288,15 @@ class Product extends \Opencart\System\Engine\Controller {
 
 				// Variant products edit if master product is edited
 				$this->model_catalog_product->editVariants($post_info['product_id'], $post_info);
+			}
+
+			$id = (int)($json['product_id'] ?? $this->request->post['product_id'] ?? 0);
+
+			if ($id && isset($this->request->post['pp'])) {
+				$pp = (array)$this->request->post['pp'];
+				$pp['videos'] = array_values(array_filter(array_map('trim', (array)($pp['videos'] ?? [])), fn($v) => preg_match('#^https?://#i', $v)));
+				$this->load->model('setting/setting');
+				$this->model_setting_setting->editSetting('gmm_pp_' . $id, ['gmm_pp_' . $id . '_data' => $pp]);
 			}
 
 			$json['success'] = $this->language->get('text_success');

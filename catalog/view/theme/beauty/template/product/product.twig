@@ -349,4 +349,92 @@ $(document).ready(function() {
     });
 });
 //--></script>
+<style id="pd-pebble">
+.lp { padding:0 !important; margin:0 0 40px !important; } .lp-box { border-radius:0 !important; }
+body { background:#fff; }
+#product-info { max-width:1620px; padding:0 40px; }
+.pd-gal { display:flex; gap:12px; align-items:flex-start; position:sticky; top:130px; }
+.pd-thumbs { display:flex; flex-direction:column; gap:14px; flex:0 0 150px; }
+.pd-thumbs img { width:150px; height:150px; object-fit:cover; border-radius:12px; border:1px solid transparent; cursor:pointer; }
+.pd-thumbs img.on { border-color:#000; padding:6px; }
+.pd-main { flex:1; min-width:0; aspect-ratio:4/5; object-fit:cover; border-radius:18px; background:#eef0f2; cursor:zoom-in; }
+#product-info h1 { font:800 48px system-ui,sans-serif; color:#000; }
+#product-info .price-new { color:#000; font-size:34px; font-weight:800; }
+#product-info .breadcrumb { background:none; border:0; padding:0; }
+.pd-short { color:#555; font-size:18px; line-height:1.7; } .pd-stock { color:#c0392b; margin:18px 0; }
+.pd-row { display:grid; grid-template-columns:auto 1fr; gap:12px; }
+.pd-qty { display:flex; align-items:center; height:60px; border:1px solid #ddd; border-radius:999px; }
+.pd-qty button { border:0; background:none; width:48px; font-size:22px; } .pd-qty input { width:44px; border:0; text-align:center; }
+#button-cart, #pd-buy { border:0 !important; border-radius:999px !important; height:60px; font-weight:700; }
+#button-cart { background:#ececec !important; color:#000 !important; }
+#pd-buy { grid-column:1/-1; background:#000; color:#fff; }
+.pd-icons { display:flex; justify-content:space-around; text-align:center; margin:32px 0; } .pd-icons i { display:block; font-size:30px; margin-bottom:12px; }
+.pd-pick { border:1px solid #e5e5e5; border-radius:14px; padding:20px; margin-bottom:28px; }
+.pd-videos { display:flex; flex-wrap:wrap; gap:14px; margin:12px 0 28px; }
+.pd-videos video { width:92px; height:92px; border-radius:50%; object-fit:cover; cursor:pointer; }
+.pd-acc { border-bottom:1px solid #eee; padding:16px 0; } .pd-acc summary { font-size:21px; font-weight:700; color:#000; margin-bottom:8px; }
+@media (min-width:992px) { #product-info .row.mb-3 > .col-sm:first-child { flex:0 0 58%; } #product-info .row.mb-3 > .col-sm:last-child { padding-left:70px; } }
+@media (max-width:991px) {
+  #product-info { padding:0 16px; } #product-info .row.mb-3 > .col-sm { flex:0 0 100%; }
+  .pd-gal { position:static; flex-direction:column-reverse; } .pd-main { width:100%; }
+  .pd-thumbs { flex-direction:row; flex:none; max-width:100%; overflow-x:auto; } .pd-thumbs img { width:72px; height:72px; }
+  #product-info h1 { font-size:28px; margin-top:16px; }
+  #button-cart, #pd-buy { position:fixed; bottom:10px; width:calc(50% - 16px); z-index:1040; }
+  #button-cart { left:12px; } #pd-buy { right:12px; }
+  body { padding-bottom:90px; }
+}
+</style>
+<div id="pd-extra" hidden>
+  <div class="pd-icons"><div><i class="fa-solid fa-box"></i>{{ gmm_pp.t1|default('Free shipping') }}</div><div><i class="fa-solid fa-rotate-left"></i>{{ gmm_pp.t2|default('Easy return') }}</div><div><i class="fa-regular fa-credit-card"></i>{{ gmm_pp.t3|default('Safe checkout') }}</div></div>
+  {% if gmm_pp.pick %}<div class="pd-pick"><b><i class="fa-solid fa-store"></i> {{ gmm_pp.pick }}</b><div>{{ gmm_pp.picktext }}</div></div>{% endif %}
+  {% if gmm_pp.videos %}<h5><b>Video Feedbacks</b></h5><div class="pd-videos">{% for v in gmm_pp.videos %}<a data-v="{{ v }}" target="_blank"></a>{% endfor %}</div>
+  <script>document.querySelectorAll('#pd-extra a[data-v]').forEach(function (a) {
+    var u = a.dataset.v, y = u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/), m = document.createElement(y ? 'img' : 'video');
+    if (y) { a.href = u; m.src = 'https://img.youtube.com/vi/' + y[1] + '/mqdefault.jpg'; m.style.cssText = 'width:92px;height:92px;border-radius:50%;object-fit:cover'; }
+    else { m.src = u; m.muted = true; m.preload = 'metadata'; }
+    a.append(m);
+  });</script>{% endif %}
+</div>
+<script>
+(function () {
+  var root = document.getElementById('product-info'), row = root.querySelector('.row.mb-3'), info = row.lastElementChild;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  var links = root.querySelectorAll('.image a');
+  if (links.length) {
+    var gal = el('div', 'pd-gal'), thumbs = el('div', 'pd-thumbs'), main = el('img', 'pd-main'), now = 0;
+    links.forEach(function (a, i) {
+      var t = el('img'); t.src = a.href; thumbs.append(t);
+      t.onclick = function () { now = i; main.src = a.href; thumbs.querySelectorAll('img').forEach(function (x) { x.classList.toggle('on', x === t); }); };
+    });
+    main.onclick = function () { links[now].click(); };
+    thumbs.firstChild.click(); gal.append(thumbs, main);
+    var old = root.querySelector('.image'); old.hidden = true; old.after(gal);
+  }
+  var list = info.querySelector('ul.list-unstyled'), stock = list.lastElementChild.textContent.trim();
+  list.hidden = true;
+  var rating = info.querySelector('.rating'); if (rating) rating.hidden = true;
+  info.prepend(root.querySelector('.breadcrumb'));
+  info.querySelector('[formaction]').closest('form').hidden = true;
+  info.querySelectorAll('li').forEach(function (li) { if (li.textContent.trim().indexOf('{{ text_tax }}') === 0) li.hidden = true; });
+  var desc = document.getElementById('tab-description'), text = desc.textContent.trim().replace(/\s+/g, ' ');
+  var product = document.getElementById('product');
+  if (text) product.before(el('p', 'pd-short', text.length > 150 ? text.slice(0, 150) + '…' : text));
+  product.before(el('div', 'pd-stock', 'ⓘ ' + stock));
+  var cart = document.getElementById('button-cart'), qty = document.getElementById('input-quantity');
+  var line = el('div', 'pd-row'), box = el('div', 'pd-qty'), buy = el('button', '', 'Buy It Now'), go = false;
+  function step(s, d) { var b = el('button', '', s); b.type = 'button'; b.onclick = function () { qty.value = Math.max(1, (parseInt(qty.value, 10) || 1) + d); }; return b; }
+  var group = cart.parentNode; qty.className = ''; buy.type = 'submit'; buy.id = 'pd-buy';
+  box.append(step('−', -1), qty, step('+', 1)); line.append(box, cart, buy); group.replaceWith(line);
+  buy.onclick = function () { go = true; }; cart.addEventListener('click', function () { go = false; });
+  $(document).ajaxSuccess(function (e, x, s) { if (go && s.url.indexOf('cart.add') > -1 && x.responseJSON && x.responseJSON.success) location.href = 'index.php?route=checkout/checkout&language={{ language }}'; });
+  var trust = root.querySelector('.pd-trust'); if (trust) trust.remove();
+  var extra = document.getElementById('pd-extra'); info.append(extra); extra.hidden = false;
+  [['tab-description', 'Product Details'], ['tab-specification', 'Specification'], ['tab-review', 'Reviews']].forEach(function (x, i) {
+    var pane = document.getElementById(x[0]); if (!pane) return;
+    var d = el('details', 'pd-acc'); d.open = i === 0; d.append(el('summary', '', x[1]), pane); pane.className = ''; info.append(d);
+  });
+  root.querySelector('.nav-tabs').remove();
+  extra.querySelectorAll('video').forEach(function (v) { v.onclick = function () { v.muted = false; v.currentTime = 0; v.play(); v.requestFullscreen && v.requestFullscreen(); }; });
+})();
+</script>
 {{ footer }}
