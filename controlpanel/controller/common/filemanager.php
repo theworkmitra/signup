@@ -53,7 +53,7 @@ class FileManager extends \Opencart\System\Engine\Controller {
 	public function list(): void {
 		$this->load->language('common/filemanager');
 
-		$base = DIR_IMAGE . 'catalog/';
+		$base = DIR_IMAGE . 'catalog/' . (defined('GMM_SUB') ? 'stores/' . GMM_SUB . '/' : ''); if (!is_dir($base)) { @mkdir($base, 0775, true); }
 
 		// Make sure we have the correct directory
 		if (isset($this->request->get['directory'])) {
@@ -263,7 +263,7 @@ class FileManager extends \Opencart\System\Engine\Controller {
 
 		$json = [];
 
-		$base = DIR_IMAGE . 'catalog/';
+		$base = DIR_IMAGE . 'catalog/' . (defined('GMM_SUB') ? 'stores/' . GMM_SUB . '/' : ''); if (!is_dir($base)) { @mkdir($base, 0775, true); }
 
 		// Check user has permission
 		if (!$this->user->hasPermission('modify', 'common/filemanager')) {
@@ -354,7 +354,7 @@ class FileManager extends \Opencart\System\Engine\Controller {
 
 		$json = [];
 
-		$base = DIR_IMAGE . 'catalog/';
+		$base = DIR_IMAGE . 'catalog/' . (defined('GMM_SUB') ? 'stores/' . GMM_SUB . '/' : ''); if (!is_dir($base)) { @mkdir($base, 0775, true); }
 
 		// Check user has permission
 		if (!$this->user->hasPermission('modify', 'common/filemanager')) {
@@ -411,7 +411,7 @@ class FileManager extends \Opencart\System\Engine\Controller {
 
 		$json = [];
 
-		$base = DIR_IMAGE . 'catalog/';
+		$base = DIR_IMAGE . 'catalog/' . (defined('GMM_SUB') ? 'stores/' . GMM_SUB . '/' : ''); if (!is_dir($base)) { @mkdir($base, 0775, true); }
 
 		// Check user has permission
 		if (!$this->user->hasPermission('modify', 'common/filemanager')) {
