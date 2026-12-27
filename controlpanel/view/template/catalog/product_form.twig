@@ -1290,7 +1290,12 @@
 
           </div>
           <input type="hidden" name="product_id" value="{{ product_id }}" id="input-product-id"/>
-        </form>
+        <div class="card card-body mt-3" id="pp-box"><h4>Product page extras</h4>
+      {% for k, label in {t1: 'Icon text 1', t2: 'Icon text 2', t3: 'Icon text 3', pick: 'Pickup title', picktext: 'Pickup text'} %}<label>{{ label }}</label><input name="pp[{{ k }}]" value="{{ attribute(pp, k)|default('') }}" class="form-control mb-2">{% endfor %}
+      <h5>Video links (YouTube ya .mp4)</h5>
+    {% for i in 0..4 %}<input name="pp[videos][]" value="{{ pp.videos[i]|default('') }}" placeholder="https://..." class="form-control mb-2">{% endfor %}
+     </div>
+</form>
       </div>
     </div>
   </div>
