@@ -26,6 +26,7 @@ class Home extends \Opencart\System\Engine\Controller {
 		$data['column_left'] = $this->load->controller('common/column_left');
 		$data['column_right'] = $this->load->controller('common/column_right');
 		$data['content_top'] = $this->load->controller('common/content_top');
+		$data['tabproducts'] = $this->load->controller('common/tabproducts');
 		$data['content_bottom'] = $this->load->controller('common/content_bottom');
 		$data['footer'] = $this->load->controller('common/footer');
 		$data['gmm_catshow'] = $this->load->controller('common/gmm_catshow');

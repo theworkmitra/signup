@@ -1,0 +1,61 @@
+<link rel="stylesheet" href="catalog/view/stylesheet/tabproducts.css">
+<div class="wtp" data-info="{{ info }}">
+  <h2>{{ title }}</h2>
+  <p>{{ text }}</p>
+  <div class="wtp-tabs">
+    {% for t in tabs %}<button type="button" class="wtp-tab{% if loop.first %} on{% endif %}"><img src="{{ t.icon }}" alt="">{{ t.name }}</button>{% endfor %}
+  </div>
+  {% for t in tabs %}
+  <div class="wtp-pane{% if loop.first %} on{% endif %}">
+    <div class="wtp-row">
+      {% for p in t.products %}
+      <div class="wtp-card">
+        <div class="wtp-pic">
+          <div class="wtp-badges">{% if p.sale %}<span>Sale</span>{% endif %}{% if p.new %}<span class="new">New</span>{% endif %}</div>
+          <a href="{{ p.href }}"><img src="{{ p.images[0] }}" alt="{{ p.name }}">{% if p.images[1] %}<img class="alt" src="{{ p.images[1] }}" alt="">{% endif %}</a>
+          <button type="button" class="wtp-eye" data-quick aria-label="Quick view">&#128065;</button>
+          <button type="button" class="wtp-choose" data-quick>{{ p.options ? 'Choose options' : 'Quick add' }}</button>
+        </div>
+        <div class="wtp-info">
+          <small>{{ t.name }}</small>
+          <a href="{{ p.href }}">{{ p.name }}</a>
+          {% if p.rating %}<div class="wtp-stars">{% for i in 1..5 %}{{ i <= p.rating ? '★' : '☆' }}{% endfor %}</div>{% endif %}
+          {% if p.special %}<b>{{ p.special }}</b> <s>{{ p.price }}</s>{% else %}<b>{{ p.price }}</b>{% endif %}
+          {% if p.options %}<div class="wtp-mini">
+            <div class="wtp-head"><b>{{ p.options[0].name }}: <em class="wtp-val">{{ p.options[0].values[0].name }}</em></b>{% if p.brand %}<small>Brand: <b>{{ p.brand }}</b></small>{% endif %}</div>
+            <div>{% for v in p.options[0].values %}<button type="button" class="wtp-size{% if loop.first %} on{% endif %}" data-id="{{ v.id }}">{{ v.name }}</button>{% endfor %}</div>
+          </div>{% endif %}
+        </div>
+        <template>
+          <div class="wtp-grid">
+            <div>
+              <img class="wtp-main" src="{{ p.images[0] }}" alt="{{ p.name }}">
+              <div class="wtp-thumbs">{% for i in p.images %}<img src="{{ i }}" alt="">{% endfor %}</div>
+            </div>
+            <form action="{{ cart }}" method="post">
+              <h3>{{ p.name }}</h3>
+              <h5>{% if p.special %}{{ p.special }} <s>{{ p.price }}</s>{% else %}{{ p.price }}{% endif %}</h5>
+              <p>{{ p.text }} <a href="{{ p.href }}">Read more</a></p>
+              <input type="hidden" name="product_id" value="{{ p.id }}">
+              {% for o in p.options %}
+                <div>{{ o.name }}</div>
+                <div class="wtp-chips">{% for v in o.values %}<label><input type="radio" name="option[{{ o.id }}]" value="{{ v.id }}"{% if o.required %} required{% if loop.first %} checked{% endif %}{% endif %}><span>{{ v.name }} {{ v.extra }}</span></label>{% endfor %}</div>
+              {% endfor %}
+              {% if p.full_page %}
+                <a href="{{ p.href }}">Options chunne ke liye product page kholo</a>
+              {% else %}
+                <div class="wtp-buy"><input type="number" name="quantity" value="{{ p.minimum }}" min="{{ p.minimum }}"><button type="submit">Add to cart</button></div>
+              {% endif %}
+              <p class="wtp-msg" role="status"></p>
+            </form>
+          </div>
+        </template>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="wtp-dots"></div>
+  </div>
+  {% endfor %}
+  <dialog class="wtp-modal"><button type="button" class="wtp-x" aria-label="Close">&times;</button><div class="wtp-body"></div></dialog>
+</div>
+<script src="catalog/view/javascript/tabproducts.js"></script>
