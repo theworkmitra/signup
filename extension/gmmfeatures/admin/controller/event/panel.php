@@ -35,6 +35,25 @@ class Panel extends \Opencart\System\Engine\Controller {
 
 		$output = preg_replace_callback('~<li id="nav-notification"~', fn($m) => $links . $m[0], $output, 1);
 		$output = preg_replace_callback('~(<a href="[^"]*" class="navbar-brand[^"]*">)<img[^>]*/>~', fn($m) => $m[1] . '<span class="gm-brand">' . $name . '</span>', $output, 1);
+
+		if (defined('GMM_STATE') && defined('GMM_PAY_URL')) {
+			$bar = '';
+			$more = $this->url->link('extension/gmmfeatures/billing', $this->token());
+
+			if (GMM_STATE === 'suspended') {
+				$bar = '<div class="gm-bar"><span><i class="fa-solid fa-circle-info"></i> Your account is suspended <a href="' . $more . '">show more...</a></span><a href="' . GMM_PAY_URL . '" target="_blank" class="gm-bar-btn">Pay Now</a></div>';
+			} elseif (defined('GMM_EXPIRES') && GMM_EXPIRES !== '') {
+				$days = (int)floor((strtotime(GMM_EXPIRES) - strtotime(date('Y-m-d'))) / 86400);
+
+				if ($days <= 7) {
+					$bar = '<div class="gm-bar gm-bar-warn"><span><i class="fa-solid fa-triangle-exclamation"></i> Your plan ends in ' . max($days, 0) . ' day(s) <a href="' . $more . '">details</a></span><a href="' . GMM_PAY_URL . '" target="_blank" class="gm-bar-btn">Renew</a></div>';
+				}
+			}
+
+			if ($bar !== '') {
+				$output = preg_replace_callback('~(<body[^>]*>)~', fn($m) => $m[1] . $bar, $output, 1);
+			}
+		}
 	}
 
 	public function dashboard(string &$route, array &$args, string &$output): void {

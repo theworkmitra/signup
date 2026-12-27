@@ -2,6 +2,8 @@
 // Version
 define('VERSION', '4.1.0.3');
 
+define('APPLICATION', 'Catalog');
+
 // Configuration
 if (is_file('config.php')) {
 	require_once('config.php');

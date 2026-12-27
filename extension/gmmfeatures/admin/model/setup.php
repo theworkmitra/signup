@@ -37,7 +37,8 @@ class Setup extends \Opencart\System\Engine\Model {
 			['gmmfeatures_header', 'GMM panel header links',       'admin/view/common/header/after',        'extension/gmmfeatures/event/panel.header'],
 			['gmmfeatures_dash',   'GMM panel dashboard checklist','admin/view/common/dashboard/after',     'extension/gmmfeatures/event/panel.dashboard'],
 			['gmmfeatures_orders', 'GMM panel order status cards', 'admin/view/sale/order/after',           'extension/gmmfeatures/event/panel.orders'],
-			['gmmfeatures_foot',   'GMM panel support button',     'admin/view/common/footer/after',        'extension/gmmfeatures/event/panel.footer']
+			['gmmfeatures_foot',   'GMM panel support button',     'admin/view/common/footer/after',        'extension/gmmfeatures/event/panel.footer'],
+			['gmmfeatures_sso',    'GMM one-click panel login',    'admin/controller/common/login/before',  'extension/gmmfeatures/event/sso']
 		];
 
 		foreach ($events as $event) {
@@ -59,7 +60,7 @@ class Setup extends \Opencart\System\Engine\Model {
 
 		$this->model_setting_event->deleteEventByCode('gmmfeatures_menu');
 		$this->model_setting_event->deleteEventByCode('gmmfeatures_button');
-		foreach (['skin', 'header', 'dash', 'orders', 'foot'] as $code) {
+		foreach (['skin', 'header', 'dash', 'orders', 'foot', 'sso'] as $code) {
 			$this->model_setting_event->deleteEventByCode('gmmfeatures_' . $code);
 		}
 		// Tables are kept on purpose so no content is lost.

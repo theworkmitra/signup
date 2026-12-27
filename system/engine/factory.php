@@ -39,7 +39,7 @@ class Factory {
 		$route = preg_replace('/[^a-zA-Z0-9_\/]/', '', $route);
 
 		// Class path
-		$class = 'Opencart\\' . $this->registry->get('config')->get('application') . '\Controller\\' . str_replace(['_', '/'], ['', '\\'], ucwords($route, '_/'));
+		$class = 'Opencart\\' . ucfirst($this->registry->get('config')->get('application')) . '\Controller\\' . str_replace(['_', '/'], ['', '\\'], ucwords($route, '_/'));
 
 		if (class_exists($class)) {
 			return new $class($this->registry);
@@ -60,7 +60,7 @@ class Factory {
 		$route = preg_replace('/[^a-zA-Z0-9_\/]/', '', $route);
 
 		// Generate the class
-		$class = 'Opencart\\' . $this->registry->get('config')->get('application') . '\Model\\' . str_replace(['_', '/'], ['', '\\'], ucwords($route, '_/'));
+		$class = 'Opencart\\' . ucfirst($this->registry->get('config')->get('application')) . '\Model\\' . str_replace(['_', '/'], ['', '\\'], ucwords($route, '_/'));
 
 		// Check if the requested model is already stored in the registry.
 		if (class_exists($class)) {

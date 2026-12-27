@@ -61,7 +61,7 @@ class Gmmfeatures extends \Opencart\System\Engine\Controller {
 
 			$this->load->model('user/user_group');
 
-			foreach (['content', 'enquiry', 'exporter', 'apps', 'media'] as $page) {
+			foreach (['content', 'enquiry', 'exporter', 'apps', 'media', 'billing', 'domain'] as $page) {
 				$this->model_user_user_group->addPermission($this->user->getGroupId(), 'access', 'extension/gmmfeatures/' . $page);
 				$this->model_user_user_group->addPermission($this->user->getGroupId(), 'modify', 'extension/gmmfeatures/' . $page);
 			}

@@ -1,0 +1,27 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header"><div class="container-fluid"><h1>Custom Domain</h1>
+    <ol class="breadcrumb">{% for breadcrumb in breadcrumbs %}<li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>{% endfor %}</ol></div></div>
+  <div class="container-fluid">
+    {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    {% if available %}
+      <div class="card"><div class="card-body">
+        <h4>Apna domain lagao</h4>
+        <ol>
+          <li>Apne domain ke DNS me <b>CNAME</b> record banao: <code>www</code> &rarr; <code>{{ target }}</code></li>
+          <li>10-30 minute baad yahan domain likhkar <b>Save</b> dabao.</li>
+        </ol>
+        <form action="{{ save }}" method="post" class="row g-2">
+          <div class="col-md-6"><input type="text" name="domain" value="{{ domain }}" class="form-control" placeholder="www.apnashop.com"/></div>
+          <div class="col-auto"><button type="submit" class="btn btn-primary">Save</button></div>
+          {% if domain %}<div class="col-auto"><a href="{{ remove }}" class="btn btn-light" onclick="return confirm('Domain hata dein?');">Hatao</a></div>{% endif %}
+        </form>
+        {% if domain %}<p class="mt-3 mb-0">Abhi laga hai: <b>{{ domain }}</b></p>{% endif %}
+      </div></div>
+    {% else %}
+      <div class="card"><div class="card-body">Ye page sirf alag store ke panel me kaam karta hai.</div></div>
+    {% endif %}
+  </div>
+</div>
+{{ footer }}

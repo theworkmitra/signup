@@ -3,6 +3,8 @@
 $autoloader = new \Opencart\System\Engine\Autoloader();
 $autoloader->register('Opencart\\' . APPLICATION, DIR_APPLICATION);
 $autoloader->register('Opencart\Extension', DIR_EXTENSION);
+$autoloader->register('Opencart\Catalog\Model\Extension\Opencart', DIR_EXTENSION . 'opencart/catalog/model/');
+$autoloader->register('Opencart\Admin\Controller\Extension\Opencart', DIR_EXTENSION . 'opencart/admin/controller/');
 $autoloader->register('Opencart\System', DIR_SYSTEM);
 
 //require_once(DIR_SYSTEM . 'helper/vendor.php');

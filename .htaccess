@@ -1,15 +1,18 @@
 # BEGIN GMM TENANTS
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteCond %{HTTP_HOST} ^([a-z0-9-]+)\.ovaam\.localhost(:[0-9]+)?$ [NC]
-RewriteCond %1 !^(www)$ [NC]
+RewriteCond %{HTTP_HOST} ^([a-z0-9-]+)\.ovaam\.com(:[0-9]+)?$ [NC]
+RewriteCond %1 !^(www|estore)$ [NC]
 RewriteRule ^image/(?!tenants/)(.+)$ image/tenants/%1/$1 [L]
-RewriteCond %{HTTP_HOST} !^([a-z0-9-]+\.)?ovaam\.localhost(:[0-9]+)?$ [NC]
+RewriteCond %{HTTP_HOST} !^([a-z0-9-]+\.)?ovaam\.com(:[0-9]+)?$ [NC]
 RewriteCond %{HTTP_HOST} !^localhost(:[0-9]+)?$ [NC]
 RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:[0-9]+)?$ [NC]
+RewriteCond %{HTTP_HOST} !^200\.97\.186\.180(:[0-9]+)?$ [NC]
+RewriteCond %{HTTP_HOST} !^estore\.ovaam\.com(:[0-9]+)?$ [NC]
 RewriteRule ^image/(?!tenants/)(.+)$ gmm_image.php?f=$1 [L,QSA]
 </IfModule>
 # END GMM TENANTS
+
 
 
 

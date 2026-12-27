@@ -45,6 +45,7 @@ class Menu extends \Opencart\System\Engine\Controller {
 		$menus[] = ['id' => 'menu-dashboard', 'icon' => 'fa-solid fa-chart-column', 'name' => 'Dashboard', 'href' => $this->url->link('common/dashboard', $t), 'children' => []];
 
 		$menus[] = $group('menu-gmm-admin', 'fa-solid fa-gear', 'Admin', [
+			defined('GMM_SUB') ? $item('Plan & Billing', 'extension/gmmfeatures/billing') : null,
 			$item('Extensions', 'marketplace/extension', '&type=module'),
 			$item('Installer', 'marketplace/installer'),
 			$item('Settings', 'setting/setting'),
@@ -62,10 +63,11 @@ class Menu extends \Opencart\System\Engine\Controller {
 
 		$menus[] = $group('menu-gmm-website', 'fa-solid fa-window-maximize', 'Online Website', [
 			$item('Design Website', 'marketplace/extension', '&type=theme'),
+			defined('GMM_SUB') ? $item('Custom Domain', 'extension/gmmfeatures/domain') : null,
 			$item('Banners', 'design/banner'),
 			$item('Category Module', 'design/catshow'),
-                        $this->user->hasPermission('access', 'design/banner') ? ['name' => 'Menu', 'href' => $this->url->link('design/menu', $t), 'children' => []] : null,
-                        $this->user->hasPermission('access', 'design/banner') ? ['name' => 'Custom CSS', 'href' => $this->url->link('design/custom_css', $t), 'children' => []] : null,
+			$item('Menu', 'design/menu'),
+			$item('Custom CSS', 'design/custom_css'),
 			$item('Image Dimension', 'setting/setting'),
 			$item('Pages', 'catalog/information'),
 			$item('Testimonials', $content, '&type=testimonial'),

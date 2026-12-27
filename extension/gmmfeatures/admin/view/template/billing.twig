@@ -1,0 +1,28 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header"><div class="container-fluid"><h1>Plan &amp; Billing</h1>
+    <ol class="breadcrumb">{% for breadcrumb in breadcrumbs %}<li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>{% endfor %}</ol></div></div>
+  <div class="container-fluid">
+    {% if tenant %}
+      <div class="card"><div class="card-body">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h3>{{ tenant.name }}</h3>
+            <p class="mb-1">Plan: <b>{{ tenant.plan }}</b></p>
+            <p class="mb-1">Status: {% if tenant.state == 'active' %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-danger">Suspended</span>{% endif %}</p>
+            <p class="mb-0">{% if tenant.expires %}Valid till: <b>{{ tenant.expires }}</b>{% if tenant.days is not null %} ({% if tenant.days >= 0 %}{{ tenant.days }} din baaki{% else %}khatam ho gaya{% endif %}){% endif %}{% else %}Koi expiry nahi.{% endif %}</p>
+          </div>
+          <div class="col-md-4 text-md-end mt-3 mt-md-0"><a href="{{ tenant.pay }}" target="_blank" class="btn btn-primary btn-lg">{% if tenant.state == 'active' %}Renew / Upgrade{% else %}Pay Now{% endif %}</a></div>
+        </div>
+      </div></div>
+      <div class="card"><div class="card-header">Payment history</div><div class="card-body"><div class="table-responsive"><table class="table">
+        <thead><tr><td>Date</td><td>Plan</td><td>Amount</td><td>Status</td><td>Order</td></tr></thead><tbody>
+        {% for p in payments %}<tr><td>{{ p.date }}</td><td>{{ p.plan }}</td><td>Rs {{ p.amount }}</td><td>{{ p.status }}</td><td><small>{{ p.order }}</small></td></tr>
+        {% else %}<tr><td colspan="5" class="text-center">Abhi koi payment nahi.</td></tr>{% endfor %}</tbody></table></div></div></div>
+      <p><a href="{{ tenant.domain_link }}"><i class="fa-solid fa-globe"></i> Custom domain{% if tenant.domain %}: {{ tenant.domain }}{% endif %}</a></p>
+    {% else %}
+      <div class="card"><div class="card-body">Ye page sirf alag store ke panel me kaam karta hai.</div></div>
+    {% endif %}
+  </div>
+</div>
+{{ footer }}

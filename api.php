@@ -171,6 +171,81 @@ try {
 		out(200, ['ok' => true, 'message' => 'Store ban gaya!', 'store' => ['name' => $r['name'], 'sub' => $r['sub'], 'url' => $r['url'], 'admin' => $r['admin'], 'user' => $r['user'], 'plan' => $r['plan'], 'expires' => $r['expires'] ?: null]]);
 	}
 
+	if ($action === 'register') {
+		if ($method !== 'POST') {
+			fail(405, 'POST se bhejo.');
+		}
+
+		$raw = (string)file_get_contents('php://input');
+
+		if (strlen($raw) > 8192) {
+			fail(413, 'Request bahut badi hai.');
+		}
+
+		$in = stripos((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json') !== false ? json_decode($raw, true) : $_POST;
+
+		if (!is_array($in)) {
+			fail(400, 'Sahi JSON bhejo.');
+		}
+
+		$get = fn(string $k) => trim((string)($in[$k] ?? ''));
+
+		if ($get('website') !== '') {
+			fail(400, 'Request rok di gayi.');
+		}
+
+		$limit = $trusted ? 200 : (int)($conf['signups_per_hour'] ?? 3);
+
+		if (GmmProvision::rateHits('api_register_' . $ipKey, 3600) >= $limit || GmmProvision::rateHits('api_signup_all', 3600) >= (int)($conf['signups_all_per_hour'] ?? 60)) {
+			fail(429, 'Bahut zyada koshish ho gayi. Kuch der baad dobara try karo.');
+		}
+
+		$store = $get('store_name');
+		$theme = $get('theme') ?: GmmSettings::get('default_theme', 'ecommerce');
+
+		if (mb_strlen($get('first_name')) < 1) {
+			fail(400, 'Please enter your first name.', 'first_name');
+		}
+
+		if (!filter_var($get('email'), FILTER_VALIDATE_EMAIL)) {
+			fail(400, 'Please enter a valid email address.', 'email');
+		}
+
+		if (strlen((string)($in['password'] ?? '')) < 8) {
+			fail(400, 'Password must be at least 8 characters.', 'password');
+		}
+
+		if (mb_strlen($store) < 2 || mb_strlen($store) > 80) {
+			fail(400, 'Store name must be 2 to 80 characters.', 'store_name');
+		}
+
+		if (!isset(GmmProvision::themes()[$theme])) {
+			fail(400, 'Ye theme maujood nahi hai.', 'theme');
+		}
+
+		try {
+			$client = GmmProvision::clientCreate($get('first_name'), $get('last_name'), $get('email'), (string)$in['password'], $ip);
+		} catch (InvalidArgumentException $e) {
+			fail(400, $e->getMessage(), 'email');
+		}
+
+		GmmProvision::rateAdd('api_register_' . $ipKey);
+		GmmProvision::rateAdd('api_signup_all');
+
+		try {
+			$r = GmmProvision::createStoreForClient($client, $store, $theme, $ip);
+		} catch (Throwable $e) {
+			error_log('GMM api register store: ' . $e->getMessage());
+			$r = null;
+		}
+
+		$portal = $scheme . '://' . GmmProvision::platformHost();
+
+		out(200, ['ok' => true, 'message' => $r ? 'Account aur store ban gaya!' : 'Account ban gaya, store abhi nahi bana. Dashboard se naya store banao.', 'client' => ['email' => $client['email'], 'first_name' => $client['first_name']],
+			'store' => $r ? ['name' => $r['name'], 'sub' => $r['sub'], 'url' => $r['url'], 'admin' => $r['admin'], 'plan' => $r['plan'], 'expires' => $r['expires'] ?: null] : null,
+			'portal' => ['login' => $portal . '/login.php', 'dashboard' => $portal . '/dashboard.php']]);
+	}
+
 	fail(404, 'Unknown action.');
 } catch (Throwable $e) {
 	error_log('GMM api: ' . $e->getMessage());

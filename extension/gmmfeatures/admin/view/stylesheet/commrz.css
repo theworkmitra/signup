@@ -22,6 +22,7 @@ body{background:var(--gm-bg);color:var(--gm-ink);font-family:Inter,'Segoe UI',sy
 #menu>li>a:hover,#menu>li>a[aria-expanded=true],#menu>li.active>a{background:#e4e4e4!important;color:#000!important}
 #menu li ul li a{color:#555!important;padding:.55rem 1.2rem .55rem 3.2rem;background:transparent!important;border:0;font-size:.92rem}
 #menu li ul li a::before{content:'\00bb';margin-right:.6rem;color:#888}
+#menu li ul li a:hover{color:#000!important;background:#e9e9e9!important;border-radius:10px;margin:0 10px}
 
 /* page */
 #content{background:var(--gm-bg)}
@@ -86,6 +87,11 @@ td .btn-danger{border-color:#ef4444;color:#ef4444}td .btn-danger:hover{backgroun
 .gm-app-icon{font-size:2.2rem;color:var(--gm-blue)}
 .gm-app h5{margin:0;font-weight:700}
 .gm-conf{margin-top:auto}
+
+/* plan bar */
+.gm-bar{background:#8000ff;color:#fff;padding:.75rem 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:1.02rem}
+.gm-bar a{color:#fff}.gm-bar-warn{background:#f59e0b;color:#1f1300}.gm-bar-warn a{color:#1f1300}
+.gm-bar-btn{border:1px solid currentColor;border-radius:8px;padding:.3rem 1rem;text-decoration:none;font-weight:600;white-space:nowrap}
 
 /* support button */
 .gm-wa{position:fixed;right:22px;bottom:22px;z-index:1050;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff!important;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 4px 14px rgba(0,0,0,.3)}
